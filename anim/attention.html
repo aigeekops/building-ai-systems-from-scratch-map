@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Attention 是怎么算出权重的 · Learn by Building</title>
-<link rel="stylesheet" href="../site.css">
-<link rel="stylesheet" href="player.css">
+<title>模型会把注意力放在哪里？ · Learn by Building</title>
+<link rel="stylesheet" href="../site.css?v=2">
+<link rel="stylesheet" href="player.css?v=2">
 <style>
   /* 本课专用编排 */
   #s-row2{transition:opacity .3s}
@@ -35,8 +35,8 @@
   </div>
 
   <div class="head">
-    <h1>Attention 是怎么算出权重的</h1>
-    <p class="sub">四个 token、一个 query，把 Q·K → 遮罩 → softmax → 加权求和 走一遍。左边是整句的注意力矩阵，右边是被拆开的那一行。</p>
+    <h1>模型会把注意力放在哪里？</h1>
+    <p class="sub">把一句话切成四段。跟着「垫子」所在的一行，看模型怎样给前面能看到的词分配注意力。</p>
   </div>
 
   <p class="diagram-note">左右滑动查看完整图解</p>

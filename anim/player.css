@@ -6,16 +6,17 @@
   justify-content: space-between;
   gap: var(--space-1) var(--space-2);
   flex-wrap: wrap;
-  min-height: 56px;
+  min-height: 64px;
   border-bottom: 1px solid var(--line);
   font-size: var(--small-size);
 }
 .top .tag, .sub { color: var(--muted); }
 .top .tag, .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .head { padding: var(--section-gap) 0 var(--space-3); }
+.head h1 { font-family: var(--display); }
 .head .sub { margin-top: var(--space-2); max-width: var(--measure); }
 
-.stage { border: 1px solid var(--line); background: var(--paper); }
+.stage { border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
 .stage svg { display: block; width: 100%; height: auto; }
 
 [data-in] { opacity: 0; transition: opacity .42s ease, transform .42s ease; }
@@ -32,7 +33,7 @@
   padding: var(--space-3) 0;
 }
 .hud .txt { flex: 1; min-width: 0; }
-.stepno { font: 600 var(--small-size)/1.5 var(--mono); color: var(--brand); }
+.stepno { font-weight: 650; font-size: var(--small-size); color: var(--brand); }
 .hud h2 { margin: var(--space-1) 0; }
 .hud p { max-width: var(--measure); color: var(--muted); }
 .hud code { color: var(--ink); background: var(--quiet); }

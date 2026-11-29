@@ -1,100 +1,98 @@
-.mast { border-bottom: 1px solid var(--line); }
-.mast nav { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); min-height: 56px; }
-.mast a { font-weight: 600; }
-.brand { color: var(--brand); font-size: var(--small-size); text-decoration: none; }
-.intro { padding: var(--section-gap) 0 var(--space-4); border-bottom: 1px solid var(--line); }
-.week { color: var(--brand); font: 600 var(--small-size)/1.5 var(--mono); }
-.intro h1 { margin-top: var(--space-1); max-width: var(--measure); }
-#intro, .handoff { max-width: var(--measure); margin-top: var(--space-2); color: var(--muted); }
-.handoff { border-left: 2px solid var(--line); padding-left: var(--space-2); }
-.handoff a { font-weight: 600; }
 #main { padding-bottom: var(--section-gap); }
-
-.lesson-layout {
+.lesson-opening {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   align-items: start;
   gap: var(--section-gap);
-  padding: var(--space-4) 0;
+  padding-block: var(--section-gap);
 }
-.reading, .companion { min-width: 0; }
-.reading section + section { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--line); }
-.reading h2 { margin-bottom: var(--space-2); }
-.reading p { max-width: var(--measure); margin-bottom: var(--space-1); }
-.reading > section > a { display: inline-block; margin-top: var(--space-1); }
-.reading figure { margin: var(--space-2) 0; }
-.reading figcaption { margin-top: var(--space-1); color: var(--muted); font-size: var(--small-size); }
+.week { color: var(--brand); font-weight: 650; font-size: var(--small-size); }
+.intro h1 { max-width: 36rem; margin-top: var(--space-1); font-family: var(--display); text-wrap: normal; }
+#intro { max-width: 32rem; margin-top: var(--space-2); }
+.lesson-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-2); margin-top: var(--space-3); }
+.lesson-jump a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--small-size); }
+.handoff { max-width: 36rem; margin-top: var(--space-2); color: var(--muted); font-size: var(--small-size); }
+.handoff a { font-weight: 600; }
+
+.opening-example { padding: var(--space-3); border-top: 2px solid var(--brand); background: var(--quiet); }
+.opening-example h2 { font-size: 1.375rem; line-height: 1.45; }
+.opening-example p { margin-top: var(--space-1); font-size: 1rem; }
+.lesson-details { margin-top: var(--space-1); }
+.lesson-details summary { color: var(--brand); font-size: var(--small-size); min-height: 40px; padding-block: 6px; }
+.lesson-details > a { display: inline-block; margin-top: var(--space-1); }
+.lesson-details pre { margin-top: 0; }
+figure { margin: var(--space-2) 0; }
+figure figcaption { margin-top: var(--space-1); font-size: var(--small-size); color: var(--muted); }
 .figure-art { position: relative; }
 .figure-art img { display: block; width: 100%; height: auto; }
-.figure-hotspot {
-  position: absolute;
-  padding: 0;
-  border: 2px solid transparent;
-  border-radius: 4px;
-  background: transparent;
-  cursor: pointer;
-}
-.figure-hotspot:is([aria-pressed="true"], :hover, :focus-visible) {
-  border-color: var(--paper);
-  outline: 2px solid var(--brand);
-  outline-offset: 0;
-}
+.figure-hotspot { position: absolute; padding: 0; border: 2px solid transparent; border-radius: 4px; background: transparent; cursor: pointer; }
+.figure-hotspot:is([aria-pressed="true"], :hover, :focus-visible) { border-color: var(--paper); outline: 2px solid var(--brand); outline-offset: 0; }
 .figure-hotspot:hover { background: color-mix(in srgb, var(--brand) 10%, transparent); }
 
-.demo { border-top: 2px solid var(--brand); padding-top: var(--space-2); }
-.stage-picker, .controls, .practice-links { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); }
-.stage-picker { gap: var(--space-1); margin-top: var(--space-2); }
+.demo { padding: var(--space-3) var(--space-4); border-radius: 16px; background: var(--brand-tint); }
+.demo-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
+#demo-title, #self-check-title, #practice-title, .reading section, #example section { scroll-margin-top: var(--space-3); }
+.counter { font-size: var(--small-size); color: var(--muted); }
+.stage-picker { display: flex; flex-wrap: wrap; gap: 0 4px; border-bottom: 1px solid var(--line); margin-top: var(--space-1); }
+.stage-picker button {
+  min-height: 44px;
+  padding: 6px var(--space-1);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: var(--small-size);
+  cursor: pointer;
+}
+.stage-picker button:hover, .stage-picker button[aria-current="step"] { color: var(--brand); }
+.stage-picker button[aria-current="step"] { border-color: var(--brand); font-weight: 650; }
 .frame { margin-top: var(--space-2); }
 .frame h3 { margin-bottom: var(--space-1); }
-.frame canvas { display: block; width: 100%; }
-.frame dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-2); }
-.frame dl > div { min-width: 0; padding: var(--space-1); border-top: 1px solid var(--line); }
-.frame dl > .accent { border-color: var(--brand); background: var(--brand-tint); }
-.frame dl > .blocked { border-top-style: dashed; border-color: var(--line-strong); background: var(--quiet); }
-dt, .counter { font-size: var(--small-size); color: var(--muted); }
-dd { margin-top: 4px; font: 400 .9375rem/1.45 var(--mono); overflow-wrap: anywhere; }
-.frame p { margin: var(--space-2) 0; color: var(--muted); }
-.demo-navigation { margin-top: var(--space-2); }
-.controls { gap: var(--space-1); }
-.counter { margin-top: var(--space-1); }
-#extra a { display: inline-block; margin-top: var(--space-1); }
-
-.practice, .sources { border-top: 1px solid var(--line); margin-top: var(--space-3); padding-top: var(--space-3); }
-.practice p { margin-top: var(--space-1); }
-.practice-links { margin-top: var(--space-1); }
-#self-checks { border-top: 1px solid var(--line); padding-top: var(--space-3); }
-#self-checks h2 { margin-bottom: var(--space-1); }
-.self-check + .self-check { border-top: 1px solid var(--line); }
-.self-check summary { min-height: 44px; padding-block: var(--space-1); font-weight: 600; }
-.self-check p { color: var(--muted); max-width: var(--measure); margin-bottom: var(--space-2); }
-.sources ul { padding-left: var(--space-3); }
-.adjacent {
+.frame canvas { display: block; max-width: min(100%, 30rem); height: auto; }
+.frame dl {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
-  border-top: 1px solid var(--line);
-  margin-top: var(--space-4);
-  padding-top: var(--space-2);
+  gap: 0 var(--space-3);
+  padding: 0 var(--space-2);
+  border-radius: 8px;
+  background: var(--paper);
 }
-.adjacent a { grid-row: 1; display: flex; flex-direction: column; min-height: 44px; text-decoration: none; }
-.adjacent a[data-direction="prev"] { grid-column: 1; }
-.adjacent a[data-direction="next"] { grid-column: 2; text-align: end; }
-.adjacent a:hover strong { text-decoration: underline; text-underline-offset: .22em; }
-.adjacent a span { font-size: var(--small-size); color: var(--muted); }
+.frame dl > div { padding: var(--space-1) 0; border-top: 1px solid var(--line); }
+.frame dl > :nth-child(-n+2) { border-top: 0; }
+.frame dl > .accent dd { color: var(--brand); }
+.frame dl > .blocked dd { text-decoration: underline dashed; text-underline-offset: 3px; }
+dt { font-size: var(--small-size); color: var(--muted); }
+dd { margin-top: 4px; font: 400 1rem/1.5 var(--mono); overflow-wrap: anywhere; }
+.frame p { max-width: var(--measure); margin: var(--space-2) 0; }
+.controls, .practice-links { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.controls .button:disabled { background: var(--paper); }
+#extra a { display: inline-block; margin-top: var(--space-1); font-size: var(--small-size); }
 .extra-control { display: grid; gap: 4px; margin-top: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--line); }
 .extra-control input { width: min(100%, 15rem); min-height: 44px; accent-color: var(--brand); }
 .extra-control output { color: var(--muted); }
 
-@media (min-width: 53rem) {
-  .with-architecture .companion { position: sticky; top: var(--space-2); }
-}
-@media (max-width: 53rem) {
-  .lesson-layout { display: flex; flex-direction: column; gap: var(--space-4); }
-  .lesson-layout :is(.reading, .demo) { width: 100%; }
-  .companion, .with-architecture .reading { display: contents; }
-  .with-architecture .demo { order: -1; }
-  .with-architecture .reading > section:first-child { order: -2; }
-  .with-architecture .reading section + section { margin-top: 0; }
+.lesson-reading { width: min(100%, 48rem); margin-inline: auto; }
+.lesson-reading > :is(section, nav) { border-top: 1px solid var(--line); margin-top: var(--section-gap); padding-top: var(--space-3); }
+.lesson-reading h2 { margin-bottom: var(--space-2); }
+.reading section + section { margin-top: var(--space-4); }
+.reading p, .practice p { margin-top: var(--space-1); }
+.self-check + .self-check { border-top: 1px solid var(--line); }
+.self-check summary { min-height: 44px; padding-block: var(--space-1); font-weight: 600; }
+.self-check p { color: var(--muted); margin-bottom: var(--space-2); }
+.practice-links { margin-top: var(--space-2); }
+.sources ul { padding-left: var(--space-3); }
+.adjacent { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.adjacent a { grid-row: 1; display: flex; flex-direction: column; min-height: 44px; text-decoration: none; }
+.adjacent a[data-direction="prev"] { grid-column: 1; }
+.adjacent a[data-direction="next"] { grid-column: 2; text-align: end; }
+.adjacent a:hover strong { text-decoration: underline; text-underline-offset: .22em; }
+.adjacent a span { color: var(--muted); font-size: var(--small-size); }
+
+@media (max-width: 760px) {
+  .lesson-opening { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .demo, .opening-example { padding: var(--space-2); }
+  .demo-heading h2 { font-size: 1.375rem; }
+  .frame dl { gap: 0 var(--space-2); }
   .adjacent { display: flex; flex-direction: column; }
   .adjacent a[data-direction="next"] { text-align: start; }
 }

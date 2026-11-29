@@ -44,7 +44,6 @@ if (previousWeek && lesson.handoff) {
 }
 const savedProgress = readCourseProgress();
 if (savedProgress.last !== week) writeCourseProgress({...savedProgress, last: week});
-document.body.classList.toggle("with-architecture", lesson.sections.some((topic) => topic.figure?.hotspots));
 
 function showFigure(data) {
   const figure = document.createElement("figure");
@@ -74,7 +73,7 @@ function showFigure(data) {
     hotspot.addEventListener("click", () => {
       pause();
       draw(step);
-      get("demo-title").scrollIntoView({block: "nearest", behavior: reduced.matches ? "auto" : "smooth"});
+      get("demo-title").scrollIntoView({block: "start", behavior: reduced.matches ? "auto" : "smooth"});
     });
     art.append(hotspot);
     hotspots.push([hotspot, step]);
@@ -85,26 +84,40 @@ function showFigure(data) {
   return figure;
 }
 
-for (const topic of lesson.sections) {
+lesson.sections.forEach((topic, index) => {
+  const first = index === 0;
   const section = document.createElement("section");
   if (topic.id) section.id = topic.id;
-  section.append(element("h2", topic.title));
-  if (topic.figure?.hotspots) section.append(showFigure(topic.figure));
+  section.append(element(first ? "h2" : "h3", topic.title));
   section.append(...topic.body.map((text) => element("p", text)));
-  if (topic.formula) {
-    const pre = document.createElement("pre");
-    pre.append(element("code", topic.formula));
-    section.append(pre);
+
+  if (topic.figure?.hotspots) {
+    const details = document.createElement("details");
+    details.className = "lesson-details";
+    details.append(element("summary", "查看完整 Transformer 架构图"), showFigure(topic.figure));
+    section.append(details);
+  } else if (topic.figure) {
+    section.append(showFigure(topic.figure));
   }
-  if (topic.figure && !topic.figure.hotspots) section.append(showFigure(topic.figure));
-  if (topic.notebook) {
-    const code = document.createElement("pre");
-    code.className = "notebook-code";
-    code.append(element("code", topic.notebook.code));
-    section.append(code, newTab(topic.notebook.label, lesson.lab.preview + topic.notebook.fragment));
+
+  if (topic.formula || topic.notebook) {
+    const details = document.createElement("details");
+    details.className = "lesson-details";
+    details.append(element("summary", topic.notebook ? "查看计算过程和 Notebook 代码" : "查看计算或代码"));
+    if (topic.formula) {
+      const pre = document.createElement("pre");
+      pre.append(element("code", topic.formula));
+      details.append(pre);
+    }
+    if (topic.notebook) {
+      const code = document.createElement("pre");
+      code.append(element("code", topic.notebook.code));
+      details.append(code, newTab(topic.notebook.label, lesson.lab.preview + topic.notebook.fragment));
+    }
+    section.append(details);
   }
-  get("reading").append(section);
-}
+  get(first ? "example" : "reading").append(section);
+});
 
 get("question").textContent = lesson.check.question;
 get("answer").textContent = lesson.check.answer;
@@ -124,6 +137,7 @@ if (lesson.sources?.length) {
 }
 if (lesson.lab) {
   get("practice").hidden = false;
+  get("practice-jump").hidden = false;
   get("practice-purpose").textContent = lesson.practice;
   if (lesson.lab.code) get("practice-links").append(newTab("查看 GitHub 代码", lesson.lab.code));
   get("practice-links").append(newTab(lesson.lab.label, lesson.lab.preview));
@@ -156,12 +170,11 @@ if (steps[0].shortTitle) {
   steps.forEach((step, stepIndex) => {
     const button = element("button", step.shortTitle);
     button.type = "button";
-    button.className = "button";
     button.addEventListener("click", () => { pause(); draw(stepIndex); });
     stage.append(button);
     stepButtons.push(button);
   });
-  get("demo-title").after(stage);
+  get("frame").before(stage);
   topicLink = link("看这一步的推导与代码", "#");
   get("extra").append(topicLink);
 }

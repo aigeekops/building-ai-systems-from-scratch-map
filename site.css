@@ -9,20 +9,21 @@
   --brand: #0627d4;
   --brand-tint: color-mix(in srgb, var(--brand) 7%, var(--paper));
 
-  --title-size: 3rem;
-  --section-size: 1.5rem;
-  --small-size: .8125rem;
+  --title-size: 2.75rem;
+  --section-size: 1.75rem;
+  --small-size: .875rem;
   --space-1: .5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
   --space-4: 2rem;
-  --section-gap: 4rem;
+  --section-gap: 3rem;
   --gutter: 3rem;
-  --width: 80rem;
+  --width: 72rem;
   --measure: 42rem;
+  --display: "Songti SC", "Noto Serif CJK SC", "STSong", SimSun, Georgia, serif;
   --mono: ui-monospace, "SF Mono", Consolas, "PingFang SC", monospace;
 
-  font: 400 100%/1.7 system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font: 400 100%/1.8 system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   background: var(--paper);
   color: var(--ink);
   -webkit-text-size-adjust: 100%;
@@ -30,14 +31,20 @@
 
 * { box-sizing: border-box; }
 body, h1, h2, h3, p, dl, dd { margin: 0; }
+body { font-size: 1.0625rem; }
 [hidden] { display: none !important; }
 button, input, summary { font: inherit; }
 button { color: inherit; }
 h1, h2, h3 { line-height: 1.24; font-weight: 700; }
-h1 { font-size: var(--title-size); letter-spacing: -.035em; }
+h1 { font-size: var(--title-size); letter-spacing: -.025em; text-wrap: balance; }
 h2 { font-size: var(--section-size); letter-spacing: -.02em; }
-h3 { font-size: 1rem; }
+h3 { font-size: 1.125rem; }
 .wrap { width: min(var(--width), calc(100% - 2 * var(--gutter))); margin-inline: auto; }
+.site-nav { border-bottom: 1px solid var(--line); }
+.site-nav nav { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: var(--space-2); font-size: var(--small-size); }
+.site-nav a { text-decoration: none; font-weight: 600; }
+.site-nav a:hover { text-decoration: underline; }
+.wordmark { color: var(--brand); letter-spacing: -.015em; }
 a, .text-button { color: var(--brand); text-underline-offset: .22em; }
 a:hover, .text-button:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
@@ -47,6 +54,7 @@ pre {
   padding: var(--space-2);
   background: var(--ink);
   color: var(--paper);
+  border-radius: 8px;
   font-size: .875rem;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -69,7 +77,7 @@ pre {
   min-height: 44px;
   padding: 6px var(--space-2);
   border: 1px solid var(--line-strong);
-  border-radius: 4px;
+  border-radius: 8px;
   background: var(--paper);
   color: var(--ink);
   cursor: pointer;
@@ -94,7 +102,7 @@ summary { cursor: pointer; }
 @media (max-width: 680px) {
   :root {
     --title-size: 2rem;
-    --section-gap: 2.5rem;
+    --section-gap: 2rem;
     --gutter: 1.25rem;
   }
 }
