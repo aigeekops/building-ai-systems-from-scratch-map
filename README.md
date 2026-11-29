@@ -2,6 +2,7 @@
 
 - 第 1 周 · [Python 离线测试工程](labs/01-python-starter) · [下载 ZIP](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w01-python-v1/python-starter.zip)
 - 第 2 周 · [NumPy 矩阵与梯度实验](labs/02-numpy-math/README.md) · [下载 .ipynb](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w02-numpy-v1/numpy-math.ipynb)
+- 第 3 周 · [NumPy 线性回归和梯度下降](labs/03-linear-regression) · [下载 ZIP](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w03-linear-regression-v1/03-linear-regression.zip)
 - 第 4 周 · [Mini Autograd 自动微分](labs/03-mini-autograd) · [下载 ZIP](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w04-autograd-v1/03-mini-autograd.zip)
 
 [课程地图](https://aigeekops.github.io/building-ai-systems-from-scratch-map/)

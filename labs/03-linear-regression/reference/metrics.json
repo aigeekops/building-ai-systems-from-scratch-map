@@ -1,0 +1,12 @@
+{
+  "seed": 42,
+  "learning_rate": 0.1,
+  "steps": 100,
+  "train_samples": 64,
+  "test_samples": 16,
+  "w": 3.01366777,
+  "b": 2.00338548,
+  "initial_train_mse": 7.28681427,
+  "train_mse": 0.02486117,
+  "test_mse": 0.019521
+}
