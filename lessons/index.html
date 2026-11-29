@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>每周讲解 · Learn by Building</title>
   <link rel="stylesheet" href="lesson.css">
+  <script src="../learning-progress.js" defer></script>
   <script src="content.js" defer></script>
   <script src="lesson.js" defer></script>
 </head>
@@ -19,44 +20,48 @@
         <p class="week" id="week"></p>
         <h1 id="title"></h1>
         <p id="intro"></p>
+        <p class="handoff" id="handoff" hidden></p>
       </header>
       <div class="lesson-layout">
         <div class="reading" id="reading"></div>
         <aside class="companion">
           <section class="demo" aria-labelledby="demo-title">
             <h2 id="demo-title"></h2>
+            <div class="demo-navigation">
+              <div class="controls" aria-label="演示步骤">
+                <button type="button" id="previous">上一步</button>
+                <button type="button" id="play" aria-pressed="false">播放</button>
+                <button type="button" id="next">下一步</button>
+              </div>
+              <p class="counter" id="counter"></p>
+            </div>
             <div class="frame" id="frame" aria-live="polite" aria-atomic="true">
               <h3 id="frame-title"></h3>
               <dl id="cells"></dl>
               <p id="frame-detail"></p>
             </div>
-            <div class="controls" aria-label="演示步骤">
-              <button type="button" id="previous">上一步</button>
-              <button type="button" id="play" aria-pressed="false">播放</button>
-              <button type="button" id="next">下一步</button>
-            </div>
-            <p class="counter" id="counter"></p>
             <div id="extra"></div>
-          </section>
-          <section class="practice" id="practice" aria-labelledby="practice-title" hidden>
-            <h2 id="practice-title">动手验证</h2>
-            <p id="practice-purpose"></p>
-            <div class="practice-links" id="practice-links"></div>
           </section>
         </aside>
       </div>
-      <div id="self-checks" role="group" aria-label="自查题">
+      <section id="self-checks" aria-labelledby="self-check-title">
+        <h2 id="self-check-title">自查题</h2>
         <details class="self-check">
           <summary id="question"></summary>
           <p id="answer"></p>
         </details>
-      </div>
+      </section>
+      <section class="practice" id="practice" aria-labelledby="practice-title" hidden>
+        <h2 id="practice-title">动手验证</h2>
+        <p id="practice-purpose"></p>
+        <div class="practice-links" id="practice-links"></div>
+      </section>
+      <nav aria-label="前后周" class="adjacent" id="adjacent"></nav>
       <section class="sources" id="sources" aria-labelledby="sources-title" hidden>
         <h2 id="sources-title">来源与延伸阅读</h2>
         <ul id="source-links"></ul>
       </section>
     </article>
-    <nav aria-label="前后周" class="adjacent" id="adjacent"></nav>
   </main>
   <noscript><p class="wrap">请启用 JavaScript 打开分步演示。<a href="../">返回课程地图</a></p></noscript>
 </body>

@@ -38,7 +38,7 @@ h1{font-size:29px;line-height:1.35;margin:12px 0 10px;letter-spacing:-.02em;font
 .resume{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:20px 0 0}
 .resume[hidden]{display:none}
 .resume button{cursor:pointer}
-#resume-btn{display:inline-flex;align-items:center;gap:8px;background:#0f2a22;border:1px solid #1f5c46;color:#a8f3cd;border-radius:9px;padding:7px 13px;font-size:13px;text-decoration:none}
+#resume-btn{display:inline-flex;align-items:center;min-height:44px;gap:8px;background:#0f2a22;border:1px solid #1f5c46;color:#a8f3cd;border-radius:9px;padding:7px 13px;font-size:13px;text-decoration:none}
 #resume-btn[hidden]{display:none}
 #resume-btn:hover{border-color:#2f8a68}
 #resume-btn b{font-weight:600;color:#e7eaf0}
@@ -240,14 +240,13 @@ footer .note{max-width:560px}
 <header class="top"><div class="wrap">
   <div class="crumb">Learn by Building：从零构建 AI 系统 · 学习者地图</div>
   <h1>30 周，把 AI 系统一块一块建起来</h1>
-  <p class="lead">每周两讲：周二讲原理，周五动手实现，周末交一个能被检验的产出。<b id="foundation">共同基础</b>，之后可以按「模型与系统」或「Agent 工程」加深。每周列出交付、运行环境和验收证据。</p>
-  <div class="stats" id="stats"></div>
-  <!-- 临时发布看板，正式上线前移除 -->
-  <p class="publication-summary" id="publication-summary"></p>
+  <p class="lead">每周先读站内讲解，再做演示、自查和 GitHub 练习。<b id="foundation">共同基础</b>，之后可按学习路线筛选。</p>
   <div class="resume" id="resume" hidden>
-    <a id="resume-btn" href="#w1"><span id="resume-action">继续学习</span><b id="resume-t"></b> →</a>
-    <button id="reset-done" class="linkbtn" type="button">清空我的进度</button>
+    <a id="resume-btn" href="lessons/?week=1"><span id="resume-action">开始学习</span><b id="resume-t"></b> →</a>
+    <button id="reset-done" class="linkbtn" type="button" hidden>清空我的进度</button>
   </div>
+  <div class="stats" id="stats"></div>
+  <p class="publication-summary" id="publication-summary"></p>
 </div></header>
 
 <div class="wrap">
@@ -261,7 +260,7 @@ footer .note{max-width:560px}
         <span class="who">适合：有编程基础，想重建知识结构</span>
         <h3>从头走完整条主线</h3>
         <p>按依赖顺序从 Python、数学、机器学习走到软件工厂。先补齐原理，再进入项目；适合准备系统转入 AI 工程的人。</p>
-        <button class="go primary" type="button" data-open="1">打开 W01 →</button>
+        <button class="go primary" type="button" data-open="1">查看第 1 周安排 →</button>
       </div>
       <div class="ecard">
         <span class="who">适合：会写代码，缺 AI 系统经验</span>
@@ -308,6 +307,7 @@ footer .note{max-width:560px}
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true"></aside>
 
+<script src="learning-progress.js"></script>
 <script>
 /* plan:start */
 /* 由 scripts/plan_sync.py 从 plan.json + queue.json 生成，勿手改（make sync） */
@@ -410,17 +410,15 @@ const weekOf = w => WEEKS.find(x => x.w === w);
 const MAXW = WEEKS.reduce((n, x) => Math.max(n, x.w), 1);
 const FIRST_CODE = UNITS[0] ? UNITS[0].id : '03-mini-autograd';
 const ENV = {
-  local: {short:'本', label:'Mac 本机', note:'CPU/MPS 即可完成，不依赖 GPU。'},
+  local: {short:'本', label:'本机运行', note:'练习可在支持本周 Python 版本的电脑上用 CPU 完成。'},
   gpu:   {short:'云', label:'云 GPU / 预录 / 源码阅读', note:'三级降级：有卡就实测并标注型号、显存与费用；没有卡用预录结果或只读源码，报告里必须写清数字来自哪一级。'},
   api:   {short:'API', label:'API / 假模型', note:'没有 GPU 也能跑；模型调用可用 API，或用假模型跑通主干链路。'}
 };
 const trackOfWeek = w => TRACKS.filter(t => t.weeks.includes(w));
 
 /* 本机进度：只存 done 周次与最后一次打开的周 */
-const STORE_KEY = 'lbb-map-progress-v1';
 const progress = (() => {
-  let stored = {};
-  try { stored = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { /* 无存档 */ }
+  const stored = readCourseProgress();
   return {
     done: new Set(Array.isArray(stored.done) ? stored.done.filter(w => weekOf(w)) : []),
     last: weekOf(stored.last)?.w || null,
@@ -429,13 +427,12 @@ const progress = (() => {
   };
 })();
 function saveProgress(){
-  try {
-    localStorage.setItem(STORE_KEY, JSON.stringify({...progress, done:[...progress.done].sort((a,b)=>a-b)}));
-  } catch (e) { /* file:// 或隐私模式下静默降级 */ }
+  writeCourseProgress({...progress, done:[...progress.done].sort((a,b)=>a-b)});
 }
 
 /* ===== 文章状态 ===== */
 const SLOTS = WEEKS.length * 2;
+const lessonCount = WEEKS.filter(week => week.detail?.lesson).length;
 const ST_TEXT = {live:'已发', draft:'草稿箱', written:'已写好', planned:'未写'};
 const slotOf = (x, s) => (x.p || []).find(p => p.s === s || p.s === 'both');
 const markOf = x => {
@@ -457,9 +454,8 @@ function adjacentWeek(w, direction){
 }
 function resumeWeek(){
   const last = weekOf(progress.last);
-  if (!last) return null;
   const weeks = routeWeeks();
-  if (!weeks.includes(last)) return weeks.find(x => !progress.done.has(x.w));
+  if (!last || !weeks.includes(last)) return weeks.find(x => !progress.done.has(x.w));
   if (!progress.done.has(last.w)) return last;
   return weeks.find(x => x.w > last.w && !progress.done.has(x.w));
 }
@@ -478,22 +474,25 @@ function renderStats(){
   $('#stats').innerHTML = [
     [WEEKS.length, '周', ''],
     [MODULES.length, '个模块', ''],
-    [SLOTS, '讲', ''],
+    [lessonCount, '节站内讲解', ''],
     [UNITS.length, '个代码单元', ''],
     [`${done} / ${WEEKS.length}`, '我的进度', done ? '#34d399' : '']
   ].map(([v, k, c]) => `<div class="stat"><div class="v"${c ? ` style="color:${c}"` : ''}>${v}</div><div class="k">${k}</div></div>`).join('');
 
   const next = resumeWeek();
   const resume = $('#resume-btn');
-  $('#resume').hidden = !progress.last;
+  const hasProgress = Boolean(progress.last || done || Object.keys(progress.checks).length);
+  $('#resume').hidden = !next && !hasProgress;
+  $('#reset-done').hidden = !hasProgress;
   resume.hidden = !next;
   if (!next) return;
 
-  const lab = resumeLab(next);
-  resume.href = lab?.preview || `#w${next.w}`;
+  const lesson = next.detail?.lesson;
+  const lab = lesson ? null : resumeLab(next);
+  resume.href = lesson || lab?.preview || `#w${next.w}`;
   resume.target = lab ? '_blank' : '_self';
   resume.rel = lab ? 'noopener' : '';
-  $('#resume-action').textContent = next.w === progress.last ? '继续学习' : '下一步';
+  $('#resume-action').textContent = !progress.last ? '开始学习' : next.w === progress.last ? '继续学习' : '下一周';
   $('#resume-t').textContent = `W${pad(next.w)} ${lab ? lab.label : next.t}`;
 }
 
@@ -837,7 +836,7 @@ document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click'
 }));
 $('#resume-btn').addEventListener('click', e => {
   const week = resumeWeek();
-  if (resumeLab(week)) {
+  if (week && !e.currentTarget.getAttribute('href').startsWith('#')) {
     rememberWeek(week.w);
     return;
   }
@@ -855,14 +854,11 @@ const coreWeeks = TRACKS.find(t => t.id === 'core').weeks;
 $('#foundation').textContent = `W${Math.min(...coreWeeks)}–${Math.max(...coreWeeks)} 是共同基础`;
 renderStats();
 
-// 临时发布看板，正式上线前移除。
 const posts = WEEKS.flatMap(w => w.p || []);
 const published = posts.filter(p => p.st === 'live').length;
 const pending = posts.filter(p => p.st === 'draft' || p.st === 'written').length;
-const lessonCount = WEEKS.filter((week) => week.detail?.lesson).length;
 $('#publication-summary').textContent = `公众号文章已发 ${published} / ${SLOTS} 篇` +
-  (pending ? ` · 另有 ${pending} 篇写好待发` : '') +
-  (lessonCount ? ` · 站内讲解 ${lessonCount} 周` : '');
+  (pending ? ` · 另有 ${pending} 篇写好待发` : '');
 
 renderFilters();
 renderGrid();
@@ -878,6 +874,15 @@ addEventListener('hashchange', () => {
   if (m) open(Math.min(MAXW, Math.max(1, +m[1])), false);
   else if (drawer.classList.contains('open')) close();
 });
+
+function refreshLastLesson(){
+  const last = weekOf(readCourseProgress().last)?.w || null;
+  if (last === progress.last) return;
+  progress.last = last;
+  renderStats();
+}
+addEventListener('pageshow', event => { if (event.persisted) refreshLastLesson(); });
+addEventListener('storage', event => { if (event.key === COURSE_PROGRESS_KEY) refreshLastLesson(); });
 </script>
 </body>
 </html>

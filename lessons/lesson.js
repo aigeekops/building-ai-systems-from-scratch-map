@@ -11,10 +11,18 @@ const link = (text, url) => {
   node.href = url;
   return node;
 };
+const newTab = (text, url) => {
+  const node = link(text, url);
+  node.target = "_blank";
+  node.rel = "noopener";
+  node.setAttribute("aria-label", `${text}（在新标签页打开）`);
+  return node;
+};
 
 const weeks = Object.keys(window.COURSE_LESSONS).map(Number);
 const requested = Number(new URLSearchParams(location.search).get("week"));
 const week = weeks.includes(requested) ? requested : weeks[0];
+const index = weeks.indexOf(week);
 const lesson = window.COURSE_LESSONS[week];
 const steps = lesson.demo.steps;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -28,6 +36,14 @@ get("back").href = `../#w${week}`;
 get("week").textContent = `第 ${week} 周`;
 get("title").textContent = lesson.title;
 get("intro").textContent = lesson.intro;
+const previousWeek = weeks[index - 1];
+if (previousWeek && lesson.handoff) {
+  const handoff = get("handoff");
+  handoff.append(link(`回看第 ${previousWeek} 周`, `?week=${previousWeek}`), " ", lesson.handoff);
+  handoff.hidden = false;
+}
+const savedProgress = readCourseProgress();
+if (savedProgress.last !== week) writeCourseProgress({...savedProgress, last: week});
 document.body.classList.toggle("with-architecture", lesson.sections.some((topic) => topic.figure?.hotspots));
 
 function showFigure(data) {
@@ -64,10 +80,7 @@ function showFigure(data) {
     hotspots.push([hotspot, step]);
   }
   const caption = element("figcaption", data.caption);
-  const fullSize = link("放大查看", data.path);
-  fullSize.target = "_blank";
-  fullSize.rel = "noopener";
-  caption.append(" ", fullSize);
+  caption.append(" ", newTab("放大查看", data.path));
   figure.append(art, caption);
   return figure;
 }
@@ -88,7 +101,7 @@ for (const topic of lesson.sections) {
     const code = document.createElement("pre");
     code.className = "notebook-code";
     code.append(element("code", topic.notebook.code));
-    section.append(code, link(topic.notebook.label, lesson.lab.preview + topic.notebook.fragment));
+    section.append(code, newTab(topic.notebook.label, lesson.lab.preview + topic.notebook.fragment));
   }
   get("reading").append(section);
 }
@@ -112,13 +125,21 @@ if (lesson.sources?.length) {
 if (lesson.lab) {
   get("practice").hidden = false;
   get("practice-purpose").textContent = lesson.practice;
-  get("practice-links").append(link(lesson.lab.label, lesson.lab.preview));
+  get("practice-links").append(newTab(lesson.lab.label, lesson.lab.preview));
   if (lesson.lab.download) get("practice-links").append(link(lesson.lab.download_label, lesson.lab.download));
 }
-const index = weeks.indexOf(week);
-for (const [offset, action] of [[-1, "上一周"], [1, "下一周"]]) {
+for (const [offset, action] of [[1, "下一周"], [-1, "上一周"]]) {
   const target = weeks[index + offset];
-  if (target) get("adjacent").append(link(`${action}　${window.COURSE_LESSONS[target].title}`, `?week=${target}`));
+  if (!target && offset < 0) continue;
+  const jump = link("", target ? `?week=${target}` : "../");
+  jump.dataset.direction = offset > 0 ? "next" : "prev";
+  if (target) {
+    jump.append(element("span", `${action} · 第 ${target} 周`),
+      element("strong", window.COURSE_LESSONS[target].title));
+  } else {
+    jump.append(element("strong", "返回课程地图"));
+  }
+  get("adjacent").append(jump);
 }
 
 get("demo-title").textContent = lesson.demo.title;
@@ -135,7 +156,7 @@ if (steps[0].shortTitle) {
     stage.append(button);
     stepButtons.push(button);
   });
-  get("frame").before(stage);
+  get("demo-title").after(stage);
   topicLink = link("看这一步的推导与代码", "#");
   get("extra").append(topicLink);
 }

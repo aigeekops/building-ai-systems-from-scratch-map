@@ -458,6 +458,7 @@ window.COURSE_LESSONS = {
         "https://arxiv.org/abs/1706.03762"
       ]
     ],
+    "handoff": "第 1 周用断言核对客户端的输入和输出。这周把核对点放到模型内部，看数组的每一轴代表什么，以及每格数值怎么来。",
     "lab": {
       "label": "打开 Notebook",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/c9fae2a538b5b67b9373430ea14dbd51b5440bfb/labs/02-numpy-math/README.md",
@@ -551,6 +552,7 @@ window.COURSE_LESSONS = {
       "answer": "参数会原样保持，两个预测与损失也保持原值。梯度说明往哪边走，学习率决定实际走多少。"
     },
     "sources": [],
+    "handoff": "第 2 周用 X @ W + b 得到输出，再用残差核对偏导。这周把每行换成一条数据，看残差怎样带着权重和偏置走一步。",
     "lab": {
       "label": "查看线性回归代码",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/12dbfbf4efea1831df32b512076001d19336e5b6/labs/03-linear-regression",
@@ -642,6 +644,7 @@ window.COURSE_LESSONS = {
       "answer": "平方的两条边共给 6。直连加法还给 1，所以完整梯度是 7。"
     },
     "sources": [],
+    "handoff": "第 3 周手算了斜率和偏置的梯度。这周把求导规则写进每次运算，让程序在一张图里沿依赖传播，再汇总共享变量的贡献。",
     "lab": {
       "label": "查看 Mini Autograd 代码",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/9c116b1461ac7690275207facd70d30b99021a0e/labs/03-mini-autograd",
@@ -735,6 +738,7 @@ window.COURSE_LESSONS = {
       "answer": "不能。前两次线性变换可以合并成一次仿射变换，tanh 的固定阈值仍对应输入空间里一条直线，两条交叉的对角线依然分不开。"
     },
     "sources": [],
+    "handoff": "第 4 周用加法汇总共享参数收到的梯度。四条 XOR 样本一起算时，可以用 H.T @ dZ2 把同样的贡献沿样本轴收集到一处。",
     "lab": {
       "label": "查看 Mini MLP 代码",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/4882b6ffb729fb417777b92696d272881ff39d95/labs/04-mini-mlp",
@@ -748,7 +752,7 @@ window.COURSE_LESSONS = {
   },
   "6": {
     "title": "Attention 的一行，究竟从哪些位置取信息",
-    "intro": "继续用「我想」的两个输入位置。起始标记只能看自己，「我」所在的行可以同时看起始标记和自己。",
+    "intro": "回到第 2 周「我想」的两个输入位置。起始标记只能看自己，「我」所在的行可以同时看起始标记和自己。",
     "sections": [
       {
         "title": "Q 和 K 负责分配份额，V 提供内容",
@@ -832,6 +836,7 @@ window.COURSE_LESSONS = {
       "answer": "沿最后的键位置轴。固定一个头和一个查询位置，把这一行权重分配给可见的键，分配比例合计为 1。"
     },
     "sources": [],
+    "handoff": "第 5 周矩阵的一行是一条独立样本。这周的一行是同一段文字里的一个位置，注意力让这行根据分数读取其他可见位置的值。",
     "lab": {
       "label": "查看 Self-Attention 代码",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/9f39d0e673ac7760c922b1065d304a13f10f7da8/labs/05-mini-transformer",
@@ -926,6 +931,7 @@ window.COURSE_LESSONS = {
       "answer": "H 仍是 (2,4)，逐项相加需要特征宽度一致。第二次投影先把 8 个中间特征变回 4 个。"
     },
     "sources": [],
+    "handoff": "第 6 周把两个注意力头拼回形状 (2,4)。这个结果和原输入等宽，所以能接上第一次残差，再进入前馈网络。",
     "lab": {
       "label": "查看 Decoder Block 练习",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/98240fa79cb794751aab3076423a98edd395c55c/labs/05-mini-transformer/docs/decoder_block.md",
@@ -1018,6 +1024,7 @@ window.COURSE_LESSONS = {
       "answer": "合并会替换序列中的两个位置，旧对可能已经消失。例如「我想学」里原来的「想」+「学」变成了「我想」+「学」。"
     },
     "sources": [],
+    "handoff": "第 7 周从每个位置已经有向量开始。这周往前走一步，看看一句话先切成哪些符号，才能给后面的嵌入层提供 ID。",
     "lab": {
       "label": "查看 BPE Tokenizer 练习",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/216248922d2044aca6cdbd1f9997599278416a5c/labs/06-mini-gpt",
@@ -1117,6 +1124,7 @@ window.COURSE_LESSONS = {
       "answer": "每行预测它之后的字符。只有最后一行对应当前前缀后面尚未填入的位置；前面的行各自对应前缀里已有的下一个字符。"
     },
     "sources": [],
+    "handoff": "第 8 周用 BPE 规则把文本变成 ID。这周使用每字一个 ID 的字符词表，按原文错开一格就能核对每个下一字符标签。",
     "lab": {
       "label": "查看 Mini GPT 练习",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/f170e96b7bad114ee737b0498dadc51a37de9982/labs/06-mini-gpt/docs/mini_gpt.md",
@@ -1237,6 +1245,7 @@ window.COURSE_LESSONS = {
         "https://arxiv.org/abs/2002.05202"
       ]
     ],
+    "handoff": "第 9 周有了一条可反复运行的 Mini GPT 训练流程。这周固定数据、种子和更新次数，先替换 Decoder Block 中的归一化，观察变化。",
     "lab": {
       "label": "查看 GitHub 练习",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/06-mini-gpt/docs/week10.md",
@@ -1343,6 +1352,7 @@ window.COURSE_LESSONS = {
       "answer": "它部分测量模型对见过内容的记忆。先归一化去重，再按文档分组切分，才便于把验证集用来检查未直接参与训练的文本。"
     },
     "sources": [],
+    "handoff": "第 10 周固定语料比较结构。这周继续用 Mini GPT，记录训练和验证各来自哪些文档，并用参与更新的 token 数记预算。",
     "lab": {
       "label": "查看 GitHub 练习",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/06-mini-gpt/docs/week11.md",
@@ -1453,6 +1463,7 @@ window.COURSE_LESSONS = {
         "https://arxiv.org/abs/2305.14314"
       ]
     ],
+    "handoff": "第 11 周跑通从语料更新模型的流程。拿到一个已经训练好的基座后，可以用较少参数适配新任务，这周用小矩阵把更新的形状和数量算清楚。",
     "lab": {
       "label": "查看 GitHub 练习",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week12.md",
@@ -1554,6 +1565,7 @@ window.COURSE_LESSONS = {
         "https://arxiv.org/abs/2402.03300"
       ]
     ],
+    "handoff": "第 12 周用 LoRA 决定哪些参数可以更新。这周把焦点移到训练信号，用同一提示词下的两条回答表示偏好。",
     "lab": {
       "label": "查看 GitHub 练习",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week13.md",
@@ -1670,6 +1682,7 @@ window.COURSE_LESSONS = {
         "https://arxiv.org/abs/2305.14314"
       ]
     ],
+    "handoff": "第 13 周通过偏好损失改变回答的排序。进入部署后要看一份已训练权重怎样保存，这周拿第 9 周的 Mini GPT 逐项核对量化误差和输出变化。",
     "lab": {
       "label": "查看 GitHub 练习",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week14.md",
@@ -1793,6 +1806,7 @@ window.COURSE_LESSONS = {
         "https://vllm.ai/blog/2024-09-05-perf-update"
       ]
     ],
+    "handoff": "第 14 周压缩的是权重文件。生成时还会占用一份随前缀增长的 K/V 缓存，这周分开计算它的容量和省下的重复计算。",
     "lab": {
       "label": "查看 GitHub 练习",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week15.md",
@@ -1900,6 +1914,7 @@ window.COURSE_LESSONS = {
       "answer": "一次新的生成可能从头产生这两段或者产生不同文本。没有续传协议时，重试无法保证前端拼出的仍是一条连贯结果。"
     },
     "sources": [],
+    "handoff": "第 15 周量了模型多久出第一个字符。这周把生成接到 HTTP 接口，再检查第一段何时到达、连接失败时客户端已经看到了什么。",
     "lab": {
       "label": "查看 GitHub 练习",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/08-llm-serving/docs/week16.md",
@@ -1991,6 +2006,7 @@ window.COURSE_LESSONS = {
       "answer": "不能仅从出口格式得出这个结论。还要检查首次失败、修复、兜底以及业务分类是否准确。"
     },
     "sources": [],
+    "handoff": "第 16 周通过流式事件接到模型内容。整条消息交给程序之前，还要检查字段、类型和允许取值，这周用一条工单复现这个边界。",
     "lab": {
       "label": "查看 GitHub 练习",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/08-llm-serving/docs/week17.md",
@@ -2101,6 +2117,7 @@ window.COURSE_LESSONS = {
       "answer": "点积从 2 变成 20，余弦仍是 1。正倍数放大改变长度，方向保持不变。"
     },
     "sources": [],
+    "handoff": "第 17 周验证回复能否交给程序处理。这周继续追问回复依据哪份资料，让每个事实都能回到检索到的证据。",
     "lab": {
       "label": "查看 GitHub 练习",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/09-enterprise-rag/docs/week18.md",
@@ -2194,6 +2211,7 @@ window.COURSE_LESSONS = {
       "answer": "不能直接找到缺席的材料。先提升候选数量或检索匹配，再评估排序器。"
     },
     "sources": [],
+    "handoff": "第 18 周能把退款问题连到引用文档。这周冻结查询和相关资料编号，逐题观察同一批候选经重排后是否更靠前。",
     "lab": {
       "label": "查看 GitHub 练习",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/09-enterprise-rag/docs/week19.md",
@@ -2300,6 +2318,7 @@ window.COURSE_LESSONS = {
       "answer": "取决于任务和预算。可以换一个经过授权的查询，也可以在有明确证据缺口时回答资料不足。"
     },
     "sources": [],
+    "handoff": "第 19 周把检索做成了有输入和排名结果的步骤。这周把查资料包进一次工具调用，再看模型收到结果后决定继续还是结束。",
     "lab": {
       "label": "查看 GitHub 练习",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime/docs/week20.md",
@@ -2406,6 +2425,7 @@ window.COURSE_LESSONS = {
       "answer": "模型提议会出错，也会受到输入影响。权限要在执行前由系统基于身份和登记信息强制判断。"
     },
     "sources": [],
+    "handoff": "第 20 周让运行时先审查模型的提议，再执行工具。这周把审查单独落到注册表，规定谁能用、填什么参数、还剩多少预算。",
     "lab": {
       "label": "查看 GitHub 练习",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime/docs/week21.md",
@@ -2520,6 +2540,7 @@ window.COURSE_LESSONS = {
         "https://blog.modelcontextprotocol.io/posts/2026-07-28/"
       ]
     ],
+    "handoff": "第 21 周在同一个程序内登记工具。这周把调用放到两个进程之间，从双方怎样约定名字、参数与结果来理解 MCP。",
     "lab": {
       "label": "查看 GitHub 练习",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime/docs/week22.md",
@@ -2611,6 +2632,7 @@ window.COURSE_LESSONS = {
       "answer": "能给出一个可复现的输入，说明文件中的哪一行产生了观察结果，并让读者核对改动前后的行为。"
     },
     "sources": [],
+    "handoff": "第 22 周的客户端发现工具后拿到了资料。这周让助手用只读方式查仓库文件，并在答案里标出证据位置和建议改动。",
     "lab": {
       "label": "查看 GitHub 练习",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent/docs/week23.md",
@@ -2704,6 +2726,7 @@ window.COURSE_LESSONS = {
       "answer": "工作目录只决定相对路径的起点。这个练习还会检查目标路径并限制可执行动作。运行不可信代码时，需要操作系统级隔离。"
     },
     "sources": [],
+    "handoff": "第 23 周停在读文件和提出 diff。这周继续走到受控执行，逐项核对允许的命令、工作目录和等待上限。",
     "lab": {
       "label": "查看 GitHub 练习",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent/docs/week24.md",
@@ -2795,6 +2818,7 @@ window.COURSE_LESSONS = {
       "answer": "允许修复格式错误应只改善这类可恢复错误。权限拒绝仍通过回归，才能验证新路径不会放宽授权条件。"
     },
     "sources": [],
+    "handoff": "第 24 周把执行失败按原因分清了。这周让同一个模型走两套处理规则，观察格式错误能否修复，以及权限和预算用例是否仍符合预期。",
     "lab": {
       "label": "查看 GitHub 练习",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent/docs/week25.md",
@@ -2901,6 +2925,7 @@ window.COURSE_LESSONS = {
       "answer": "校验还依赖说明任务。所有声明的依赖都完成后，它才进入待运行队列。"
     },
     "sources": [],
+    "handoff": "第 25 周比较的是一次模型任务的执行规则。接下来把一次交付拆成多个任务，要同时考虑依赖顺序、共享资源和从哪里恢复。",
     "lab": {
       "label": "查看 GitHub 练习",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/14-mini-software-factory/docs/week26.md",
@@ -2992,6 +3017,7 @@ window.COURSE_LESSONS = {
       "answer": "100 ÷ 20 = 5 个百分点。还要读逐条记录，判断新增通过的是哪类任务。"
     },
     "sources": [],
+    "handoff": "第 26 周用检查点让失败后的执行可重复。这周回到第 20、25 周的回归用例，给两版同一批输入，从逐条结果里找变化。",
     "lab": {
       "label": "查看 GitHub 练习",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/12-agent-evaluation/docs/week27.md",
@@ -3086,6 +3112,7 @@ window.COURSE_LESSONS = {
       "answer": "它证明规则能区分授权与越界。只跑拒绝用例时，误拦所有请求的实现也会看起来满分。"
     },
     "sources": [],
+    "handoff": "第 27 周用成对用例找出哪一步改善。这周给评估加入授权读取、拒绝越界和评分偏差的对照，检查预期与实际证据是否一致。",
     "lab": {
       "label": "查看 GitHub 练习",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/12-agent-evaluation/docs/week28.md",
@@ -3178,6 +3205,7 @@ window.COURSE_LESSONS = {
       "answer": "上游可能已做计算。示例在发出调用时按固定价预留费用，具体产品还应根据提供方账单或用量回执结算。"
     },
     "sources": [],
+    "handoff": "第 28 周把正常请求和越界请求放在一起测。这周再加入上游超时，用请求 ID 连起入口判断、降级路线和费用。",
     "lab": {
       "label": "查看 GitHub 练习",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/13-production-ai/docs/week29.md",
@@ -3269,6 +3297,7 @@ window.COURSE_LESSONS = {
       "answer": "在依赖结果仍有效的前提下，可从失败门禁继续。若源数据或路由预算改变，受影响的下游结果需要重新生成。"
     },
     "sources": [],
+    "handoff": "第 29 周把请求限额和故障回退具体化。这周把它们与第 26 周的任务图、证据核对和恢复合起来，真正产出一个通过门禁的文件。",
     "lab": {
       "label": "查看 GitHub 练习",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/14-mini-software-factory/docs/week30.md",
