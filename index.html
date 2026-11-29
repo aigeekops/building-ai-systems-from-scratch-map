@@ -712,7 +712,7 @@ function open(w, remember){
     ${lab ? `<div class="fld lab">
       <div class="acts">
         <a class="go" href="${esc(lab.preview)}" target="_blank" rel="noopener" data-lab>${esc(lab.label)}</a>
-        ${lab.download ? `<a href="${esc(lab.download)}" target="_blank" rel="noopener" data-lab>${esc(lab.download_label)}</a>` : ''}
+        ${lab.download ? `<a href="${esc(lab.download)}" data-lab>${esc(lab.download_label)}</a>` : ''}
       </div>
       <details><summary>运行方法</summary><p>${esc(lab.setup)}</p><pre><code>${esc(lab.command)}</code></pre></details>
     </div>` : ''}
