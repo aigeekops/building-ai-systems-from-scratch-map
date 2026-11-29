@@ -1,22 +1,45 @@
 # Learn by Building 课程实践代码
 
-- 第 1 周 · [Python 离线测试工程](labs/01-python-starter) · [下载 ZIP](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w01-python-v1/python-starter.zip)
-- 第 2 周 · [NumPy 矩阵与梯度实验](labs/02-numpy-math/README.md) · [下载 .ipynb](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w02-numpy-v1/numpy-math.ipynb)
-- 第 3 周 · [NumPy 线性回归和梯度下降](labs/03-linear-regression) · [下载 ZIP](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w03-linear-regression-v1/03-linear-regression.zip)
-- 第 4 周 · [Mini Autograd 自动微分](labs/03-mini-autograd) · [下载 ZIP](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w04-autograd-v1/03-mini-autograd.zip)
-- 第 5 周 · [NumPy Mini MLP 与 XOR](labs/04-mini-mlp) · [下载 ZIP](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w05-mini-mlp-v2/04-mini-mlp.zip)
-- 第 6 周 · [NumPy 单头与多头 Self-Attention](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/w06-self-attention-v1/labs/05-mini-transformer) · [下载 ZIP](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w06-self-attention-v1/05-mini-transformer.zip)
-- 第 7 周 · [NumPy Decoder Block](labs/05-mini-transformer/docs/decoder_block.md) · [下载 ZIP](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w07-decoder-block-v1/05-mini-transformer.zip)
-- 第 8 周 · [纯 Python BPE Tokenizer](labs/06-mini-gpt) · [下载 ZIP](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w08-bpe-v1/06-mini-gpt.zip)
-- 第 9 周 · [字符级 Mini GPT 训练与生成](labs/06-mini-gpt/docs/mini_gpt.md) · [下载 ZIP](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w09-mini-gpt-v1/w09-mini-gpt.zip)
-- 第 10–11 周 · [延伸 Mini GPT](labs/06-mini-gpt) · [下载 ZIP](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-10-11-mini-gpt.zip)
-- 第 12–15 周 · [Mini LLM Lab](labs/07-mini-llm-lab) · [下载 ZIP](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-12-15-mini-llm-lab.zip)
-- 第 16–17 周 · [LLM 服务化](labs/08-llm-serving) · [下载 ZIP](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-16-17-llm-serving.zip)
-- 第 18–19 周 · [Enterprise RAG](labs/09-enterprise-rag) · [下载 ZIP](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-18-19-enterprise-rag.zip)
-- 第 20–22 周 · [Mini Agent Runtime](labs/10-mini-agent-runtime) · [下载 ZIP](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-20-22-mini-agent-runtime.zip)
-- 第 23–25 周 · [Coding Agent](labs/11-coding-agent) · [下载 ZIP](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-23-25-coding-agent.zip)
-- 第 27–28 周 · [Agent 评估与 Trace](labs/12-agent-evaluation) · [下载 ZIP](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-27-28-agent-evaluation.zip)
-- 第 29 周 · [生产化交付](labs/13-production-ai) · [下载 ZIP](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-29-production-ai.zip)
-- 第 26、30 周 · [Mini Software Factory](labs/14-mini-software-factory) · [下载 ZIP](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-26-30-mini-software-factory.zip)
-
 [课程地图](https://aigeekops.github.io/building-ai-systems-from-scratch-map/)
+
+## 克隆仓库
+
+首次运行时克隆 course-code 分支。进入仓库根目录，按课程地图中本周的「运行方法」切换到对应版本，再进入练习目录。
+
+```bash
+git clone --branch course-code https://github.com/aigeekops/building-ai-systems-from-scratch-map.git learn-by-building
+cd learn-by-building
+```
+
+## 按周查看
+
+- 第 1 周 · Python 工程基础 · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/c9fae2a538b5b67b9373430ea14dbd51b5440bfb/labs/01-python-starter)
+- 第 2 周 · 数学基础 · [打开 Notebook](https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/c9fae2a538b5b67b9373430ea14dbd51b5440bfb/labs/02-numpy-math/README.md) · [下载 .ipynb](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w02-numpy-v1/numpy-math.ipynb)
+- 第 3 周 · 机器学习 · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/12dbfbf4efea1831df32b512076001d19336e5b6/labs/03-linear-regression)
+- 第 4 周 · 自动微分 · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/9c116b1461ac7690275207facd70d30b99021a0e/labs/03-mini-autograd)
+- 第 5 周 · 神经网络 · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/4882b6ffb729fb417777b92696d272881ff39d95/labs/04-mini-mlp)
+- 第 6 周 · Attention · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/9f39d0e673ac7760c922b1065d304a13f10f7da8/labs/05-mini-transformer)
+- 第 7 周 · Transformer · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/98240fa79cb794751aab3076423a98edd395c55c/labs/05-mini-transformer) · [练习说明](https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/98240fa79cb794751aab3076423a98edd395c55c/labs/05-mini-transformer/docs/decoder_block.md)
+- 第 8 周 · Tokenizer · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/216248922d2044aca6cdbd1f9997599278416a5c/labs/06-mini-gpt)
+- 第 9 周 · Mini GPT · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/f170e96b7bad114ee737b0498dadc51a37de9982/labs/06-mini-gpt) · [练习说明](https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/f170e96b7bad114ee737b0498dadc51a37de9982/labs/06-mini-gpt/docs/mini_gpt.md)
+- 第 10 周 · 现代 LLM 架构零件 · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/06-mini-gpt) · [练习说明](https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/06-mini-gpt/docs/week10.md)
+- 第 11 周 · 数据与预训练 · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/06-mini-gpt) · [练习说明](https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/06-mini-gpt/docs/week11.md)
+- 第 12 周 · 微调 · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab) · [练习说明](https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week12.md)
+- 第 13 周 · 对齐 · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab) · [练习说明](https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week13.md)
+- 第 14 周 · 推理优化 · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab) · [练习说明](https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week14.md)
+- 第 15 周 · 推理框架 · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab) · [练习说明](https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week15.md)
+- 第 16 周 · 模型服务 · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/08-llm-serving) · [练习说明](https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/08-llm-serving/docs/week16.md)
+- 第 17 周 · 结构化输出 · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/08-llm-serving) · [练习说明](https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/08-llm-serving/docs/week17.md)
+- 第 18 周 · RAG · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/09-enterprise-rag) · [练习说明](https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/09-enterprise-rag/docs/week18.md)
+- 第 19 周 · 检索评估 · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/09-enterprise-rag) · [练习说明](https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/09-enterprise-rag/docs/week19.md)
+- 第 20 周 · Agent Loop · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime) · [练习说明](https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime/docs/week20.md)
+- 第 21 周 · Agent Runtime · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime) · [练习说明](https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime/docs/week21.md)
+- 第 22 周 · MCP · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime) · [练习说明](https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime/docs/week22.md)
+- 第 23 周 · Coding Agent · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent) · [练习说明](https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent/docs/week23.md)
+- 第 24 周 · Sandbox · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent) · [练习说明](https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent/docs/week24.md)
+- 第 25 周 · Harness · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent) · [练习说明](https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent/docs/week25.md)
+- 第 26 周 · Orchestration · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/14-mini-software-factory) · [练习说明](https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/14-mini-software-factory/docs/week26.md)
+- 第 27 周 · Evaluation · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/12-agent-evaluation) · [练习说明](https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/12-agent-evaluation/docs/week27.md)
+- 第 28 周 · 模型评估与红队 · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/12-agent-evaluation) · [练习说明](https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/12-agent-evaluation/docs/week28.md)
+- 第 29 周 · Production AI · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/13-production-ai) · [练习说明](https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/13-production-ai/docs/week29.md)
+- 第 30 周 · 综合项目 · [查看代码](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/14-mini-software-factory) · [练习说明](https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/14-mini-software-factory/docs/week30.md)
