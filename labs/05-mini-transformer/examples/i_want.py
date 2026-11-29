@@ -19,12 +19,18 @@ def week_two_qkv():
     return Q, K, V
 
 
-def two_head_projections():
+def two_head_inputs():
+    """返回第 6 周的两个输入位置和注意力投影矩阵。"""
     X = np.eye(4, dtype=np.float64)[:2]
     W_Q = np.array([[1, 0, 1, 0], [1, 1, 1, 0], [0, 0, 1, 0], [0, 0, 0, 1]])
     W_K = np.array([[1, 0, 2, 0], [0, 2, 1, 0], [0, 0, 1, 0], [0, 0, 0, 1]])
     W_V = np.array([[1, 0, 2, 0], [0, 1, 0, 2], [0, 0, 1, 0], [0, 0, 0, 1]])
     W_O = np.array([[1, 0, 0, 0], [0, 1, 0, 0], [1, 0, 1, 0], [0, 1, 0, 1]])
+    return X, W_Q, W_K, W_V, W_O
+
+
+def two_head_projections():
+    X, W_Q, W_K, W_V, W_O = two_head_inputs()
     Q, K, V = X @ W_Q, X @ W_K, X @ W_V
     return X, Q, K, V, W_O
 
