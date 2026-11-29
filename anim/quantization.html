@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>什么是模型量化 · Learn by Building</title>
+<link rel="stylesheet" href="player.css">
+<style>
+  .stage .heading{fill:var(--ink);font-size:24px;font-weight:600}
+  .stage .note{fill:var(--ink2);font-size:20px}
+  .stage .axis-label{fill:var(--ink2);font-size:17px}
+  .stage .weight{fill:var(--cy);font-size:24px}
+  .stage .code{fill:var(--vi);font-size:25px;letter-spacing:.12em}
+  .stage .decoded{fill:var(--ink);font-size:24px}
+  .stage .card{fill:var(--panel);stroke:var(--line2)}
+  .axis{fill:none;stroke:#6c7082;stroke-width:1.4}
+  .route{fill:none;stroke:var(--vi);stroke-width:1.5;stroke-dasharray:4 4}
+  .connector{fill:none;stroke:var(--cy);stroke-width:1.3;opacity:.6}
+  .weight-dot{fill:var(--cy);transition:transform .78s cubic-bezier(.35,.08,.34,1),fill .5s ease}
+  body[data-cur]:not([data-cur="0"]) .weight-dot{transform:translate(var(--shift),51px);fill:var(--vi)}
+  .lab{margin:26px 0 32px;border-top:1px solid var(--line);padding-top:16px;color:var(--ink2)}
+  .lab summary{color:var(--ink);cursor:pointer;font-weight:600}
+  .lab pre{margin:12px 0;padding:14px;overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;font:13px/1.65 ui-monospace,monospace}
+  .lab p{font-size:14px;margin:10px 0}
+  .lesson :focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+  @media(max-width:560px){
+    .wrap{padding-inline:12px}
+    .stage .axis-label{font-size:21px}
+    .stage .note{font-size:23px}
+    .stage .heading{font-size:27px}
+    .btns button{min-height:40px}
+  }
+  @media(prefers-reduced-motion:reduce){.weight-dot{transition:none}}
+</style>
+</head>
+<body class="lesson" data-steps="5">
+<main class="wrap">
+  <div class="top"><a href="../index.html#w14">← 学习地图第 14 周</a></div>
+
+  <header class="head">
+    <h1>什么是模型量化</h1>
+    <p class="sub">看三个小数怎样对齐刻度，再用更短的编号存起来。</p>
+  </header>
+
+  <div class="stage">
+    <svg viewBox="0 0 640 260" role="img" aria-label="权重对齐刻度、存下编号、读回近似值，再比较两个权重文件的大小">
+      <g data-out="2">
+        <text class="heading" x="50" y="44" data-out="1">模型里的三个权重</text>
+        <text class="heading" x="50" y="44" data-in="1">滑到最近的刻度</text>
+        <text class="note" x="590" y="44" text-anchor="end" data-out="1">示意值</text>
+        <text class="note" x="590" y="44" text-anchor="end" data-in="1">每格 0.1</text>
+
+        <text class="num weight" x="146" y="110" text-anchor="middle">0.36</text>
+        <text class="num weight" x="242" y="110" text-anchor="middle">0.44</text>
+        <text class="num weight" x="471.2" y="110" text-anchor="middle">1.17</text>
+        <path class="connector" d="M146 120L179.6 142 M242 120L208.4 142 M471.2 120V142"/>
+
+        <g data-in="1">
+          <path class="axis" d="M50 193H590 M50 185v16 M86 185v16 M122 185v16 M158 185v16 M194 185v16 M230 185v16 M266 185v16 M302 185v16 M338 185v16 M374 185v16 M410 185v16 M446 185v16 M482 185v16 M518 185v16 M554 185v16 M590 185v16"/>
+          <text class="num axis-label" y="224" text-anchor="middle"><tspan x="50">0</tspan><tspan x="86">1</tspan><tspan x="122">2</tspan><tspan x="158">3</tspan><tspan x="194" fill="var(--vi)">4</tspan><tspan x="230">5</tspan><tspan x="266">6</tspan><tspan x="302">7</tspan><tspan x="338">8</tspan><tspan x="374">9</tspan><tspan x="410">10</tspan><tspan x="446">11</tspan><tspan x="482" fill="var(--vi)">12</tspan><tspan x="518">13</tspan><tspan x="554">14</tspan><tspan x="590">15</tspan></text>
+          <path class="route" d="M179.6 142L194 193 M208.4 142L194 193 M471.2 142L482 193"/>
+        </g>
+        <circle class="weight-dot" cx="179.6" cy="142" r="6.5" style="--shift:14.4px"/>
+        <circle class="weight-dot" cx="208.4" cy="142" r="6.5" style="--shift:-14.4px"/>
+        <circle class="weight-dot" cx="471.2" cy="142" r="6.5" style="--shift:10.8px"/>
+      </g>
+
+      <g data-in="2" data-out="4">
+        <text class="heading" x="50" y="44" data-out="3">存下 4 位编号</text>
+        <text class="heading" x="50" y="44" data-in="3">按刻度读回</text>
+        <text class="note" x="590" y="44" text-anchor="end">共用刻度 0.1</text>
+        <g transform="translate(50 65)" text-anchor="middle">
+          <rect class="card" width="156" height="140" rx="12"/>
+          <text class="num weight" x="78" y="37">0.36</text>
+          <text class="num code" x="78" y="78">0100</text>
+          <text class="num decoded" data-in="3" x="78" y="119">0.4</text>
+        </g>
+        <g transform="translate(242 65)" text-anchor="middle">
+          <rect class="card" width="156" height="140" rx="12"/>
+          <text class="num weight" x="78" y="37">0.44</text>
+          <text class="num code" x="78" y="78">0100</text>
+          <text class="num decoded" data-in="3" x="78" y="119">0.4</text>
+        </g>
+        <g transform="translate(434 65)" text-anchor="middle">
+          <rect class="card" width="156" height="140" rx="12"/>
+          <text class="num weight" x="78" y="37">1.17</text>
+          <text class="num code" x="78" y="78">1100</text>
+          <text class="num decoded" data-in="3" x="78" y="119">1.2</text>
+        </g>
+        <text class="num note" x="320" y="237" text-anchor="middle" data-in="3">0.36 → 0.40，相差 0.04</text>
+      </g>
+
+      <g data-in="4">
+        <text class="heading" x="50" y="44">同一个模型的权重文件</text>
+        <text class="note" x="50" y="88">原始 BF16</text>
+        <text class="num note" x="590" y="88" text-anchor="end">269.06 MB</text>
+        <rect x="50" y="102" width="540" height="18" rx="4" fill="var(--cy)"/>
+        <text class="note" x="50" y="158">量化后 4 位</text>
+        <text class="num note" x="590" y="158" text-anchor="end">75.79 MB</text>
+        <rect x="50" y="172" width="540" height="18" rx="4" fill="var(--panel2)"/>
+        <rect x="50" y="172" width="152.11" height="18" rx="4" fill="var(--vi)"/>
+        <text class="note" x="50" y="229">权重文件约缩小 72%</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="hud">
+    <div class="txt" aria-live="polite">
+      <div class="stepno" id="stepno">01 / 05</div>
+      <h2 id="ttl"></h2>
+      <p id="say"></p>
+    </div>
+    <div class="ctl">
+      <div class="btns">
+        <button id="prev" type="button">上一步</button>
+        <button id="next" type="button" class="primary">下一步 →</button>
+        <button id="play" type="button">播放</button>
+      </div>
+      <div class="dots" id="dots" role="group" aria-label="跳转步骤"></div>
+    </div>
+  </div>
+
+  <details class="lab">
+    <summary>动手试一次 4 位量化</summary>
+    <p>在 Apple Silicon Mac 上用 MLX LM 跑这个例子。准备 macOS 26 和 Python 3.14，在新的练习目录执行下面的命令。</p>
+    <pre><code>python3.14 -m venv .venv
+source .venv/bin/activate
+python -m pip install mlx-lm==0.32.2
+
+model=HuggingFaceTB/SmolLM2-135M-Instruct
+mlx_lm.convert --hf-path "$model" --quantize --q-bits 4 --mlx-path ./smollm2-4bit
+
+prompt="What is the capital of France? Answer in one word."
+mlx_lm.generate --model "$model" --prompt "$prompt" --temp 0 --max-tokens 24
+mlx_lm.generate --model ./smollm2-4bit --prompt "$prompt" --temp 0 --max-tokens 24</code></pre>
+    <p>保存两次推理的输出，再按下面的方法统计原始模型缓存目录和量化模型目录各自的权重文件大小。</p>
+    <pre><code>python - &lt;&lt;'PY'
+from pathlib import Path
+from huggingface_hub import hf_hub_download
+
+model = "HuggingFaceTB/SmolLM2-135M-Instruct"
+original = Path(hf_hub_download(model, "model.safetensors", local_files_only=True))
+quantized = Path("smollm2-4bit")
+original_bytes = original.stat().st_size
+quantized_bytes = sum(weight.stat().st_size for weight in quantized.glob("*.safetensors"))
+print(f"原始权重 {original_bytes / 1_000_000:.2f} MB")
+print(f"4 位权重 {quantized_bytes / 1_000_000:.2f} MB")
+PY</code></pre>
+  </details>
+</main>
+
+<script type="application/json" id="script">
+[
+  {"t":"从三个小数开始", "say":"模型靠很多数值做计算，这些数值叫权重。这里取三个小数，看看怎样给每个权重换一种更省空间的存法。"},
+  {"t":"每个小数选最近的一格", "say":"每格相差 0.1，用 0 到 15 给刻度编号。0.36 和 0.44 都靠近 0.4，因此都落在编号 4。1.17 落在编号 12，对应 1.2。"},
+  {"t":"用四个 0 或 1 写下编号", "say":"4 位正好有 16 种组合。编号 4 写成 <code>0100</code>，编号 12 写成 <code>1100</code>。每个权重存自己的编号，这组权重共用刻度 0.1。"},
+  {"t":"拿编号乘刻度，得到近似值", "say":"读到 <code>0100</code> 就算 4 × 0.1，得到 0.4。两个原本不同的小数都读成了 0.4。这点误差是省下存储空间的代价。"},
+  {"t":"实际跑一次，看看省了多少", "say":"用 MLX LM 把 SmolLM2-135M-Instruct 的 BF16 权重量化到 4 位，再从保存目录加载。对同一个问题「法国首都是哪里」，两版都回答了巴黎。"}
+]
+</script>
+<script src="player.js"></script>
+</body>
+</html>

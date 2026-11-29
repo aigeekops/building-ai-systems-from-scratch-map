@@ -1,0 +1,65 @@
+:root {
+  color-scheme: light;
+  --ink: #12243b; --muted: #4a5e71; --surface: #fff; --paper: #eef3f7;
+  --border: #c5d3e1; --link: #124f84; --demo: #112e49; --focus: #a44812;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.65; color: var(--ink); background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.wrap { width: min(1200px, calc(100% - 3rem)); margin-inline: auto; }
+a { color: var(--link); text-underline-offset: 0.19em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+button, summary, input { font: inherit; }
+.mast { border-bottom: 1px solid var(--border); background: var(--surface); }
+.mast nav { display: flex; justify-content: space-between; align-items: baseline; padding-block: 0.9rem; gap: 1rem; }
+.mast a { font-weight: 650; }
+.brand { text-decoration: none; color: var(--muted); }
+.intro { padding: clamp(2rem, 5.5vw, 4.25rem) 0 1.9rem; border-bottom: 1px solid var(--border); }
+.week { margin: 0; color: var(--link); font-weight: 720; }
+h1 { margin: 0.35rem 0 0.7rem; font-size: clamp(2.1rem, 4.7vw, 3.7rem); letter-spacing: -0.035em; line-height: 1.23; text-wrap: balance; }
+.intro > p:last-child { font-size: 1.12rem; color: var(--muted); max-width: 54ch; margin: 0; }
+.lesson-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.85fr); gap: clamp(1.6rem, 5vw, 4.8rem); align-items: start; padding: 1.8rem 0; }
+.reading { min-width: 0; }
+.reading section + section { border-top: 1px solid var(--border); margin-top: 1.5rem; padding-top: 1.15rem; }
+h2 { margin: 0 0 0.55rem; font-size: 1.27rem; line-height: 1.46; }
+.reading p { margin: 0.65rem 0; }
+pre { margin: 0.9rem 0 0.2rem; background: var(--surface); border-left: 3px solid #6094bf; padding: 0.7rem 0.85rem; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+code, dd { font-family: ui-monospace, SFMono-Regular, Consolas, "PingFang SC", monospace; }
+.companion { display: grid; gap: 1rem; min-width: 0; }
+.demo { background: var(--demo); color: #f5f9fd; padding: 1.2rem; border-radius: 0.55rem; }
+.demo :focus-visible { outline-color: #ffcd91; }
+.frame { border-top: 1px solid #476580; padding-top: 0.75rem; }
+.frame h3 { margin: 0 0 0.65rem; font-size: 1.02rem; color: #bce3ff; }
+.frame canvas { width: 100%; }
+.frame dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.45rem; margin: 0; }
+.frame dl > div { min-width: 0; padding: 0.48rem 0.6rem; border: 1px solid #5b7691; border-radius: 0.28rem; background: #173b59; }
+.frame dl > .accent { background: #184f51; border-color: #78afaa; }
+.frame dl > .blocked { background: #674432; border-color: #dbad8b; }
+dt { color: #d1e4f5; font-size: 0.78rem; }
+dd { margin: 0.12rem 0 0; font-size: 0.95rem; line-height: 1.35; overflow-wrap: anywhere; }
+.frame p { min-height: 3.3em; margin: 0.7rem 0; font-size: 0.91rem; }
+.controls, .practice-links, .adjacent { display: flex; gap: 0.65rem; flex-wrap: wrap; }
+.controls button { background: #e7f1fb; color: var(--ink); border: 1px solid #e7f1fb; border-radius: 0.25rem; padding: 0.32rem 0.72rem; cursor: pointer; }
+.controls button:disabled { opacity: 0.64; cursor: default; background: transparent; color: #e7f1fb; }
+.counter { color: #ccdfef; font-size: 0.84rem; margin-bottom: 0; }
+.demo a { display: inline-block; margin-top: 0.65rem; color: #cbeaff; }
+.practice, .self-check, .sources { background: var(--surface); border: 1px solid var(--border); padding: 1.1rem 1.2rem; border-radius: 0.38rem; }
+.practice p { margin: 0.25rem 0 0.65rem; }
+.practice-links a { font-weight: 700; }
+.self-check summary { cursor: pointer; font-weight: 700; }
+.self-check p { margin-bottom: 0; }
+.sources { margin-top: 1rem; }
+.sources ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+.adjacent { justify-content: space-between; border-top: 1px solid var(--border); margin-top: 1.45rem; padding: 1.05rem 0 2.5rem; }
+.extra-control { display: grid; gap: 0.15rem; margin-top: 0.7rem; padding-top: 0.65rem; border-top: 1px solid #476580; }
+.extra-control input { width: min(100%, 15rem); accent-color: #8cd4ff; }
+.extra-control output { margin: 0.3rem 0; }
+@media (max-width: 760px) {
+  .wrap { width: calc(100% - 2rem); }
+  .lesson-layout { display: flex; flex-direction: column; }
+  .companion { display: contents; }
+  .demo { order: -1; }
+  .practice { order: 1; }
+}
