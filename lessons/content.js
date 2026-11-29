@@ -84,12 +84,10 @@ window.COURSE_LESSONS = {
     },
     "sources": [],
     "lab": {
-      "label": "查看 Python 工程",
+      "label": "查看 GitHub 代码",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/c9fae2a538b5b67b9373430ea14dbd51b5440bfb/labs/01-python-starter",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w01-python-v1/python-starter.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.12 和 uv。解压后进入 python-starter 目录，再运行下面的命令。",
-      "command": "uv sync --locked --extra dev\nuv run --no-sync pytest -q\nuv run --no-sync ruff check .\nuv run --no-sync mypy src"
+      "setup": "准备 Python 3.12 和 uv。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。",
+      "command": "git checkout --detach c9fae2a538b5b67b9373430ea14dbd51b5440bfb\ncd labs/01-python-starter\nuv sync --locked --extra dev\nuv run --no-sync pytest -q\nuv run --no-sync ruff check .\nuv run --no-sync mypy src"
     },
     "practice": "搭建可测试的 LLM 客户端工程骨架",
     "animation": null
@@ -554,12 +552,10 @@ window.COURSE_LESSONS = {
     "sources": [],
     "handoff": "第 2 周用 X @ W + b 得到输出，再用残差核对偏导。这周把每行换成一条数据，看残差怎样带着权重和偏置走一步。",
     "lab": {
-      "label": "查看线性回归代码",
+      "label": "查看 GitHub 代码",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/12dbfbf4efea1831df32b512076001d19336e5b6/labs/03-linear-regression",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w03-linear-regression-v1/03-linear-regression.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.12。解压后进入 03-linear-regression 目录，按下面的命令安装 NumPy 并复现训练曲线和测试集预测。",
-      "command": "python3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install -r requirements.txt\npython -m unittest discover -s tests -v\npython linear_regression.py"
+      "setup": "准备 Python 3.12。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。安装 NumPy 并复现训练曲线和测试集预测。",
+      "command": "git checkout --detach 12dbfbf4efea1831df32b512076001d19336e5b6\ncd labs/03-linear-regression\npython3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install -r requirements.txt\npython -m unittest discover -s tests -v\npython linear_regression.py"
     },
     "practice": "从零训练线性回归",
     "animation": null
@@ -646,12 +642,10 @@ window.COURSE_LESSONS = {
     "sources": [],
     "handoff": "第 3 周手算了斜率和偏置的梯度。这周把求导规则写进每次运算，让程序在一张图里沿依赖传播，再汇总共享变量的贡献。",
     "lab": {
-      "label": "查看 Mini Autograd 代码",
+      "label": "查看 GitHub 代码",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/9c116b1461ac7690275207facd70d30b99021a0e/labs/03-mini-autograd",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w04-autograd-v1/03-mini-autograd.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.9 或更新版本。解压后进入 03-mini-autograd 目录，运行测试和 XOR 训练。",
-      "command": "python3 -m unittest discover -s tests -t . -v\npython3 examples/xor.py"
+      "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。运行测试和 XOR 训练。",
+      "command": "git checkout --detach 9c116b1461ac7690275207facd70d30b99021a0e\ncd labs/03-mini-autograd\npython3 -m unittest discover -s tests -t . -v\npython3 examples/xor.py"
     },
     "practice": "实现 Mini Autograd",
     "animation": null
@@ -740,12 +734,10 @@ window.COURSE_LESSONS = {
     "sources": [],
     "handoff": "第 4 周用加法汇总共享参数收到的梯度。四条 XOR 样本一起算时，可以用 H.T @ dZ2 把同样的贡献沿样本轴收集到一处。",
     "lab": {
-      "label": "查看 Mini MLP 代码",
+      "label": "查看 GitHub 代码",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/4882b6ffb729fb417777b92696d272881ff39d95/labs/04-mini-mlp",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w05-mini-mlp-v2/04-mini-mlp.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.12。解压后进入 04-mini-mlp 目录。训练和 Softmax 的输出写入 results/，计时脚本记录同机两版的中位耗时。",
-      "command": "python3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install .\npython -m unittest discover -s tests -t . -v\npython examples/xor.py\npython examples/benchmark.py"
+      "setup": "准备 Python 3.12。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。训练和 Softmax 的输出写入 results/，计时脚本记录同机两版的中位耗时。",
+      "command": "git checkout --detach 4882b6ffb729fb417777b92696d272881ff39d95\ncd labs/04-mini-mlp\npython3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install .\npython -m unittest discover -s tests -t . -v\npython examples/xor.py\npython examples/benchmark.py"
     },
     "practice": "实现并训练 Mini MLP",
     "animation": null
@@ -838,12 +830,10 @@ window.COURSE_LESSONS = {
     "sources": [],
     "handoff": "第 5 周矩阵的一行是一条独立样本。这周的一行是同一段文字里的一个位置，注意力让这行根据分数读取其他可见位置的值。",
     "lab": {
-      "label": "查看 Self-Attention 代码",
+      "label": "查看 GitHub 代码",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/9f39d0e673ac7760c922b1065d304a13f10f7da8/labs/05-mini-transformer",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w06-self-attention-v1/05-mini-transformer.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.12。解压后进入 05-mini-transformer 目录，安装 NumPy 并运行「我想」算例。结果写到 results/attention.json。",
-      "command": "python3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install .\npython -m unittest discover -s tests -t . -v\npython examples/i_want.py"
+      "setup": "准备 Python 3.12。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。安装 NumPy 并运行「我想」算例。结果写到 results/attention.json。",
+      "command": "git checkout --detach 9f39d0e673ac7760c922b1065d304a13f10f7da8\ncd labs/05-mini-transformer\npython3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install .\npython -m unittest discover -s tests -t . -v\npython examples/i_want.py"
     },
     "practice": "实现 Self-Attention",
     "animation": null
@@ -933,12 +923,11 @@ window.COURSE_LESSONS = {
     "sources": [],
     "handoff": "第 6 周把两个注意力头拼回形状 (2,4)。这个结果和原输入等宽，所以能接上第一次残差，再进入前馈网络。",
     "lab": {
-      "label": "查看 Decoder Block 练习",
+      "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/98240fa79cb794751aab3076423a98edd395c55c/labs/05-mini-transformer/docs/decoder_block.md",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w07-decoder-block-v1/05-mini-transformer.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.12。解压后进入 05-mini-transformer 目录，复跑「我想」的 Decoder Block，并核对 results/decoder_block.json。",
-      "command": "python3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install .\npython -m unittest discover -s tests -t . -v\npython examples/decoder_demo.py"
+      "setup": "准备 Python 3.12。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。复跑「我想」的 Decoder Block，并核对 results/decoder_block.json。",
+      "command": "git checkout --detach 98240fa79cb794751aab3076423a98edd395c55c\ncd labs/05-mini-transformer\npython3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install .\npython -m unittest discover -s tests -t . -v\npython examples/decoder_demo.py",
+      "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/98240fa79cb794751aab3076423a98edd395c55c/labs/05-mini-transformer"
     },
     "practice": "实现 Decoder Block",
     "animation": null
@@ -1026,12 +1015,10 @@ window.COURSE_LESSONS = {
     "sources": [],
     "handoff": "第 7 周从每个位置已经有向量开始。这周往前走一步，看看一句话先切成哪些符号，才能给后面的嵌入层提供 ID。",
     "lab": {
-      "label": "查看 BPE Tokenizer 练习",
+      "label": "查看 GitHub 代码",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/216248922d2044aca6cdbd1f9997599278416a5c/labs/06-mini-gpt",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w08-bpe-v1/06-mini-gpt.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.9 或更新版本。解压后进入 06-mini-gpt 目录，运行单测与练习，对照 docs/reference/bpe.json。",
-      "command": "python3 -m unittest discover -s tests -t . -v\npython3 examples/train_bpe.py"
+      "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。运行单测与练习，对照 docs/reference/bpe.json。",
+      "command": "git checkout --detach 216248922d2044aca6cdbd1f9997599278416a5c\ncd labs/06-mini-gpt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/train_bpe.py"
     },
     "practice": "实现简化 BPE Tokenizer",
     "animation": null
@@ -1126,12 +1113,11 @@ window.COURSE_LESSONS = {
     "sources": [],
     "handoff": "第 8 周用 BPE 规则把文本变成 ID。这周使用每字一个 ID 的字符词表，按原文错开一格就能核对每个下一字符标签。",
     "lab": {
-      "label": "查看 Mini GPT 练习",
+      "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/f170e96b7bad114ee737b0498dadc51a37de9982/labs/06-mini-gpt/docs/mini_gpt.md",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w09-mini-gpt-v1/w09-mini-gpt.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "用 Python 3.12 和 CPU 复跑。解压后进入 w09-mini-gpt/06-mini-gpt，对照 docs/reference/mini-gpt 的曲线和逐字生成记录。",
-      "command": "python3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install -r requirements-gpt.txt\npython -m unittest tests.test_mini_gpt -v\npython examples/train_mini_gpt.py"
+      "setup": "用 Python 3.12 和 CPU 复跑。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。对照 docs/reference/mini-gpt 的曲线和逐字生成记录。",
+      "command": "git checkout --detach f170e96b7bad114ee737b0498dadc51a37de9982\ncd labs/06-mini-gpt\npython3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install -r requirements-gpt.txt\npython -m unittest tests.test_mini_gpt -v\npython examples/train_mini_gpt.py",
+      "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/f170e96b7bad114ee737b0498dadc51a37de9982/labs/06-mini-gpt"
     },
     "practice": "训练字符级 Mini GPT",
     "animation": null
@@ -1247,12 +1233,11 @@ window.COURSE_LESSONS = {
     ],
     "handoff": "第 9 周有了一条可反复运行的 Mini GPT 训练流程。这周固定数据、种子和更新次数，先替换 Decoder Block 中的归一化，观察变化。",
     "lab": {
-      "label": "查看 GitHub 练习",
+      "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/06-mini-gpt/docs/week10.md",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-10-11-mini-gpt.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.9 或更新版本，解压后进入 weeks-10-11/06-mini-gpt。这份练习需要 NumPy。",
-      "command": "python3 -m pip install -r requirements-gpt.txt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/continue_gpt.py 10"
+      "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。这份练习需要 NumPy。",
+      "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/06-mini-gpt\npython3 -m pip install -r requirements-gpt.txt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/continue_gpt.py 10",
+      "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/06-mini-gpt"
     },
     "practice": "给 Mini GPT 换 RoPE 或 RMSNorm，并估算稠密/MoE 的激活参数与显存",
     "animation": null
@@ -1354,12 +1339,11 @@ window.COURSE_LESSONS = {
     "sources": [],
     "handoff": "第 10 周固定语料比较结构。这周继续用 Mini GPT，记录训练和验证各来自哪些文档，并用参与更新的 token 数记预算。",
     "lab": {
-      "label": "查看 GitHub 练习",
+      "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/06-mini-gpt/docs/week11.md",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-10-11-mini-gpt.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.9 或更新版本，解压后进入 weeks-10-11/06-mini-gpt。这份练习需要 NumPy。",
-      "command": "python3 -m pip install -r requirements-gpt.txt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/continue_gpt.py 11"
+      "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。这份练习需要 NumPy。",
+      "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/06-mini-gpt\npython3 -m pip install -r requirements-gpt.txt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/continue_gpt.py 11",
+      "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/06-mini-gpt"
     },
     "practice": "复用 Mini GPT 搭数据管线与监控，记录训练预算",
     "animation": null
@@ -1465,12 +1449,11 @@ window.COURSE_LESSONS = {
     ],
     "handoff": "第 11 周跑通从语料更新模型的流程。拿到一个已经训练好的基座后，可以用较少参数适配新任务，这周用小矩阵把更新的形状和数量算清楚。",
     "lab": {
-      "label": "查看 GitHub 练习",
+      "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week12.md",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-12-15-mini-llm-lab.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.9 或更新版本，解压后进入 weeks-12-15/07-mini-llm-lab。这份练习需要 NumPy。",
-      "command": "python3 -m pip install -r ../06-mini-gpt/requirements-gpt.txt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 12"
+      "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。这份练习需要 NumPy。",
+      "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/07-mini-llm-lab\npython3 -m pip install -r ../06-mini-gpt/requirements-gpt.txt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 12",
+      "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab"
     },
     "practice": "手算 LoRA 的形状和参数量，对照冻结全精度/NF4 基座的 LoRA",
     "animation": null
@@ -1567,12 +1550,11 @@ window.COURSE_LESSONS = {
     ],
     "handoff": "第 12 周用 LoRA 决定哪些参数可以更新。这周把焦点移到训练信号，用同一提示词下的两条回答表示偏好。",
     "lab": {
-      "label": "查看 GitHub 练习",
+      "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week13.md",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-12-15-mini-llm-lab.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.9 或更新版本，解压后进入 weeks-12-15/07-mini-llm-lab。这份练习需要 NumPy。",
-      "command": "python3 -m pip install -r ../06-mini-gpt/requirements-gpt.txt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 13"
+      "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。这份练习需要 NumPy。",
+      "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/07-mini-llm-lab\npython3 -m pip install -r ../06-mini-gpt/requirements-gpt.txt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 13",
+      "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab"
     },
     "practice": "实现简化 DPO，计算 GRPO 的组内相对优势",
     "animation": null
@@ -1684,12 +1666,11 @@ window.COURSE_LESSONS = {
     ],
     "handoff": "第 13 周通过偏好损失改变回答的排序。进入部署后要看一份已训练权重怎样保存，这周拿第 9 周的 Mini GPT 逐项核对量化误差和输出变化。",
     "lab": {
-      "label": "查看 GitHub 练习",
+      "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week14.md",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-12-15-mini-llm-lab.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.9 或更新版本，解压后进入 weeks-12-15/07-mini-llm-lab。这份练习需要 NumPy。",
-      "command": "python3 -m pip install -r ../06-mini-gpt/requirements-gpt.txt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 14"
+      "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。这份练习需要 NumPy。",
+      "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/07-mini-llm-lab\npython3 -m pip install -r ../06-mini-gpt/requirements-gpt.txt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 14",
+      "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab"
     },
     "practice": "保存和加载 4 位 Mini GPT，对照 CPU 输出、延迟、并发和吞吐",
     "animation": {
@@ -1808,12 +1789,11 @@ window.COURSE_LESSONS = {
     ],
     "handoff": "第 14 周压缩的是权重文件。生成时还会占用一份随前缀增长的 K/V 缓存，这周分开计算它的容量和省下的重复计算。",
     "lab": {
-      "label": "查看 GitHub 练习",
+      "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week15.md",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-12-15-mini-llm-lab.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.9 或更新版本，解压后进入 weeks-12-15/07-mini-llm-lab。这份练习需要 NumPy。",
-      "command": "python3 -m pip install -r ../06-mini-gpt/requirements-gpt.txt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 15"
+      "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。这份练习需要 NumPy。",
+      "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/07-mini-llm-lab\npython3 -m pip install -r ../06-mini-gpt/requirements-gpt.txt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 15",
+      "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab"
     },
     "practice": "复跑 KV Cache 和连续批调度，并解读公开 GPU 记录",
     "animation": null
@@ -1916,12 +1896,11 @@ window.COURSE_LESSONS = {
     "sources": [],
     "handoff": "第 15 周量了模型多久出第一个字符。这周把生成接到 HTTP 接口，再检查第一段何时到达、连接失败时客户端已经看到了什么。",
     "lab": {
-      "label": "查看 GitHub 练习",
+      "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/08-llm-serving/docs/week16.md",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-16-17-llm-serving.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.9 或更新版本，解压后进入 weeks-16-17/08-llm-serving。",
-      "command": "python3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 16"
+      "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。",
+      "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/08-llm-serving\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 16",
+      "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/08-llm-serving"
     },
     "practice": "实现假模型、本地词表和 HTTP 上游的流式接口",
     "animation": null
@@ -2008,12 +1987,11 @@ window.COURSE_LESSONS = {
     "sources": [],
     "handoff": "第 16 周通过流式事件接到模型内容。整条消息交给程序之前，还要检查字段、类型和允许取值，这周用一条工单复现这个边界。",
     "lab": {
-      "label": "查看 GitHub 练习",
+      "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/08-llm-serving/docs/week17.md",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-16-17-llm-serving.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.9 或更新版本，解压后进入 weeks-16-17/08-llm-serving。",
-      "command": "python3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 17"
+      "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。",
+      "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/08-llm-serving\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 17",
+      "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/08-llm-serving"
     },
     "practice": "给服务加输出校验、降级与后端差异测试",
     "animation": null
@@ -2119,12 +2097,11 @@ window.COURSE_LESSONS = {
     "sources": [],
     "handoff": "第 17 周验证回复能否交给程序处理。这周继续追问回复依据哪份资料，让每个事实都能回到检索到的证据。",
     "lab": {
-      "label": "查看 GitHub 练习",
+      "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/09-enterprise-rag/docs/week18.md",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-18-19-enterprise-rag.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.9 或更新版本，解压后进入 weeks-18-19/09-enterprise-rag。",
-      "command": "python3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 18"
+      "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。",
+      "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/09-enterprise-rag\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 18",
+      "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/09-enterprise-rag"
     },
     "practice": "用二维向量比较原始点积和余弦排序，再构建基础 RAG",
     "animation": null
@@ -2213,12 +2190,11 @@ window.COURSE_LESSONS = {
     "sources": [],
     "handoff": "第 18 周能把退款问题连到引用文档。这周冻结查询和相关资料编号，逐题观察同一批候选经重排后是否更靠前。",
     "lab": {
-      "label": "查看 GitHub 练习",
+      "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/09-enterprise-rag/docs/week19.md",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-18-19-enterprise-rag.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.9 或更新版本，解压后进入 weeks-18-19/09-enterprise-rag。",
-      "command": "python3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 19"
+      "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。",
+      "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/09-enterprise-rag\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 19",
+      "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/09-enterprise-rag"
     },
     "practice": "构建检索评测集",
     "animation": null
@@ -2320,12 +2296,11 @@ window.COURSE_LESSONS = {
     "sources": [],
     "handoff": "第 19 周把检索做成了有输入和排名结果的步骤。这周把查资料包进一次工具调用，再看模型收到结果后决定继续还是结束。",
     "lab": {
-      "label": "查看 GitHub 练习",
+      "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime/docs/week20.md",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-20-22-mini-agent-runtime.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.9 或更新版本，解压后进入 weeks-20-22/10-mini-agent-runtime。",
-      "command": "python3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 20"
+      "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。",
+      "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/10-mini-agent-runtime\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 20",
+      "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime"
     },
     "practice": "实现 Mini Agent Loop + 5 条回归用例",
     "animation": null
@@ -2427,12 +2402,11 @@ window.COURSE_LESSONS = {
     "sources": [],
     "handoff": "第 20 周让运行时先审查模型的提议，再执行工具。这周把审查单独落到注册表，规定谁能用、填什么参数、还剩多少预算。",
     "lab": {
-      "label": "查看 GitHub 练习",
+      "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime/docs/week21.md",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-20-22-mini-agent-runtime.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.9 或更新版本，解压后进入 weeks-20-22/10-mini-agent-runtime。",
-      "command": "python3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 21"
+      "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。",
+      "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/10-mini-agent-runtime\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 21",
+      "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime"
     },
     "practice": "实现 Tool Registry",
     "animation": null
@@ -2542,12 +2516,11 @@ window.COURSE_LESSONS = {
     ],
     "handoff": "第 21 周在同一个程序内登记工具。这周把调用放到两个进程之间，从双方怎样约定名字、参数与结果来理解 MCP。",
     "lab": {
-      "label": "查看 GitHub 练习",
+      "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime/docs/week22.md",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-20-22-mini-agent-runtime.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.9 或更新版本，解压后进入 weeks-20-22/10-mini-agent-runtime。",
-      "command": "python3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 22"
+      "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。",
+      "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/10-mini-agent-runtime\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 22",
+      "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime"
     },
     "practice": "写最小 MCP server 与 client",
     "animation": null
@@ -2634,12 +2607,11 @@ window.COURSE_LESSONS = {
     "sources": [],
     "handoff": "第 22 周的客户端发现工具后拿到了资料。这周让助手用只读方式查仓库文件，并在答案里标出证据位置和建议改动。",
     "lab": {
-      "label": "查看 GitHub 练习",
+      "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent/docs/week23.md",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-23-25-coding-agent.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.9 或更新版本，解压后进入 weeks-23-25/11-coding-agent。",
-      "command": "python3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 23"
+      "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。",
+      "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/11-coding-agent\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 23",
+      "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent"
     },
     "practice": "构建只读仓库问答 Agent",
     "animation": null
@@ -2728,12 +2700,11 @@ window.COURSE_LESSONS = {
     "sources": [],
     "handoff": "第 23 周停在读文件和提出 diff。这周继续走到受控执行，逐项核对允许的命令、工作目录和等待上限。",
     "lab": {
-      "label": "查看 GitHub 练习",
+      "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent/docs/week24.md",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-23-25-coding-agent.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.9 或更新版本，解压后进入 weeks-23-25/11-coding-agent。",
-      "command": "python3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 24"
+      "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。",
+      "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/11-coding-agent\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 24",
+      "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent"
     },
     "practice": "实现受控命令执行",
     "animation": null
@@ -2820,12 +2791,11 @@ window.COURSE_LESSONS = {
     "sources": [],
     "handoff": "第 24 周把执行失败按原因分清了。这周让同一个模型走两套处理规则，观察格式错误能否修复，以及权限和预算用例是否仍符合预期。",
     "lab": {
-      "label": "查看 GitHub 练习",
+      "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent/docs/week25.md",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-23-25-coding-agent.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.9 或更新版本，解压后进入 weeks-23-25/11-coding-agent。",
-      "command": "python3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 25"
+      "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。",
+      "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/11-coding-agent\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 25",
+      "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent"
     },
     "practice": "同一模型换两套 Harness 对照",
     "animation": null
@@ -2927,12 +2897,11 @@ window.COURSE_LESSONS = {
     "sources": [],
     "handoff": "第 25 周比较的是一次模型任务的执行规则。接下来把一次交付拆成多个任务，要同时考虑依赖顺序、共享资源和从哪里恢复。",
     "lab": {
-      "label": "查看 GitHub 练习",
+      "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/14-mini-software-factory/docs/week26.md",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-26-30-mini-software-factory.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.9 或更新版本，解压后进入 weeks-26-30/14-mini-software-factory。",
-      "command": "python3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 26"
+      "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。",
+      "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/14-mini-software-factory\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 26",
+      "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/14-mini-software-factory"
     },
     "practice": "实现任务编排器",
     "animation": null
@@ -3019,12 +2988,11 @@ window.COURSE_LESSONS = {
     "sources": [],
     "handoff": "第 26 周用检查点让失败后的执行可重复。这周回到第 20、25 周的回归用例，给两版同一批输入，从逐条结果里找变化。",
     "lab": {
-      "label": "查看 GitHub 练习",
+      "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/12-agent-evaluation/docs/week27.md",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-27-28-agent-evaluation.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.9 或更新版本，解压后进入 weeks-27-28/12-agent-evaluation。",
-      "command": "python3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 27"
+      "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。",
+      "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/12-agent-evaluation\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 27",
+      "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/12-agent-evaluation"
     },
     "practice": "扩充 W20 回归集，固定模型、硬件和预算，用同一批用例对照改动前后的结果",
     "animation": null
@@ -3114,12 +3082,11 @@ window.COURSE_LESSONS = {
     "sources": [],
     "handoff": "第 27 周用成对用例找出哪一步改善。这周给评估加入授权读取、拒绝越界和评分偏差的对照，检查预期与实际证据是否一致。",
     "lab": {
-      "label": "查看 GitHub 练习",
+      "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/12-agent-evaluation/docs/week28.md",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-27-28-agent-evaluation.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.9 或更新版本，解压后进入 weeks-27-28/12-agent-evaluation。",
-      "command": "python3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 28"
+      "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。",
+      "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/12-agent-evaluation\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 28",
+      "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/12-agent-evaluation"
     },
     "practice": "模型评估；Agent 红队：工具注入、越权与数据外泄（仅限自有系统）",
     "animation": null
@@ -3207,12 +3174,11 @@ window.COURSE_LESSONS = {
     "sources": [],
     "handoff": "第 28 周把正常请求和越界请求放在一起测。这周再加入上游超时，用请求 ID 连起入口判断、降级路线和费用。",
     "lab": {
-      "label": "查看 GitHub 练习",
+      "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/13-production-ai/docs/week29.md",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-29-production-ai.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.9 或更新版本，解压后进入 weeks-29/13-production-ai。",
-      "command": "python3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 29"
+      "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。",
+      "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/13-production-ai\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 29",
+      "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/13-production-ai"
     },
     "practice": "为项目加入监控、限额、部署边界与上游算力不可用降级",
     "animation": null
@@ -3299,12 +3265,11 @@ window.COURSE_LESSONS = {
     "sources": [],
     "handoff": "第 29 周把请求限额和故障回退具体化。这周把它们与第 26 周的任务图、证据核对和恢复合起来，真正产出一个通过门禁的文件。",
     "lab": {
-      "label": "查看 GitHub 练习",
+      "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/14-mini-software-factory/docs/week30.md",
-      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w10-w30-labs-v1/weeks-26-30-mini-software-factory.zip",
-      "download_label": "下载 ZIP · GitHub",
-      "setup": "准备 Python 3.9 或更新版本，解压后进入 weeks-26-30/14-mini-software-factory。",
-      "command": "python3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 30"
+      "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。",
+      "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/14-mini-software-factory\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 30",
+      "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/14-mini-software-factory"
     },
     "practice": "端到端构建与演示，带预算上限与模型路由",
     "animation": null

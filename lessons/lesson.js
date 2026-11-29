@@ -125,6 +125,7 @@ if (lesson.sources?.length) {
 if (lesson.lab) {
   get("practice").hidden = false;
   get("practice-purpose").textContent = lesson.practice;
+  if (lesson.lab.code) get("practice-links").append(newTab("查看 GitHub 代码", lesson.lab.code));
   get("practice-links").append(newTab(lesson.lab.label, lesson.lab.preview));
   if (lesson.lab.download) get("practice-links").append(link(lesson.lab.download_label, lesson.lab.download));
 }
