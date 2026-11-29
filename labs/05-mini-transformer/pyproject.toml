@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mini-transformer"
+version = "0.1.0"
+description = "Learn by Building 第 6 周 NumPy Self-Attention 练习"
+requires-python = ">=3.9,<3.14"
+dependencies = [
+    'numpy==1.26.4; python_version < "3.10"',
+    'numpy==2.2.6; python_version >= "3.10"',
+]
+
+[tool.setuptools]
+py-modules = ["self_attention"]
