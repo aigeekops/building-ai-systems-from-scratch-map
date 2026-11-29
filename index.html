@@ -334,7 +334,7 @@ const TRACKS = [
 
 const WEEKS = [
   {w:1, m:'m1', t:'Python 工程基础', th:'Python 语法与惯用法全览：读到能读源码', pr:'搭建可测试的 LLM 客户端工程骨架', ac:'可运行项目骨架（含离线单测）', env:'local', proof:'pytest 全绿，测试注入 dummy key、不依赖真实 API key；ruff 与 mypy 通过；未配置 key 时启动报 ValidationError。', p:[{s:'theory', t:'Python 语法手册：从数据类型到异步，读完能直接读源码', st:'live', url:'https://mp.weixin.qq.com/s?__biz=MzYyNDcwNzQzMg==&mid=2247484901&idx=1&sn=e11b66ea460ec1680c7d186e06a924df'}, {s:'practice', t:'20 分钟搭出生产级 AI 工程骨架：uv、ruff、pydantic 与异步测试', st:'live', url:'https://mp.weixin.qq.com/s?__biz=MzYyNDcwNzQzMg==&mid=2247484975&idx=1&sn=a8c9a010075214cd001a269d55f9d2fe&chksm=f0321428c7459d3e93bce70ff57c8bc8311e69711019354d5e071055724b2c1afac4872ac49a#rd'}], u:null, detail:{"unit_label": "00-prerequisites/01-python-starter", "lab": {"label": "下载离线测试工程", "file": "python-starter.zip", "setup": "准备 Python 3.12 和 uv。解压后进入 python-starter 目录，再运行下面的命令。", "command": "uv sync --locked --extra dev\nuv run --no-sync pytest -q\nuv run --no-sync ruff check .\nuv run --no-sync mypy src"}, "checks": ["离线运行 7 条测试，全数通过。", "测试使用模拟响应，缺少 API Key 时得到 ValidationError。", "Ruff 和 mypy 检查均通过。"]}},
-  {w:2, m:'m1', t:'数学基础', th:'向量、矩阵与梯度直觉', pr:'用 NumPy 实现矩阵运算实验', ac:'数值实验 Notebook', env:'local', proof:'矩阵乘法与梯度数值能对上手算；Notebook 从空环境可重跑。', p:[{s:'theory', t:'矩阵乘法到底在算什么：从向量到梯度的直觉', st:'written'}, {s:'practice', t:'用 NumPy 跑一遍矩阵运算：形状、广播与数值稳定性', st:'written'}], u:null, detail:{"unit_label": "00-prerequisites/02-numpy-math", "lab": {"label": "打开 Notebook", "file": "numpy-math.ipynb", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/main/labs/numpy-math.ipynb", "setup": "下载 .ipynb，准备 Python 3.12，在文件所在目录运行下面的命令。也可以用支持 Notebook 的编辑器选择此环境后从头运行。", "command": "python3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install numpy==2.2.6 ipykernel==6.30.1 nbconvert==7.16.6\npython -m nbconvert --to notebook --execute numpy-math.ipynb --output numpy-math.executed.ipynb"}, "checks": ["矩阵乘积和加偏置的结果均与手算一致。", "解析梯度与中心差分的绝对误差不超过 1e-8。", "从空内核运行 Notebook，全部单元格通过。"]}},
+  {w:2, m:'m1', t:'数学基础', th:'向量、矩阵与梯度直觉', pr:'用 NumPy 实现矩阵运算实验', ac:'数值实验 Notebook', env:'local', proof:'注意力、前馈投影、词表损失和梯度都与手算一致。能复现广播错位、过小步长与指数溢出。Notebook 从空内核可重跑。', p:[{s:'theory', t:'矩阵乘法到底在算什么：从向量到梯度的直觉', st:'written'}, {s:'practice', t:'用 NumPy 跑一遍矩阵运算：形状、广播与数值稳定性', st:'written'}], u:null, detail:{"unit_label": "00-prerequisites/02-numpy-math", "lab": {"label": "打开 Notebook", "preview": "labs/numpy-math.html", "setup": "打开只读预览核对代码和预期输出，再从 GitHub 下载同一版 .ipynb。在文件所在目录用 Python 3.12 运行下面的命令，也可以用 Notebook 编辑器按实践篇第 2–6 节顺序运行。", "command": "python3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install numpy==2.2.6 ipykernel==6.30.1 nbconvert==7.16.6\npython -m nbconvert --to notebook --execute numpy-math.ipynb --output numpy-math.executed.ipynb", "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w02-numpy-v1/numpy-math.ipynb", "source": "https://raw.githubusercontent.com/aigeekops/building-ai-systems-from-scratch-map/5775d07edcc97dc58238cde5665390f618953eea/labs/numpy-math.ipynb", "sha256": "6fe786262dadcfbc41ef3a7dac191e92551c30fe9f1ea93cf3f0728a2fde3348"}, "checks": ["第二行注意力权重约为 [0.33, 0.67]，前馈输出 Z 为 [[6, -3], [3, 1]]。", "「我想」的前缀概率为 0.4，词表损失约为 0.916。", "逐位置残差 r 为 [2, 1]。权重和偏置的中心差分与解析值在 1e-8 内一致。", "词表得分整体加 1000 时直接求指数溢出，稳定计算的损失仍约为 0.916。", "从空内核顺序执行 Notebook 的 8 个代码单元格，断言全部通过。"]}},
   {w:3, m:'m1', t:'机器学习', th:'线性回归与梯度下降', pr:'从零训练线性回归', ac:'loss 曲线与预测', env:'local', proof:'固定种子下 loss 曲线可复现；训练集与测试集指标分开报告。', u:null, detail:{"unit_label": "00-prerequisites/03-linear-regression"}},
   {w:4, m:'m1', t:'自动微分', th:'计算图与链式法则', pr:'实现 Mini Autograd', ac:'自动求导测试', env:'local', proof:'数值微分对拍通过；同一计算图连续两次运行结果逐字节一致。', u:'03'},
   {w:5, m:'m1', t:'神经网络', th:'MLP、激活函数与优化器', pr:'实现并训练 Mini MLP', ac:'可复现实验', env:'local', proof:'矩阵实现比标量实现有量级提速；softmax 在极端输入下不溢出。', u:'04'},
@@ -675,7 +675,8 @@ function open(w, remember){
   const done = progress.done.has(x.w);
   const tracks = trackOfWeek(x.w);
   const lab = x.detail?.lab;
-  const labFile = lab ? `labs/${encodeURIComponent(lab.file)}` : '';
+  const labFile = lab?.file ? `labs/${encodeURIComponent(lab.file)}` : '';
+  const labDownload = lab?.download || (lab?.preview ? labFile : '');
   const checks = x.detail?.checks || [x.proof];
   const checked = Array.isArray(progress.checks[w]) ? progress.checks[w] : [];
   const checkItems = checks.map((item, i) =>
@@ -713,7 +714,7 @@ function open(w, remember){
     ${lab ? `<div class="fld lab">
       <div class="acts">
         <a class="go" href="${esc(lab.preview || labFile)}" ${lab.preview ? 'target="_blank" rel="noopener"' : 'download'} data-lab>${esc(lab.label)}</a>
-        ${lab.preview ? `<a href="${esc(labFile)}" download data-lab>下载 .ipynb</a>` : ''}
+        ${labDownload ? `<a href="${esc(labDownload)}" ${lab.download ? 'target="_blank" rel="noopener"' : 'download'} data-lab>下载 .ipynb${lab.download ? ' · GitHub' : ''}</a>` : ''}
       </div>
       <details><summary>运行方法</summary><p>${esc(lab.setup)}</p><pre><code>${esc(lab.command)}</code></pre></details>
     </div>` : ''}
