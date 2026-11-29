@@ -7,5 +7,6 @@
 - 第 5 周 · [NumPy Mini MLP 与 XOR](labs/04-mini-mlp) · [下载 ZIP](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w05-mini-mlp-v2/04-mini-mlp.zip)
 - 第 6 周 · [NumPy 单头与多头 Self-Attention](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/w06-self-attention-v1/labs/05-mini-transformer) · [下载 ZIP](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w06-self-attention-v1/05-mini-transformer.zip)
 - 第 7 周 · [NumPy Decoder Block](labs/05-mini-transformer/docs/decoder_block.md) · [下载 ZIP](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w07-decoder-block-v1/05-mini-transformer.zip)
+- 第 8 周 · [纯 Python BPE Tokenizer](labs/06-mini-gpt) · [下载 ZIP](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w08-bpe-v1/06-mini-gpt.zip)
 
 [课程地图](https://aigeekops.github.io/building-ai-systems-from-scratch-map/)
