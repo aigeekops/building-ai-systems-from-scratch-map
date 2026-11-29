@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="694" height="352" viewBox="0 0 694 352" role="img" aria-labelledby="title desc" font-family="system-ui, sans-serif" font-size="12" fill="#334155">
+  <title id="title">Mini GPT training loss</title>
+  <desc id="desc">Mean training corpus cross-entropy falls from 3.7586 to 0.4362 in 1000 updates.</desc>
+  <rect width="694" height="352" fill="#FFFFFF"/>
+  <text x="58" y="27" font-size="17" font-weight="600" fill="#0F172A">Mini GPT · Training loss</text>
+  <text x="58" y="46" font-size="12">Mean cross-entropy on the same 75 next-character targets</text>
+  <path d="M58 296.0H662" stroke="#CBD5E1"/> <text x="48" y="300.0" text-anchor="end">0</text> <path d="M58 236.0H662" stroke="#CBD5E1"/> <text x="48" y="240.0" text-anchor="end">1</text> <path d="M58 176.0H662" stroke="#CBD5E1"/> <text x="48" y="180.0" text-anchor="end">2</text> <path d="M58 116.0H662" stroke="#CBD5E1"/> <text x="48" y="120.0" text-anchor="end">3</text> <path d="M58 56.0H662" stroke="#CBD5E1"/> <text x="48" y="60.0" text-anchor="end">4</text>
+  <path d="M58 56V296H662" fill="none" stroke="#64748B"/>
+  <text x="58.0" y="318" text-anchor="middle">0</text> <text x="178.8" y="318" text-anchor="middle">200</text> <text x="299.6" y="318" text-anchor="middle">400</text> <text x="420.4" y="318" text-anchor="middle">600</text> <text x="541.2" y="318" text-anchor="middle">800</text> <text x="662.0" y="318" text-anchor="middle">1000</text>
+  <polyline points="58.0,70.5 88.2,198.1 118.4,224.8 148.6,237.2 178.8,246.3 209.0,251.2 239.2,251.7 269.4,252.8 299.6,256.1 329.8,258.8 360.0,258.2 390.2,261.0 420.4,263.2 450.6,267.9 480.8,267.4 511.0,266.8 541.2,267.8 571.4,264.2 601.6,267.4 631.8,269.6 662.0,269.8" fill="none" stroke="#2563EB" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="662" cy="269.8" r="3.5" fill="#2563EB"/>
+  <text x="654" y="260.8" text-anchor="end" font-weight="600">0.4362</text>
+  <text x="360" y="339" text-anchor="middle">SGD updates</text>
+</svg>

@@ -1,5 +1,7 @@
 # 第 8 周 · 纯 Python BPE Tokenizer
 
+[第 9 周 Mini GPT 练习](docs/mini_gpt.md)沿用第 7 周的 Decoder Block，接着做字符级训练与生成。
+
 ## 解决什么问题
 
 用五条短句练习一次完整的 BPE。先把每条文本拆成字符，数相邻符号对，逐轮学出合并规则，再用固定的规则把新文本编码为整数 ID。解码把这些 ID 还原为原文。
@@ -13,7 +15,7 @@
 解压后进入 `06-mini-gpt` 目录。先跑单测，再运行训练与编码示例。
 
 ```bash
-python3 -m unittest discover -s tests -t . -v
+python3 -m unittest tests.test_bpe -v
 python3 examples/train_bpe.py
 diff docs/reference/bpe.json results/bpe.json
 ```
