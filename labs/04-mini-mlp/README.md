@@ -63,6 +63,6 @@ Softmax 练习沿最后一轴减去最大值，使最大的指数项等于 1，�
 
 ## 文章与版本
 
-随包的 `examples/week4/` 保留第 4 周公开提交中的原始 `Value` 和 XOR 实现，用于本地对照。第 5 周发布版本为 `w05-mini-mlp-v1`。
+随包的 `examples/week4/` 保留第 4 周公开提交中的原始 `Value` 和 XOR 实现，用于本地对照。第 5 周发布版本为 `w05-mini-mlp-v2`。
 
-[第 4 周基线](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/59c7abc7d68cd0bb4bd2f7b0c99bfb3434026753/labs/03-mini-autograd) · [第 5 周课程地图](https://aigeekops.github.io/building-ai-systems-from-scratch-map/#w5) · [GitHub 发布页](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/tag/w05-mini-mlp-v1)
+[第 4 周基线](https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/w04-autograd-v1/labs/03-mini-autograd) · [第 5 周课程地图](https://aigeekops.github.io/building-ai-systems-from-scratch-map/#w5) · [GitHub 发布页](https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/tag/w05-mini-mlp-v2)
