@@ -1,0 +1,12 @@
+[project]
+name = "mini_autograd"
+version = "0.1.0"
+description = "Mini Autograd —— Learn by Building 教学单元"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/w04-autograd-v1/labs/03-mini-autograd"
+
+[tool.setuptools]
+py-modules = ["mini_autograd"]
