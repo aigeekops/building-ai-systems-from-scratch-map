@@ -303,3 +303,5 @@ if (week === 27) {
   get("extra").append(label, slider, result);
   update();
 }
+
+if (lesson.online) mountOnlineLab(lesson.online);

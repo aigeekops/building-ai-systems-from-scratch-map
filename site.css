@@ -1,13 +1,16 @@
 :root {
-  color-scheme: light;
-  --paper: #fff;
-  --ink: #242424;
-  --muted: #5e5e5e;
-  --line: #d9d9d9;
-  --line-strong: #767676;
-  --quiet: #f4f4f4;
-  --brand: #0627d4;
-  --brand-tint: color-mix(in srgb, var(--brand) 7%, var(--paper));
+  color-scheme: dark;
+  --paper: #171717;
+  --quiet: #242424;
+  --code-bg: #101010;
+  --ink: #f5f5f5;
+  --muted: #bcbcbc;
+  --line: #414141;
+  --line-strong: #808080;
+  --brand-solid: #0627d4;
+  --on-brand: #fff;
+  --brand: color-mix(in srgb, var(--brand-solid) 38%, var(--on-brand));
+  --brand-tint: color-mix(in srgb, var(--brand-solid) 17%, var(--paper));
 
   --title-size: 2.75rem;
   --section-size: 1.75rem;
@@ -52,8 +55,8 @@ code, pre, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums;
 pre {
   margin: var(--space-1) 0 0;
   padding: var(--space-2);
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--code-bg);
+  color: var(--ink);
   border-radius: 8px;
   font-size: .875rem;
   white-space: pre-wrap;
@@ -87,13 +90,13 @@ pre {
 }
 .button:not(:disabled):hover { color: var(--brand); border-color: var(--brand); }
 .button.primary, .button[aria-pressed="true"], .button[aria-current="step"] {
-  background: var(--brand);
+  background: var(--brand-solid);
   border-color: var(--brand);
-  color: var(--paper);
+  color: var(--on-brand);
   font-weight: 600;
 }
 .button.primary:not(:disabled):hover, .button[aria-pressed="true"]:hover, .button[aria-current="step"]:hover {
-  color: var(--paper);
+  color: var(--on-brand);
   text-decoration: underline;
 }
 .button:disabled { border-color: var(--line); background: var(--quiet); color: var(--muted); cursor: default; }

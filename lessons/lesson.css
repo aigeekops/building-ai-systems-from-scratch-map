@@ -96,3 +96,24 @@ dd { margin-top: 4px; font: 400 1rem/1.5 var(--mono); overflow-wrap: anywhere; }
   .adjacent { display: flex; flex-direction: column; }
   .adjacent a[data-direction="next"] { text-align: start; }
 }
+
+.online-lab { margin-top: var(--section-gap); padding-top: var(--space-3); border-top: 1px solid var(--line); scroll-margin-top: var(--space-3); }
+.online-lab > p { margin-top: var(--space-1); color: var(--muted); }
+.lab-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: var(--space-2); margin: var(--space-2) 0; }
+.lab-columns label, .lab-columns h3 { display: block; margin: 0 0 var(--space-1); font: 650 var(--small-size)/1.5 system-ui, sans-serif; }
+.lab-columns textarea, .lab-columns pre {
+  display: block;
+  width: 100%;
+  height: 19rem;
+  margin: 0;
+  padding: var(--space-2);
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--code-bg);
+  color: var(--ink);
+  font: 400 .875rem/1.6 var(--mono);
+}
+.lab-columns textarea { resize: vertical; tab-size: 4; }
+.lab-results pre { white-space: pre-wrap; }
+#online-status { font-size: var(--small-size); }

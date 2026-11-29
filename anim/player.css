@@ -54,7 +54,7 @@
 }
 .dots button::after { content: counter(step); }
 .dots button:hover { border-color: var(--brand); color: var(--brand); }
-.dots button.on { border-color: var(--brand); background: var(--brand); color: var(--paper); }
+.dots button.on { border-color: var(--brand); background: var(--brand-solid); color: var(--on-brand); }
 
 .foot {
   display: flex;

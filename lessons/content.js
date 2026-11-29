@@ -83,6 +83,11 @@ window.COURSE_LESSONS = {
       "answer": "在解析并校验响应时发现。HTTP 状态只说明这一笔请求成功到达并被处理，响应还要满足 choices 至少含一条可读取消息的约定。"
     },
     "sources": [],
+    "online": {
+      "title": "用 Python 检查模型回复",
+      "task": "先运行示例。再把 response 里的 choices 改成空列表 []，看看提示怎样变化。",
+      "code": "response = {\"choices\": [{\"message\": {\"content\": \"GIL 是全局解释器锁。\"}}]}\n\nchoices = response[\"choices\"]\nif choices:\n    answer = choices[0][\"message\"][\"content\"]\n    print(\"收到正文：\", answer)\nelse:\n    print(\"回复里找不到正文。\")"
+    },
     "lab": {
       "label": "查看 GitHub 代码",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/c9fae2a538b5b67b9373430ea14dbd51b5440bfb/labs/01-python-starter",
@@ -457,6 +462,14 @@ window.COURSE_LESSONS = {
       ]
     ],
     "handoff": "第 1 周用断言核对客户端的输入和输出。这周把核对点放到模型内部，看数组的每一轴代表什么，以及每格数值怎么来。",
+    "online": {
+      "title": "用 NumPy 算一行注意力",
+      "task": "先核对注意力份额约为 [0.33, 0.67]。再把 keys 里的 [0, 2] 改成 [0, 0]，看看模型更关注哪一项。",
+      "packages": [
+        "numpy"
+      ],
+      "code": "import numpy as np\n\nquery = np.array([1, 1])\nkeys = np.array([[1, 0], [0, 2]])\n\nscores = keys @ query\nshifted = (scores - scores.max()) / np.sqrt(query.size)\nweights = np.exp(shifted)\nweights /= weights.sum()\n\nprint(\"原始分数：\", scores.tolist())\nprint(\"注意力份额：\", weights.round(2).tolist())"
+    },
     "lab": {
       "label": "打开 Notebook",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/c9fae2a538b5b67b9373430ea14dbd51b5440bfb/labs/02-numpy-math/README.md",
@@ -551,6 +564,11 @@ window.COURSE_LESSONS = {
     },
     "sources": [],
     "handoff": "第 2 周用 X @ W + b 得到输出，再用残差核对偏导。这周把每行换成一条数据，看残差怎样带着权重和偏置走一步。",
+    "online": {
+      "title": "更新一次预测用的直线",
+      "task": "先看更新前后的误差。再把步长 rate 从 0.1 改成 1.5，观察这一步走太远会怎样。",
+      "code": "x = [-1, 1]\ny = [-1, 5]\nw, b = 0, 0\nrate = 0.1\n\nerrors = [w * xi + b - yi for xi, yi in zip(x, y)]\nbefore = sum(e ** 2 for e in errors) / len(x)\n\nw -= rate * 2 * sum(xi * e for xi, e in zip(x, errors)) / len(x)\nb -= rate * 2 * sum(errors) / len(x)\nafter = sum((w * xi + b - yi) ** 2 for xi, yi in zip(x, y)) / len(x)\n\nprint(f\"更新前误差：{before:.2f}\")\nprint(f\"更新后误差：{after:.2f}\")"
+    },
     "lab": {
       "label": "查看 GitHub 代码",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/12dbfbf4efea1831df32b512076001d19336e5b6/labs/03-linear-regression",
