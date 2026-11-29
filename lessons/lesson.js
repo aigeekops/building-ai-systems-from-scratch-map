@@ -16,25 +16,91 @@ const weeks = Object.keys(window.COURSE_LESSONS).map(Number);
 const requested = Number(new URLSearchParams(location.search).get("week"));
 const week = weeks.includes(requested) ? requested : weeks[0];
 const lesson = window.COURSE_LESSONS[week];
+const steps = lesson.demo.steps;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const hotspots = [];
+const stepButtons = [];
+let position = 0;
+let timer = null;
+
 document.title = `第 ${week} 周 · ${lesson.title}`;
 get("back").href = `../#w${week}`;
 get("week").textContent = `第 ${week} 周`;
 get("title").textContent = lesson.title;
 get("intro").textContent = lesson.intro;
+document.body.classList.toggle("with-architecture", lesson.sections.some((topic) => topic.figure?.hotspots));
+
+function showFigure(data) {
+  const figure = document.createElement("figure");
+  const art = document.createElement("div");
+  art.className = "figure-art";
+  const img = document.createElement("img");
+  img.src = data.path;
+  img.alt = data.alt;
+  img.width = data.width;
+  img.height = data.height;
+  img.decoding = "async";
+  img.loading = data.hotspots ? "eager" : "lazy";
+  art.append(img);
+  for (const {step, box: [left, top, width, height]} of data.hotspots ?? []) {
+    const hotspot = document.createElement("button");
+    hotspot.type = "button";
+    hotspot.className = "figure-hotspot";
+    const label = steps[step].shortTitle;
+    hotspot.title = label;
+    hotspot.setAttribute("aria-label", `看图中${label}的算例`);
+    Object.assign(hotspot.style, {
+      left: `${100 * left / data.width}%`,
+      top: `${100 * top / data.height}%`,
+      width: `${100 * width / data.width}%`,
+      height: `${100 * height / data.height}%`,
+    });
+    hotspot.addEventListener("click", () => {
+      pause();
+      draw(step);
+      get("demo-title").scrollIntoView({block: "nearest", behavior: reduced.matches ? "auto" : "smooth"});
+    });
+    art.append(hotspot);
+    hotspots.push([hotspot, step]);
+  }
+  const caption = element("figcaption", data.caption);
+  const fullSize = link("放大查看", data.path);
+  fullSize.target = "_blank";
+  fullSize.rel = "noopener";
+  caption.append(" ", fullSize);
+  figure.append(art, caption);
+  return figure;
+}
 
 for (const topic of lesson.sections) {
   const section = document.createElement("section");
-  section.append(element("h2", topic.title), ...topic.body.map((text) => element("p", text)));
+  if (topic.id) section.id = topic.id;
+  section.append(element("h2", topic.title));
+  if (topic.figure?.hotspots) section.append(showFigure(topic.figure));
+  section.append(...topic.body.map((text) => element("p", text)));
   if (topic.formula) {
     const pre = document.createElement("pre");
     pre.append(element("code", topic.formula));
     section.append(pre);
+  }
+  if (topic.figure && !topic.figure.hotspots) section.append(showFigure(topic.figure));
+  if (topic.notebook) {
+    const code = document.createElement("pre");
+    code.className = "notebook-code";
+    code.append(element("code", topic.notebook.code));
+    section.append(code, link(topic.notebook.label, lesson.lab.preview + topic.notebook.fragment));
   }
   get("reading").append(section);
 }
 
 get("question").textContent = lesson.check.question;
 get("answer").textContent = lesson.check.answer;
+for (const {question, answer} of lesson.extraChecks ?? []) {
+  const detail = document.createElement("details");
+  detail.className = "self-check";
+  detail.append(element("summary", question), element("p", answer));
+  get("self-checks").append(detail);
+}
 if (lesson.sources?.length) {
   get("sources").hidden = false;
   for (const [name, url] of lesson.sources) {
@@ -46,21 +112,33 @@ if (lesson.sources?.length) {
 if (lesson.lab) {
   get("practice").hidden = false;
   get("practice-purpose").textContent = lesson.practice;
-  get("practice-links").append(link("查看 GitHub 练习", lesson.lab.preview),
-    link("下载 ZIP · GitHub", lesson.lab.download));
+  get("practice-links").append(link(lesson.lab.label, lesson.lab.preview));
+  if (lesson.lab.download) get("practice-links").append(link(lesson.lab.download_label, lesson.lab.download));
 }
 const index = weeks.indexOf(week);
 for (const [offset, action] of [[-1, "上一周"], [1, "下一周"]]) {
   const target = weeks[index + offset];
   if (target) get("adjacent").append(link(`${action}　${window.COURSE_LESSONS[target].title}`, `?week=${target}`));
-  else if (offset === -1) get("adjacent").append(link("第 9 周　Mini GPT", "../#w9"));
 }
 
-const steps = lesson.demo.steps;
-const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 get("demo-title").textContent = lesson.demo.title;
-let position = 0;
-let timer = null;
+let topicLink = null;
+if (steps[0].shortTitle) {
+  const stage = document.createElement("div");
+  stage.className = "stage-picker";
+  stage.setAttribute("role", "group");
+  stage.setAttribute("aria-label", "选择架构图上的计算阶段");
+  steps.forEach((step, stepIndex) => {
+    const button = element("button", step.shortTitle);
+    button.type = "button";
+    button.addEventListener("click", () => { pause(); draw(stepIndex); });
+    stage.append(button);
+    stepButtons.push(button);
+  });
+  get("frame").before(stage);
+  topicLink = link("看这一步的推导与代码", "#");
+  get("extra").append(topicLink);
+}
 const vectorCanvas = week === 18 ? document.createElement("canvas") : null;
 if (vectorCanvas) {
   vectorCanvas.width = 480;
@@ -124,6 +202,11 @@ function draw(index, motion = true) {
   get("counter").textContent = `第 ${position + 1} 步，共 ${steps.length} 步`;
   get("previous").disabled = position === 0;
   get("next").disabled = position === steps.length - 1;
+  stepButtons.forEach((button, i) => button.setAttribute("aria-current", i === position ? "step" : "false"));
+  for (const [button, i] of hotspots) {
+    button.setAttribute("aria-pressed", String(i === (step.highlight ?? position)));
+  }
+  if (topicLink) topicLink.href = `#${step.topic}`;
   if (vectorCanvas) {
     vectorCanvas.hidden = position === steps.length - 1;
     if (!vectorCanvas.hidden) plotVectors(position === 2);

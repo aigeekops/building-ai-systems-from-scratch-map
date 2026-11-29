@@ -1,5 +1,1133 @@
 // 由 scripts/plan_sync.py 生成，勿手改。
 window.COURSE_LESSONS = {
+  "1": {
+    "title": "把第一次模型调用做成可以测试的程序",
+    "intro": "给客户端发一句「用一句话解释 GIL」，希望收到一段可打印的文字。先确定程序在哪一步信任配置、在哪一步信任响应，才能把成功、超时和坏数据分别复现。",
+    "sections": [
+      {
+        "title": "先让配置在启动时说清楚",
+        "body": [
+          "客户端发请求前需要知道 API 地址、模型名、超时时间和凭据。把这些值集中在 Settings，程序启动时统一校验。必填的 LLM_API_KEY 缺失时会立即抛出 ValidationError，报错直接指向字段。",
+          "项目用 pyproject.toml 配合 uv.lock 固定环境。下面的练习使用固定的演示键和模拟传输，同一个测试可以反复得到同样的结果。"
+        ]
+      },
+      {
+        "title": "HTTP 200 之后还要检查响应形状",
+        "body": [
+          "上游成功时返回 choices 列表，客户端需要读第一个元素中的 message.content。HTTP 状态码通过后，先把 JSON 交给 Pydantic 做结构验证，再取正文。",
+          "例如 choices=[] 是合法 JSON，也可能来自 HTTP 200。它缺少客户端准备读取的那条回答，所以练习让它在响应边界报 ValidationError。"
+        ],
+        "formula": "choices[0].message.content\n\"离线演示：GIL 是全局解释器锁。\""
+      },
+      {
+        "title": "替换传输，把失败变成用例",
+        "body": [
+          "MockTransport 拦下本来要发送的 HTTP 请求，按测试给出一份成功响应、一个空列表，或一个超时错误。请求组装与响应解析都走实际客户端代码。",
+          "pytest 检查实际结果，ruff 查常见写法问题，mypy 查类型约定。项目的七条测试覆盖同步和异步成功、坏响应、超时以及启动缺少配置。"
+        ]
+      }
+    ],
+    "demo": {
+      "title": "同一条请求经过三道检查",
+      "steps": [
+        {
+          "title": "启动时读配置",
+          "detail": "缺少必填字段就停在启动期，配置足够才构造客户端。",
+          "cells": [
+            [
+              "缺少 LLM_API_KEY",
+              "ValidationError",
+              "blocked"
+            ],
+            [
+              "模拟测试",
+              "dummy-key"
+            ]
+          ]
+        },
+        {
+          "title": "替换网络传输",
+          "detail": "离线用 MockTransport 回送固定 JSON。",
+          "cells": [
+            [
+              "请求内容",
+              "用一句话解释 GIL"
+            ],
+            [
+              "HTTP 状态",
+              "200",
+              "accent"
+            ]
+          ]
+        },
+        {
+          "title": "响应先验形状",
+          "detail": "choices 非空才能取第一个候选的 message.content。",
+          "cells": [
+            [
+              "正常响应",
+              "得到正文",
+              "accent"
+            ],
+            [
+              "choices = []",
+              "ValidationError",
+              "blocked"
+            ]
+          ]
+        }
+      ]
+    },
+    "check": {
+      "question": "上游返回 HTTP 200 和 choices=[]，客户端应该在哪一步发现问题？",
+      "answer": "在解析并校验响应时发现。HTTP 状态只说明这一笔请求成功到达并被处理，响应还要满足 choices 至少含一条可读取消息的约定。"
+    },
+    "sources": [],
+    "lab": {
+      "label": "查看 Python 工程",
+      "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/c9fae2a538b5b67b9373430ea14dbd51b5440bfb/labs/01-python-starter",
+      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w01-python-v1/python-starter.zip",
+      "download_label": "下载 ZIP · GitHub",
+      "setup": "准备 Python 3.12 和 uv。解压后进入 python-starter 目录，再运行下面的命令。",
+      "command": "uv sync --locked --extra dev\nuv run --no-sync pytest -q\nuv run --no-sync ruff check .\nuv run --no-sync mypy src"
+    },
+    "practice": "搭建可测试的 LLM 客户端工程骨架",
+    "animation": null
+  },
+  "2": {
+    "title": "沿 Transformer 架构图算一遍「我想」",
+    "intro": "第一个位置读到起始标记，要预测「我」。第二个位置读到「我」，要预测「想」。沿图点开各阶段，把注意力、前馈、词表概率和梯度一站站算出来。",
+    "sections": [
+      {
+        "id": "transformer-input",
+        "title": "右移输入，让每一行预测下一个字",
+        "body": [
+          "图左边把原文编码，右边用已知的译文前缀预测下一个字。训练时，把译文右移一格并补一个起始标记，使每一行的输入和本行的答案错开。嵌入与位置编码为每个输入位置提供一行向量。",
+          "顺着图右边的实线看，①注意力从其他位置汇入信息，②前馈让同一行换一组特征，③词表投影把一行特征变成候选字的得分，④损失检查正确项。下面沿用 Notebook 在各站给定的中间值，方便单独手算和复核。"
+        ],
+        "formula": "             译文输入       正确的下一字\n第一行       起始标记       我\n第二行       我             想",
+        "figure": {
+          "path": "figures/w2-transformer.png",
+          "width": 680,
+          "height": 728,
+          "alt": "原版 Transformer 编码器与解码器。图右自上而下是右移输入、①掩码自注意力、Cross-Attention、②前馈、③词表投影与 Softmax、④训练损失。下方虚线从损失指回前馈。",
+          "caption": "点图右侧的输入和算子可切换演示。实线沿前向读取，虚线沿损失向前回传。",
+          "hotspots": [
+            {
+              "step": 0,
+              "box": [
+                350,
+                145,
+                272,
+                64
+              ]
+            },
+            {
+              "step": 1,
+              "box": [
+                368,
+                267,
+                236,
+                65
+              ]
+            },
+            {
+              "step": 2,
+              "box": [
+                368,
+                423,
+                236,
+                68
+              ]
+            },
+            {
+              "step": 3,
+              "box": [
+                368,
+                530,
+                236,
+                60
+              ]
+            },
+            {
+              "step": 4,
+              "box": [
+                368,
+                614,
+                236,
+                60
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "attention",
+        "title": "① 注意力先匹配位置，再按份额取内容",
+        "body": [
+          "把输入的每一行分别投影到 Q、K、V。Q 用来发起查询，K 提供可匹配的特征，V 提供要汇总的内容。K.T 把每个键变成一列，因此 S 的第 (i,j) 格是查询 i 与键 j 的点积。两个位置对应一张 2×2 的分数表。",
+          "用「我」这一行的 Q=[1,1] 分别点乘两个 K=[1,0] 和 [0,2]，得 1 与 2。维度增加时，点积的幅度可能增大，除以 √2 能缓和 Softmax 权重过度集中。本例归一化后约为 [0.33,0.67]。起始标记行的第二项是未来位置，掩码把它的分数置为 −∞，该权重为 0。A @ V 用这些权重把 V 的行按比例加起来。",
+          "图左的编码器让源序列的位置互相汇入信息。右侧 Cross-Attention 的查询来自解码器，键与值来自编码器，译文位置因此能读取原文。第 6 周会拆开看两个注意力头怎样分配权重。"
+        ],
+        "formula": "Q = [[1,0],[1,1]] · K = [[1,0],[0,2]] · V = [[1,0],[0,1]]\nS = QKᵀ = [[1,0],[1,2]]\nA ≈ [[1,0],[0.33,0.67]]     O = A V",
+        "notebook": {
+          "fragment": "#2--核对掩码怎样改变注意力权重",
+          "label": "对照 Notebook 第 2 节 · 注意力与掩码",
+          "code": "S = Q @ K.T\nA = softmax_rows(S / np.sqrt(K.shape[1]) + mask)\nO = A @ V"
+        }
+      },
+      {
+        "id": "feed-forward",
+        "title": "② 前馈网络为什么用一行乘一列",
+        "body": [
+          "Feed Forward（FFN）对每个位置单独换特征，每行共用一组参数。第一次投影与 ReLU 得到中间特征 X。第二次投影回到原来的宽度，紧接的 Add & Norm 才能把结果和 FFN 的输入逐项相加。",
+          "本例 X 的首行是 [1,2,0]。要计算第一项输出，就把对应的三项系数 [1,2,0] 竖排为 W 的第一列，逐项相乘再求和得到 5。加 b[0]=1 得到 Z[0,0]=6。对两行、两列重复这个点积，得到完整的 Z。",
+          "若某一位置的三个输入特征全是 0，点积的结果只能是 [0,0]。偏置给两个输出特征各自一个可学的基准 [1,−1]。规则在两个位置共用，b[0] 加到第一列的各行，b[1] 加到第二列的各行。"
+        ],
+        "formula": "(2 个位置, 3 个特征) × (3 个特征, 2 项输出) → (2 个位置, 2 项输出)\nXW = [[5,−2],[2,2]]     b = [1,−1]     Z = [[6,−3],[3,1]]",
+        "figure": {
+          "path": "figures/w2-matmul.png",
+          "width": 680,
+          "height": 375,
+          "alt": "同一行 X 的三个特征，依次乘 W 第一列的三个权重，求和得 5，加第一项偏置得 6。",
+          "caption": "前馈投影求和的是中间特征轴，输出列表示新的特征。注意力分数表的列表示键位置。"
+        },
+        "notebook": {
+          "fragment": "#3--核对前馈网络为什么一行乘一列",
+          "label": "对照 Notebook 第 3 节 · 矩阵乘法与偏置",
+          "code": "XW = X @ W\nZ = XW + b"
+        }
+      },
+      {
+        "id": "vocab",
+        "title": "③ 词表投影为什么给每个候选字一列",
+        "body": [
+          "最终解码器输出 H_out 每行仍表示一个位置。要让这一行给所有候选字打分，就让 W_vocab 的每一列对应一个候选，逐列点乘得到原始分数 logits。这里给三个候选「起始」「我」「想」。",
+          "第一行 logits 为 [0,ln(8),0]。取指数得到 [1,8,1]，再除以总和 10，给「我」的概率是 0.8。第二行 logits 为 [0,0,ln(2)]，指数为 [1,1,2]，给「想」的概率是 0.5。归一化沿词表列进行，每个位置都有一份自己的概率分布。"
+        ],
+        "formula": "logits = H_out @ W_vocab\nprobabilities = [[0.10,0.80,0.10], [0.25,0.25,0.50]]",
+        "notebook": {
+          "fragment": "#4--把我想的两行概率合成损失",
+          "label": "对照 Notebook 第 4 节 · 词表概率",
+          "code": "target = np.array([1, 2])\nrows = np.arange(target.size)\nprobabilities = softmax_rows(logits)"
+        }
+      },
+      {
+        "id": "loss",
+        "title": "④ 为什么把正确字的概率变成负对数",
+        "body": [
+          "要以「我想」开头，先要在句首选中「我」，再在已知「我」的条件下选中「想」。词表列从 0 开始编号，target=[1,2] 让两行各取自己的正确列，得到 0.8 和 0.5。两步都对的概率是 0.4。",
+          "希望正确译文的概率更大。对数保留概率大小的顺序，并把多个位置的连乘改成相加。加负号后，正确概率越高，损失越小，概率为 1 时损失为 0。长序列也可以直接累加对数，省去小概率连乘时的下溢。"
+        ],
+        "formula": "P(我想) = 0.8 × 0.5 = 0.4\nL_vocab = −ln(0.4) = −ln(0.8) − ln(0.5) ≈ 0.916",
+        "notebook": {
+          "fragment": "#4--把我想的两行概率合成损失",
+          "label": "对照 Notebook 第 4 节 · 正确项与词表损失",
+          "code": "p_correct = probabilities[rows, target]\nprefix_probability = p_correct.prod()\nL_vocab = -np.log(p_correct).sum()"
+        }
+      },
+      {
+        "id": "residual",
+        "title": "回到②，先让两个预测各减掉自己的目标",
+        "body": [
+          "为了单独核对 FFN 投影的反传，练习把 Z 的第一列 [6,3] 接到局部平方损失，数值目标 y=[4,2]。整数索引 Z[:,0] 取出一维数组，预测和目标同为 (2,)，逐位置相减得到 r=[2,1]。",
+          "切片 Z[:,:1] 保留了列轴，形状是 (2,1)。它与 (2,) 的 y 按末轴广播，结果变成 (2,2)，把每条预测与两个目标各算一次。若要保留列轴，令 y[:,None] 也成 (2,1)，再一行一行相减。"
+        ],
+        "formula": "r = Z[:, 0] − y = [2,1]\nwrong = Z[:, :1] − y = [[2,4],[−1,1]]",
+        "figure": {
+          "path": "figures/w2-broadcast.png",
+          "width": 680,
+          "height": 412,
+          "alt": "整数索引取一维数组逐位置相减得到两个残差，切片保留列轴后广播得到四个差值。",
+          "caption": "写矩阵表达式前先对齐每一轴的含义。两个位置各只有一个目标。"
+        },
+        "notebook": {
+          "fragment": "#51-两行应该得到两个残差",
+          "label": "对照 Notebook 第 5.1 节 · 残差与广播",
+          "code": "y = np.array([4, 2], dtype=np.float64)\nr = Z[:, 0] - y\nwrong = Z[:, :1] - y"
+        }
+      },
+      {
+        "id": "backprop",
+        "title": "沿图中的虚线，回到共享的权重和偏置",
+        "body": [
+          "真正训练从 L_vocab 把梯度传过词表投影和解码块，来到投影输出 Z。练习用上一节的 L_square=0.5×(2²+1²)=2.5 来手算同一层的梯度。平方求导的 2 和 0.5 约掉，G 的第一列就是 r=[2,1]，从未参与局部损失的第二列是 0。",
+          "第一项输出的第二个权重被两行共用。让它加 h，两个预测分别加 2h 和 h，损失的线性变化是 (2×2+1×1)h=5h。因此 dW[1,0]=5。对偏置加 h 时两行都加 h，db[0]=2+1=3。按特征列重复这件事，就得到权重梯度 X.T @ G，输入梯度 G @ W.T 则继续传到前一层。"
+        ],
+        "formula": "G = [[2,0],[1,0]]\ndW = [[2,0],[5,0],[3,0]]     db = [3,0]\ndX = [[2,4,0],[1,2,0]]",
+        "figure": {
+          "path": "figures/w2-transformer-backprop.png",
+          "width": 680,
+          "height": 339,
+          "alt": "前馈投影把来自 Z 的梯度向三条路径分开。权重梯度 X 转置乘 G，偏置梯度为 G 的列和，输入梯度为 G 乘 W 转置。",
+          "caption": "每行贡献要汇总到共享参数上。每项输入的梯度再传给上一层。"
+        },
+        "notebook": {
+          "fragment": "#52-用同一个-g-分别算出三个梯度",
+          "label": "对照 Notebook 第 5.2 节 · 三条梯度",
+          "code": "G[:, 0] = r\ndW = X.T @ G\ndb = G.sum(axis=0)\ndX = G @ W.T"
+        }
+      },
+      {
+        "id": "numerics",
+        "title": "用两次前向和一次大得分检验实现",
+        "body": [
+          "将第一项输出的第二个权重从 2 分别拨到 2.01 和 1.99，两次局部损失为 2.55025 与 2.45025。差值除以 0.02 得到 5，和反传一致。把 h 设成 10⁻¹⁶ 时，float64 中两侧的权重都舍入回 2.0，得出的差分为 0。要先确认输入真的变化。",
+          "再回到③④。把全部词表得分加 1000，直接取指数会溢出。每行先减最大值，分子分母约掉同一倍数，概率保持原样。也可以用 logaddexp.reduce 直接求每行指数和的对数，减去正确项的得分，稳定损失仍为 0.916。"
+        ],
+        "formula": "中心差分 = (2.55025 − 2.45025) / 0.02 = 5\n对所有 logits 加 1000    直接求指数 → inf    稳定损失 ≈ 0.916",
+        "notebook": {
+          "fragment": "#53-用原理篇的步长验算一次",
+          "label": "对照 Notebook 第 5.3–6 节 · 差分与数值稳定",
+          "code": "numeric = (upper - lower) / (2 * h)\nlog_sum_exp = np.logaddexp.reduce(large_logits, axis=1)\nstable_loss = (log_sum_exp - large_logits[rows, target]).sum()"
+        }
+      }
+    ],
+    "demo": {
+      "title": "在图上跟踪两行「我想」的计算",
+      "steps": [
+        {
+          "shortTitle": "输入",
+          "topic": "transformer-input",
+          "title": "两行各有一个下一字",
+          "detail": "训练时把译文往右挪一格。每行读到当前输入后，去预测同一行的标签。",
+          "cells": [
+            [
+              "第一行",
+              "起始标记 → 我",
+              "accent"
+            ],
+            [
+              "第二行",
+              "我 → 想"
+            ]
+          ]
+        },
+        {
+          "shortTitle": "① 注意力",
+          "topic": "attention",
+          "title": "比较两个键，再给值分份额",
+          "detail": "对「我」的查询，原始分数是 [1,2]。起始标记的查询则看不到第二个位置。",
+          "cells": [
+            [
+              "起始标记行 A",
+              "[1, 0]"
+            ],
+            [
+              "「我」行 A",
+              "[0.33, 0.67]",
+              "accent"
+            ]
+          ]
+        },
+        {
+          "shortTitle": "② 前馈",
+          "topic": "feed-forward",
+          "title": "先做点积，再为这一列加偏置",
+          "detail": "第一行第一个输出来自 W 的第一列。加偏置后，两个位置仍各有两项输出。",
+          "cells": [
+            [
+              "第一格的点积",
+              "1×1 + 2×2 + 0×0 = 5"
+            ],
+            [
+              "Z[0,0]",
+              "5 + 1 = 6",
+              "accent"
+            ]
+          ]
+        },
+        {
+          "shortTitle": "③ 词表",
+          "topic": "vocab",
+          "title": "一行打分，对应一个词表分布",
+          "detail": "同一位置对三个候选打分。第一行的指数 [1,8,1] 加起来为 10。",
+          "cells": [
+            [
+              "第一行正确项",
+              "我，0.8",
+              "accent"
+            ],
+            [
+              "第二行正确项",
+              "想，0.5",
+              "accent"
+            ]
+          ]
+        },
+        {
+          "shortTitle": "④ 损失",
+          "topic": "loss",
+          "title": "两步都选对，概率先相乘",
+          "detail": "取负对数让正确答案概率越大时损失越小。两行可以在对数空间相加。",
+          "cells": [
+            [
+              "前缀概率",
+              "0.8 × 0.5 = 0.4"
+            ],
+            [
+              "L_vocab",
+              "−ln(0.4) ≈ 0.916",
+              "accent"
+            ]
+          ]
+        },
+        {
+          "shortTitle": "残差",
+          "topic": "residual",
+          "title": "把局部预测和目标按行配对",
+          "detail": "取 Z 的第一列做本层的局部算例。每个位置只减自己的目标。",
+          "cells": [
+            [
+              "预测减目标",
+              "[6,3] − [4,2]"
+            ],
+            [
+              "逐位置残差 r",
+              "[2,1]",
+              "accent"
+            ],
+            [
+              "保留列轴直接减",
+              "得到 (2,2)",
+              "blocked"
+            ]
+          ],
+          "highlight": 2
+        },
+        {
+          "shortTitle": "回传",
+          "topic": "backprop",
+          "title": "同一个参数收到两个位置的贡献",
+          "detail": "由平方损失得到 G 第一列 [2,1]。将各位置的贡献加到同一份权重和偏置。",
+          "cells": [
+            [
+              "dW[1,0]",
+              "2×2 + 1×1 = 5",
+              "accent"
+            ],
+            [
+              "db[0]",
+              "2 + 1 = 3"
+            ]
+          ],
+          "highlight": 2
+        },
+        {
+          "shortTitle": "数值核对",
+          "topic": "numerics",
+          "title": "用中心差分对拍，再把 logits 整体抬高",
+          "detail": "差分估计为 5。另一项实验把 logits 整体加 1000，减行最大值后仍可复现词表损失。",
+          "cells": [
+            [
+              "中心差分",
+              "5",
+              "accent"
+            ],
+            [
+              "稳定的 L_vocab",
+              "0.916",
+              "accent"
+            ]
+          ],
+          "highlight": 4
+        }
+      ]
+    },
+    "check": {
+      "question": "第二行给「想」的概率从 0.5 降到 0.25，损失会增加多少？",
+      "answer": "前缀概率从 0.4 降为 0.2。损失增加 −ln(0.2) + ln(0.4) = ln(2) ≈ 0.693。正确概率减半，在负对数空间表现为加上一个固定量。"
+    },
+    "extraChecks": [
+      {
+        "question": "第二个位置的第二项输出为什么是 1？",
+        "answer": "第二行 [0,1,3] 与 W 的第二列 [0,−1,1] 点积为 0×0 + 1×(−1) + 3×1 = 2，再加第二项偏置 −1，得到 1。"
+      },
+      {
+        "question": "从 Z[:, :1] 取列后，怎样相减才能只得到两个残差？",
+        "answer": "把 y 也写成列向量 y[:, None]。两边形状都是 (2,1)，得到 [[2],[1]]。若改用整数索引 Z[:, 0]，两边则都保留为形状 (2,) 的一维数组。"
+      },
+      {
+        "question": "第一项偏置的梯度为什么是 3，改动它时两行发生了什么？",
+        "answer": "偏置对每一行输出的变化率都是 1，两个位置分别贡献 2 和 1，所以共用的偏置梯度是 3。"
+      }
+    ],
+    "sources": [
+      [
+        "Attention Is All You Need · Transformer 原论文",
+        "https://arxiv.org/abs/1706.03762"
+      ]
+    ],
+    "lab": {
+      "label": "打开 Notebook",
+      "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/c9fae2a538b5b67b9373430ea14dbd51b5440bfb/labs/02-numpy-math/README.md",
+      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w02-numpy-v1/numpy-math.ipynb",
+      "download_label": "下载 .ipynb · GitHub",
+      "setup": "在 GitHub 核对 Notebook 的 8 个代码单元格和实测输出，在同一版本的附件中下载 .ipynb。在文件所在目录用 Python 3.12 运行下面的命令，也可以用 Notebook 编辑器按实践篇第 2–6 节顺序运行。",
+      "command": "python3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install numpy==2.2.6 ipykernel==6.30.1 nbconvert==7.16.6\npython -m nbconvert --to notebook --execute numpy-math.ipynb --output numpy-math.executed.ipynb"
+    },
+    "practice": "用 NumPy 实现矩阵运算实验",
+    "animation": null
+  },
+  "3": {
+    "title": "拟合一条直线，为什么要往梯度的反方向走",
+    "intro": "知道输入 x 和目标 y，想学出一条能预测的直线。先用两个点算一次更新，再对照练习里的 80 条带噪声数据。",
+    "sections": [
+      {
+        "title": "把每个样本的预测和目标配成一对",
+        "body": [
+          "取两个点 x=[−1,1]、y=[−1,5]，它们都在 3x+2 上。把 w 和 b 从 0 开始，两条预测都是 0，残差 r=ŷ−y=[1,−5]。",
+          "残差带方向，平方后两个误差都增加损失。取平均后，这次 MSE=(1²+5²)/2=13。"
+        ],
+        "formula": "ŷ = X @ w + b\nr = ŷ − y\nMSE = mean(r²)"
+      },
+      {
+        "title": "把两条残差的贡献加到同一个参数",
+        "body": [
+          "改一点 w，第一个样本的预测会按 −1 倍变化，第二个会按 1 倍变化。于是对 w 求导要用特征乘残差再求和。b 给两条预测各加同样的量，偏置梯度只需平均残差再乘 2。",
+          "此时 dw=−6，db=−4。减去 0.1 倍梯度得到 w=0.6、b=0.4，用新参数复算两点，损失变成 8.32。"
+        ],
+        "formula": "dw = (2 / n) · Xᵀr    db = 2 · mean(r)\nw ← w − η·dw          b ← b − η·db"
+      },
+      {
+        "title": "训练与检验分开报告",
+        "body": [
+          "GitHub 练习给 3x+2 的 80 条数据加噪声，用种子 42 固定数据与划分。64 条训练样本参与更新，剩下 16 条用来检验。训练 100 步后 w≈3.013668、b≈2.003385。",
+          "测试样本 x=−1 的预测约为 −1.010282，带噪目标是 −0.939057。对照损失曲线时，训练 MSE 由 7.286814 降到 0.024861，测试 MSE 单独报告为 0.019521。"
+        ]
+      }
+    ],
+    "demo": {
+      "title": "用两个点更新一次",
+      "steps": [
+        {
+          "title": "从零参数起步",
+          "detail": "同一条直线先预测两个 0。",
+          "cells": [
+            [
+              "参数 (w, b)",
+              "(0, 0)"
+            ],
+            [
+              "训练 MSE",
+              "13"
+            ]
+          ]
+        },
+        {
+          "title": "把每点的梯度加起来",
+          "detail": "x 的正负决定各位置调整斜率时的贡献方向。",
+          "cells": [
+            [
+              "残差 r",
+              "[1, −5]"
+            ],
+            [
+              "梯度 (dw, db)",
+              "(−6, −4)",
+              "accent"
+            ]
+          ]
+        },
+        {
+          "title": "沿反方向更新再预测",
+          "detail": "学习率为 0.1，预测改为 [−0.2,1]。",
+          "cells": [
+            [
+              "参数 (w, b)",
+              "(0.6, 0.4)"
+            ],
+            [
+              "训练 MSE",
+              "8.32",
+              "accent"
+            ]
+          ]
+        }
+      ]
+    },
+    "check": {
+      "question": "如果保留原参数和梯度，却把学习率设为 0，这一步会发生什么？",
+      "answer": "参数会原样保持，两个预测与损失也保持原值。梯度说明往哪边走，学习率决定实际走多少。"
+    },
+    "sources": [],
+    "lab": {
+      "label": "查看线性回归代码",
+      "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/12dbfbf4efea1831df32b512076001d19336e5b6/labs/03-linear-regression",
+      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w03-linear-regression-v1/03-linear-regression.zip",
+      "download_label": "下载 ZIP · GitHub",
+      "setup": "准备 Python 3.12。解压后进入 03-linear-regression 目录，按下面的命令安装 NumPy 并复现训练曲线和测试集预测。",
+      "command": "python3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install -r requirements.txt\npython -m unittest discover -s tests -v\npython linear_regression.py"
+    },
+    "practice": "从零训练线性回归",
+    "animation": null
+  },
+  "4": {
+    "title": "自动微分怎样把两条路的梯度都算上",
+    "intro": "设 s=3，令损失 L=s²+s。同一个 s 走了平方和直连两条路，拨动一次 s，两个结果都会变。",
+    "sections": [
+      {
+        "title": "前向同时记录值与依赖",
+        "body": [
+          "计算 u=s×s=9，随后 L=u+s=12。一个 Value 节点记下数值、父节点以及如何把梯度传给父节点。乘法记住两个输入，是因为对一边求导时需要另一边的值。"
+        ],
+        "formula": "u = s × s    L = u + s"
+      },
+      {
+        "title": "先收到全部上游贡献，再往回传",
+        "body": [
+          "从 L 的梯度 1 开始，先由加法把 1 传给 u 和 s。接着处理乘法，s 同时是左操作数与右操作数，每个位置贡献 3。把直连的 1 与两次 3 相加，梯度为 7。",
+          "拓扑逆序保证先处理使用一个值的算子。共享值的梯度用 +=，因为每条依赖都需要留下一份贡献。"
+        ],
+        "formula": "∂L/∂s = 1 + s + s = 7"
+      },
+      {
+        "title": "用两次前向核对反向",
+        "body": [
+          "把 s 各改动 ±0.01 重算 L，可得到 12.0701 和 11.9301。差值除以 0.02 仍为 7。",
+          "练习再把标量图拼成 XOR 小网络。每次更新先清除参数梯度，按本轮前向建表后执行 backward。固定种子 42，四个预测最终能按 0.5 分成正确的两类。"
+        ]
+      }
+    ],
+    "demo": {
+      "title": "回放 L=s²+s 的反向传播",
+      "steps": [
+        {
+          "title": "前向建立依赖",
+          "detail": "s 同时通向乘法和损失。",
+          "cells": [
+            [
+              "s",
+              "3"
+            ],
+            [
+              "u、L",
+              "9、12"
+            ]
+          ]
+        },
+        {
+          "title": "先走最近的加法",
+          "detail": "加法给 u 发送 1，也给 s 加上一份 1。",
+          "cells": [
+            [
+              "u.grad",
+              "1"
+            ],
+            [
+              "s 已收到",
+              "1"
+            ]
+          ]
+        },
+        {
+          "title": "再走乘法的两条边",
+          "detail": "同一个 s 在乘号两边各得到一份 3。",
+          "cells": [
+            [
+              "新贡献",
+              "3 + 3"
+            ],
+            [
+              "s.grad",
+              "7",
+              "accent"
+            ]
+          ]
+        }
+      ]
+    },
+    "check": {
+      "question": "如果 s 只从平方那条路收到梯度，得到的是多少，漏掉了哪一项？",
+      "answer": "平方的两条边共给 6。直连加法还给 1，所以完整梯度是 7。"
+    },
+    "sources": [],
+    "lab": {
+      "label": "查看 Mini Autograd 代码",
+      "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/9c116b1461ac7690275207facd70d30b99021a0e/labs/03-mini-autograd",
+      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w04-autograd-v1/03-mini-autograd.zip",
+      "download_label": "下载 ZIP · GitHub",
+      "setup": "准备 Python 3.9 或更新版本。解压后进入 03-mini-autograd 目录，运行测试和 XOR 训练。",
+      "command": "python3 -m unittest discover -s tests -t . -v\npython3 examples/xor.py"
+    },
+    "practice": "实现 Mini Autograd",
+    "animation": null
+  },
+  "5": {
+    "title": "为什么 XOR 需要隐藏层，四条样本又怎样一起算",
+    "intro": "XOR 在两个输入恰好不同的时候输出 1。第 4 周逐条算前向，再根据四条样本更新。这里把同四条样本放进一个矩阵，看看模型行为与速度分别怎样变化。",
+    "sections": [
+      {
+        "title": "让网络能画出比直线更复杂的边界",
+        "body": [
+          "把 (0,1) 与 (1,0) 标为 1，把 (0,0) 与 (1,1) 标为 0。正负样本分别占两条对角线，而对角线相交在中心，所以一条直线分不开它们。",
+          "隐藏层先组合输入得到四个新特征，再用 tanh 改变特征。两层都只做线性变换时，合起来仍只相当于一次线性变换。"
+        ],
+        "formula": "H = tanh(X @ W1 + b1)\nP = tanh(H @ W2 + b2)"
+      },
+      {
+        "title": "每一行是一条样本，列是特征",
+        "body": [
+          "四条输入的 X 是 (4,2)，中间的 H 是 (4,4)，输出 P 是 (4,1)。四行共享权重与偏置。反向的 H.T @ dZ2 把四条样本对输出层权重的贡献合起来。",
+          "两版从同一组参数训练 3000 轮，矩阵与标量的预测都约为 [0.0023,0.9504,0.9610,0.0049]。计时也要使用同一批数据、初值和轮数，才便于看到向量化减少的开销。"
+        ]
+      },
+      {
+        "title": "单独对照一个容易溢出的 Softmax",
+        "body": [
+          "XOR 的输出来自 tanh。本周另有一个词表分数实验，输入 [1000,1001,1002]。先减去行最大值变成 [−2,−1,0]，分子的共同倍数在归一化时约掉。",
+          "稳定计算得到约 [0.0900,0.2447,0.6652]，行和为 1。直接求大指数会溢出。"
+        ]
+      }
+    ],
+    "demo": {
+      "title": "跟着一批 XOR 样本走",
+      "steps": [
+        {
+          "title": "看四个角",
+          "detail": "两条对角线在中心相交，任意一条直线都分不开两类。",
+          "cells": [
+            [
+              "标签为 1",
+              "(0,1)、(1,0)",
+              "accent"
+            ],
+            [
+              "标签为 0",
+              "(0,0)、(1,1)"
+            ]
+          ]
+        },
+        {
+          "title": "同一批样本逐行变换",
+          "detail": "每行仍是一条样本，矩阵只改变每行特征数。",
+          "cells": [
+            [
+              "X → H",
+              "(4,2) → (4,4)"
+            ],
+            [
+              "H → P",
+              "(4,4) → (4,1)",
+              "accent"
+            ]
+          ]
+        },
+        {
+          "title": "对照最终四个数",
+          "detail": "在 0.5 处切分，两版给出相同的四个类别。",
+          "cells": [
+            [
+              "两版预测",
+              "[0.0023, 0.9504, 0.9610, 0.0049]"
+            ],
+            [
+              "类别",
+              "[0,1,1,0]",
+              "accent"
+            ]
+          ]
+        }
+      ]
+    },
+    "check": {
+      "question": "把隐藏层的 tanh 换成恒等映射，只保留输出层的单调 tanh，还能用一条阈值分开 XOR 吗？",
+      "answer": "不能。前两次线性变换可以合并成一次仿射变换，tanh 的固定阈值仍对应输入空间里一条直线，两条交叉的对角线依然分不开。"
+    },
+    "sources": [],
+    "lab": {
+      "label": "查看 Mini MLP 代码",
+      "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/4882b6ffb729fb417777b92696d272881ff39d95/labs/04-mini-mlp",
+      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w05-mini-mlp-v2/04-mini-mlp.zip",
+      "download_label": "下载 ZIP · GitHub",
+      "setup": "准备 Python 3.12。解压后进入 04-mini-mlp 目录。训练和 Softmax 的输出写入 results/，计时脚本记录同机两版的中位耗时。",
+      "command": "python3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install .\npython -m unittest discover -s tests -t . -v\npython examples/xor.py\npython examples/benchmark.py"
+    },
+    "practice": "实现并训练 Mini MLP",
+    "animation": null
+  },
+  "6": {
+    "title": "Attention 的一行，究竟从哪些位置取信息",
+    "intro": "继续用「我想」的两个输入位置。起始标记只能看自己，「我」所在的行可以同时看起始标记和自己。",
+    "sections": [
+      {
+        "title": "Q 和 K 负责分配份额，V 提供内容",
+        "body": [
+          "把一个位置的 Q 与每个 K 点积，得到一行匹配分数。本例「我」的查询 [1,1] 与键 [1,0]、[0,2] 分别得到 1、2。除以 √2 再做行 Softmax，权重约为 [0.3302,0.6698]。",
+          "输出用这两个权重对 V 的两行加权求和。V 刚好是单位矩阵，所以这行汇总的两个数碰巧也等于权重。"
+        ],
+        "formula": "scores = (Q @ K.T) / √d_head\nA = softmax(scores + mask)\nO = A @ V"
+      },
+      {
+        "title": "未来位置要在 Softmax 之前挡掉",
+        "body": [
+          "起始标记行的第二格对应未来位置「我」。把这项设成 −∞，指数为 0，整行就变成 [1,0]。给未来分数填 0 仍会得到 exp(0)=1。",
+          "单测再加一个第三位置，改动它以后比较前两个输出。掩码开启时前缀输出一致，关闭时前缀可以随未来值改变。"
+        ]
+      },
+      {
+        "title": "每个头计算自己的分数再拼接",
+        "body": [
+          "两头版把 Q、K、V 的形状从 (2,4) 拆成 (头数,位置数,头宽)=(2,2,2)。第二头对「我」的原始分数为 [2,1]，于是更偏向起始标记。",
+          "每个头独立缩放、掩码和汇总。沿特征轴拼接回 (2,4)，再乘 W_O 为下一层整理特征。"
+        ]
+      }
+    ],
+    "demo": {
+      "title": "一行查询，先匹配再聚合",
+      "steps": [
+        {
+          "title": "两次点积",
+          "detail": "让查询 [1,1] 分别与两个键逐项乘加。",
+          "cells": [
+            [
+              "对起始标记",
+              "1"
+            ],
+            [
+              "对「我」",
+              "2",
+              "accent"
+            ]
+          ]
+        },
+        {
+          "title": "先决定哪些位置可见",
+          "detail": "掩码改变起始标记那行，第二行仍可读两个位置。",
+          "cells": [
+            [
+              "A 的起始标记行",
+              "[1, 0]"
+            ],
+            [
+              "A 的「我」行",
+              "[0.3302, 0.6698]",
+              "accent"
+            ]
+          ]
+        },
+        {
+          "title": "给每个头一套投影",
+          "detail": "两个头给这行不同的权重，拼回一个位置的四个特征。",
+          "cells": [
+            [
+              "头 1",
+              "[0.3302, 0.6698]"
+            ],
+            [
+              "头 2",
+              "[0.6698, 0.3302]"
+            ],
+            [
+              "拼接形状",
+              "(2, 4)",
+              "accent"
+            ]
+          ]
+        }
+      ]
+    },
+    "check": {
+      "question": "注意力权重为 (头数, 查询位置数, 键位置数)。沿哪条轴归一化，为什么？",
+      "answer": "沿最后的键位置轴。固定一个头和一个查询位置，把这一行权重分配给可见的键，分配比例合计为 1。"
+    },
+    "sources": [],
+    "lab": {
+      "label": "查看 Self-Attention 代码",
+      "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/9f39d0e673ac7760c922b1065d304a13f10f7da8/labs/05-mini-transformer",
+      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w06-self-attention-v1/05-mini-transformer.zip",
+      "download_label": "下载 ZIP · GitHub",
+      "setup": "准备 Python 3.12。解压后进入 05-mini-transformer 目录，安装 NumPy 并运行「我想」算例。结果写到 results/attention.json。",
+      "command": "python3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install .\npython -m unittest discover -s tests -t . -v\npython examples/i_want.py"
+    },
+    "practice": "实现 Self-Attention",
+    "animation": null
+  },
+  "7": {
+    "title": "Decoder Block 为什么要加两次残差",
+    "intro": "把第 6 周的注意力接入一个完整解码块。沿「我想」的两行一起跟踪，每到一个 Add & Norm，都先找到它要加回哪份输入。",
+    "sections": [
+      {
+        "title": "注意力后的残差加回 X",
+        "body": [
+          "输入 X 是 (2,4)，注意力汇总并投影后也是 (2,4)。起始标记行的 X=[1,0,0,0]，注意力结果 [3,0,2,0]，逐项相加得到 R1=[4,0,2,0]。",
+          "这条直连让原输入有一条路径进入后续计算。沿同一行四个特征算均值 1.5、方差 2.75，归一化后得到 H。两行各用自己的统计量。"
+        ],
+        "formula": "R1 = X + O_attn\nH  = LayerNorm(R1)"
+      },
+      {
+        "title": "FFN 先扩宽，随后投影回输入宽度",
+        "body": [
+          "同一个位置的 H 先由 4 个特征投影到 8 个，ReLU 筛掉负值，随后压回 4 个。位置数仍是 2。这个变换对每一行用同一套参数。",
+          "第二次残差把 F 加回 FFN 的输入 H，随后再做 LayerNorm 得到 Y。这份实现中归一化放在相加之后，通常称为 Post-LN。"
+        ],
+        "formula": "U = H @ W1 + b1 → ReLU(U) → F = ReLU(U) @ W2 + b2\nR2 = H + F\nY  = LayerNorm(R2)"
+      },
+      {
+        "title": "用改动未来位置验证整个块",
+        "body": [
+          "开启因果掩码后，前两个位置的注意力输入不会混入未来内容。加法、每行 LayerNorm 与 FFN 都在各位置只处理自己的值，前缀因此保持一致。",
+          "测试对比两个条件。改动第三个位置，打开掩码时前两行 Y 不变，关掉时它们会变。"
+        ]
+      }
+    ],
+    "demo": {
+      "title": "追踪两次 Add & Norm",
+      "steps": [
+        {
+          "title": "注意力后先加回 X",
+          "detail": "起始标记行先按位置加法，再根据这行的特征统计归一化。",
+          "cells": [
+            [
+              "R1 的首行",
+              "[4, 0, 2, 0]",
+              "accent"
+            ],
+            [
+              "均值、方差",
+              "1.5、2.75"
+            ]
+          ]
+        },
+        {
+          "title": "FFN 扩宽再回到四维",
+          "detail": "特征变了，位置数始终保持为 2。",
+          "cells": [
+            [
+              "中间 U",
+              "(2, 8)"
+            ],
+            [
+              "投影 F",
+              "(2, 4)",
+              "accent"
+            ]
+          ]
+        },
+        {
+          "title": "第二次残差跟着 H",
+          "detail": "前馈层的输入是 H，所以这一处加回 H 得 R2。",
+          "cells": [
+            [
+              "相加",
+              "H + F",
+              "accent"
+            ],
+            [
+              "最后 Y",
+              "(2, 4)"
+            ]
+          ]
+        }
+      ]
+    },
+    "check": {
+      "question": "如果 FFN 的输出一直停在 (2,8)，第二次残差为什么接不上？",
+      "answer": "H 仍是 (2,4)，逐项相加需要特征宽度一致。第二次投影先把 8 个中间特征变回 4 个。"
+    },
+    "sources": [],
+    "lab": {
+      "label": "查看 Decoder Block 练习",
+      "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/98240fa79cb794751aab3076423a98edd395c55c/labs/05-mini-transformer/docs/decoder_block.md",
+      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w07-decoder-block-v1/05-mini-transformer.zip",
+      "download_label": "下载 ZIP · GitHub",
+      "setup": "准备 Python 3.12。解压后进入 05-mini-transformer 目录，复跑「我想」的 Decoder Block，并核对 results/decoder_block.json。",
+      "command": "python3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install .\npython -m unittest discover -s tests -t . -v\npython examples/decoder_demo.py"
+    },
+    "practice": "实现 Decoder Block",
+    "animation": null
+  },
+  "8": {
+    "title": "BPE 怎样从「我想」学出一个新符号",
+    "intro": "先把每句当成一串字符。频繁在一起出现的两个符号可以合成一个新符号。每次合并会改变后面的配对。",
+    "sections": [
+      {
+        "title": "先数相邻字符对",
+        "body": [
+          "语料是两条「我想学」、一条「我想吃」、一条「你想学」、一条「我想吃饭」。只在每条语料内部数相邻对。[我,想] 出现 4 次，[想,学] 出现 3 次，[想,吃] 出现 2 次。",
+          "所以第一轮把「我」与「想」合成「我想」。「我想学」随之变成 [我想,学]，原本的 [想,学] 在这条语料中已经改变。"
+        ]
+      },
+      {
+        "title": "每合并一次，重新数当前序列",
+        "body": [
+          "第二轮「我想」+「吃」与「我想」+「学」各出现 2 次。同频按 Unicode 字典序决胜，所以先合并出「我想吃」，再合并出「我想学」。剩下的相邻对频次都低于 2，练习到此停止训练。",
+          "含重叠位置时，合并从左到右且每个位置只用一次。「哈哈哈」的相邻对可数到两次，但一轮合并只能得到 [哈哈,哈]。"
+        ]
+      },
+      {
+        "title": "编码按学到的规则，解码按同一个词表",
+        "body": [
+          "把新文本「我想吃饭」先拆字符，然后按规则顺序合并为 [我想吃,饭]，得到 [265,263]。用词表对回原片段再拼接，解码返回「我想吃饭」。",
+          "遇到词表外的字符，例子用 UTF-8 字节 ID 保存它。换行、空格和「🥟」往返时都能原样还原。"
+        ]
+      }
+    ],
+    "demo": {
+      "title": "让同一句话通过三轮合并",
+      "steps": [
+        {
+          "title": "第一轮只看相邻字符",
+          "detail": "选最高频的字符对，替换它在语料中的出现。",
+          "cells": [
+            [
+              "输入示例",
+              "[我, 想, 吃, 饭]"
+            ],
+            [
+              "选中的字符对",
+              "我 + 想，4 次",
+              "accent"
+            ]
+          ]
+        },
+        {
+          "title": "重新计数再继续",
+          "detail": "兼顾「我想吃」与「我想学」，同频次按字典序。",
+          "cells": [
+            [
+              "新配对",
+              "我想 + 吃，2 次"
+            ],
+            [
+              "示例变为",
+              "[我想吃, 饭]",
+              "accent"
+            ]
+          ]
+        },
+        {
+          "title": "按词表往返",
+          "detail": "编码记录两个 ID，解码把这两个片段按原顺序接回去。",
+          "cells": [
+            [
+              "编码",
+              "[265, 263]"
+            ],
+            [
+              "解码",
+              "我想吃饭",
+              "accent"
+            ]
+          ]
+        }
+      ]
+    },
+    "check": {
+      "question": "合并「我」+「想」后，为什么还要重新统计，不能拿初始的第二高频对接着合并？",
+      "answer": "合并会替换序列中的两个位置，旧对可能已经消失。例如「我想学」里原来的「想」+「学」变成了「我想」+「学」。"
+    },
+    "sources": [],
+    "lab": {
+      "label": "查看 BPE Tokenizer 练习",
+      "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/216248922d2044aca6cdbd1f9997599278416a5c/labs/06-mini-gpt",
+      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w08-bpe-v1/06-mini-gpt.zip",
+      "download_label": "下载 ZIP · GitHub",
+      "setup": "准备 Python 3.9 或更新版本。解压后进入 06-mini-gpt 目录，运行单测与练习，对照 docs/reference/bpe.json。",
+      "command": "python3 -m unittest discover -s tests -t . -v\npython3 examples/train_bpe.py"
+    },
+    "practice": "实现简化 BPE Tokenizer",
+    "animation": null
+  },
+  "9": {
+    "title": "Mini GPT 怎样把下一字变成训练目标",
+    "intro": "给模型「我想」时，可以让它先接一个字。训练时每个位置都要回答这道题，只需把同一段文字的输入与标签错开一格。",
+    "sections": [
+      {
+        "title": "先用同一份词表把文字变成整数",
+        "body": [
+          "练习把语料里的 Unicode 字符按顺序编号，「我」的 ID 是 13，「想」是 12。取语料开头「我想吃饭。\\n」，前五个字符做输入，后五个字符做标签。",
+          "标签在每个位置都是该输入字符的下一字。最后输入句号，对应标签是换行，仍算一次预测。"
+        ],
+        "formula": "输入  x = [我, 想, 吃, 饭, 。]\n目标  y = [想, 吃, 饭, 。, 换行]"
+      },
+      {
+        "title": "一行 logits 只和一个下一字标签比",
+        "body": [
+          "字符 ID 查字符嵌入，再加位置向量。五个输入位置在单层 Decoder Block 中保持成五行，随后词表投影产生形状 (5,26) 的得分表。",
+          "比如「想」所在的第二行以「吃」作为正确答案。第 7 周的因果注意力使这行只能看已见前缀「我想」。按行取正确标签的负对数概率再平均，把梯度回传给词表投影、整个解码块和嵌入。"
+        ],
+        "formula": "五行输入 → Decoder Block → 五行 × 26 词表分数 → 平均交叉熵"
+      },
+      {
+        "title": "每轮看最后一行，再把选中的字接回输入",
+        "body": [
+          "生成从「我想」开始，取最后一行 logits 最大的候选「吃」，接成「我想吃」，下一轮再预测「苹」。一直重复，最多用最近 16 个字符作输入。",
+          "固定种子 42，在 12 行、76 个字符上更新 1000 步，训练损失从 3.758585 降到 0.436192。练习用同一组参数记录 18 个新增字符，接出「我想吃苹果。」「我想读故事。」「我想画小猫。」"
+        ]
+      }
+    ],
+    "demo": {
+      "title": "先对齐标签，再追加新字",
+      "steps": [
+        {
+          "title": "在原文上错开一格",
+          "detail": "第一个输入是「我」，标签是「想」；最后一个标签仍然占一个位置。",
+          "cells": [
+            [
+              "输入前两项",
+              "我、想"
+            ],
+            [
+              "对应标签",
+              "想、吃",
+              "accent"
+            ]
+          ]
+        },
+        {
+          "title": "每行预测下一字符",
+          "detail": "词表有 26 项，损失只取每行对应的正确标签。",
+          "cells": [
+            [
+              "logits 形状",
+              "(5, 26)"
+            ],
+            [
+              "「想」那行标签",
+              "吃",
+              "accent"
+            ]
+          ]
+        },
+        {
+          "title": "从「我想」逐字续写",
+          "detail": "每轮把上次的字变成这次的输入，使用最后一行的分数。",
+          "cells": [
+            [
+              "第一次追加",
+              "吃",
+              "accent"
+            ],
+            [
+              "第二次追加",
+              "苹",
+              "accent"
+            ],
+            [
+              "继续输出",
+              "我想吃苹果。"
+            ]
+          ]
+        }
+      ]
+    },
+    "check": {
+      "question": "为什么生成时只用最后一行 logits？",
+      "answer": "每行预测它之后的字符。只有最后一行对应当前前缀后面尚未填入的位置；前面的行各自对应前缀里已有的下一个字符。"
+    },
+    "sources": [],
+    "lab": {
+      "label": "查看 Mini GPT 练习",
+      "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/f170e96b7bad114ee737b0498dadc51a37de9982/labs/06-mini-gpt/docs/mini_gpt.md",
+      "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w09-mini-gpt-v1/w09-mini-gpt.zip",
+      "download_label": "下载 ZIP · GitHub",
+      "setup": "用 Python 3.12 和 CPU 复跑。解压后进入 w09-mini-gpt/06-mini-gpt，对照 docs/reference/mini-gpt 的曲线和逐字生成记录。",
+      "command": "python3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install -r requirements-gpt.txt\npython -m unittest tests.test_mini_gpt -v\npython examples/train_mini_gpt.py"
+    },
+    "practice": "训练字符级 Mini GPT",
+    "animation": null
+  },
   "10": {
     "title": "归一化、位置与专家路由",
     "intro": "同一个 Decoder Block 可以换掉其中一块。用一行数看 RMSNorm 改了什么，再算同样的 FFN 换成八个专家后，要存多少参数、每个 token 又会用多少。",
