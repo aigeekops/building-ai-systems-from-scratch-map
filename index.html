@@ -3,334 +3,101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
 <title>30 周教学地图 · Learn by Building：从零构建 AI 系统</title>
 <meta name="description" content="30 周、6 个模块、60 讲。先走共同主干，再按模型与系统 / Agent 工程分流；每一周都写清交付物、最低工程证据和运行环境。">
-<style>
-:root{
-  --bg:#0b0d11; --bg2:#0e1116; --panel:#12161d; --panel2:#171c25;
-  --line:#232a36; --line2:#2e3746;
-  --ink:#e7eaf0; --ink2:#b6bdcb; --muted:#818b9c;
-  --m1:#94a3b8; --m2:#22d3ee; --m3:#a78bfa; --m4:#34d399; --m5:#fbbf24; --m6:#fb7185;
-  --ok:#34d399;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font:400 15px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
-  -webkit-font-smoothing:antialiased}
-.mono{font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-button{font:inherit}
-
-/* 头 */
-header.top{padding:52px 0 0}
-.crumb{font-size:12.5px;color:var(--muted);letter-spacing:.08em}
-h1{font-size:29px;line-height:1.35;margin:12px 0 10px;letter-spacing:-.02em;font-weight:600}
-.lead{color:var(--ink2);font-size:14.5px;margin:0;max-width:700px}
-.lead b{color:var(--ink);font-weight:500}
-.stats{display:flex;flex-wrap:wrap;gap:30px;margin:22px 0 0}
-.stat{min-width:54px}
-.stat .v{font:600 22px/1 ui-monospace,monospace;letter-spacing:-.02em;color:var(--ink)}
-.stat .v.ok{color:var(--ok)}
-.stat .k{font-size:11.5px;color:var(--muted);margin-top:5px;letter-spacing:.04em}
-.publication-summary{margin:12px 0 0;font-size:12.5px;color:var(--muted)}
-.resume{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:20px 0 0}
-.resume[hidden]{display:none}
-.resume button{cursor:pointer}
-#resume-btn{display:inline-flex;align-items:center;min-height:44px;gap:8px;background:#0f2a22;border:1px solid #1f5c46;color:#a8f3cd;border-radius:9px;padding:7px 13px;font-size:13px;text-decoration:none}
-#resume-btn[hidden]{display:none}
-#resume-btn:hover{border-color:#2f8a68}
-#resume-btn b{font-weight:600;color:#e7eaf0}
-.linkbtn{background:none;border:0;color:var(--muted);font-size:12px;text-decoration:underline;text-underline-offset:3px;padding:2px}
-.linkbtn:hover{color:var(--ink2)}
-
-/* 入口：先选一条路 */
-.entry{margin:36px 0 0;border-top:1px solid var(--line);padding-top:26px}
-.ehead{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
-.ehead h2{font-size:15px;font-weight:600;margin:0}
-.ehead p{margin:0;font-size:12.5px;color:var(--muted)}
-.ecards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.ecard{display:flex;flex-direction:column;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 17px 14px;text-align:left}
-.ecard .who{font-size:11px;letter-spacing:.08em;color:var(--muted)}
-.ecard h3{font-size:15px;margin:0;font-weight:600;letter-spacing:-.01em}
-.ecard p{margin:0;font-size:12.8px;line-height:1.7;color:var(--ink2);flex:1}
-.ecard .go{align-self:flex-start;margin-top:4px;background:transparent;border:1px solid var(--line2);color:var(--ink);border-radius:7px;padding:5px 10px;font-size:12px;cursor:pointer}
-.ecard .go:hover{border-color:var(--ink2);background:var(--panel2)}
-.ecard .go.primary{background:#0f2a22;border-color:#1f5c46;color:#a8f3cd}
-.ecard .go.primary:hover{border-color:#2f8a68}
-
-/* 文章状态 */
-.st{font-size:10.5px;line-height:1.5;padding:1px 7px;border-radius:999px;flex:none;white-space:nowrap}
-.st.live{color:#8ef0c4;background:#0f2a22;border:1px solid #1f5c46}
-.st.draft{color:#f3d68a;background:#241d0c;border:1px solid #5c4a1f}
-.st.written{color:#c4ccda;background:#171c25;border:1px solid #333c4b}
-.st.planned{color:#5b6577;background:transparent;border:1px dashed #333c4b}
-
-/* 筛选 */
-.filters{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:0 0 14px}
-.fgroup{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.fl{font-size:11px;letter-spacing:.1em;color:var(--muted);margin-right:2px}
-.fchip{display:inline-flex;align-items:center;gap:5px;background:transparent;border:1px solid var(--line2);color:var(--ink2);border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer;line-height:1.5}
-.fchip i{width:7px;height:7px;border-radius:2px;display:inline-block;background:currentColor}
-.fchip:hover{border-color:#465264;color:var(--ink)}
-.fchip[aria-pressed="true"]{background:#e7eaf0;border-color:#e7eaf0;color:#0b0d11;font-weight:600}
-.fnote{font-size:11.5px;color:var(--muted);margin-left:auto}
-
-/* 六列 */
-.striphead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 8px}
-.striphead h2{font-size:15px;font-weight:600;margin:0;white-space:nowrap}
-.striphead .p{font-size:12px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;align-items:start}
-
-.col .bar{height:2px;border-radius:2px;margin-bottom:12px}
-.col .ch{margin-bottom:10px}
-.col .no{font:500 10.5px/1 ui-monospace,monospace;color:var(--muted);letter-spacing:.1em}
-.col .nm{display:block;font-size:13.5px;font-weight:600;line-height:1.45;margin-top:5px;letter-spacing:-.01em}
-.col .wk{display:block;font-size:11px;color:var(--muted);margin-top:3px}
-.col .rail{position:relative;padding-left:14px}
-.col .rail::before{content:"";position:absolute;left:3px;top:5px;bottom:5px;width:1px;background:var(--railc,#242c39);opacity:.55}
-
-.row{
-  display:flex;align-items:baseline;gap:5px;width:100%;text-align:left;cursor:pointer;
-  font:inherit;color:var(--ink);background:transparent;border:0;border-radius:6px;
-  padding:5px 6px 5px 0;margin:0 0 1px;position:relative;transition:background .14s,opacity .14s
-}
-.row::before{
-  content:"";position:absolute;left:-14px;top:11px;width:7px;height:7px;border-radius:50%;
-  background:var(--dot,#242c39);border:1.5px solid var(--bg);box-sizing:content-box
-}
-.row:hover{background:var(--panel2)}
-.row:focus-visible{outline:2px solid var(--line2);outline-offset:2px}
-.row .w{font:500 10.5px/1 ui-monospace,monospace;color:var(--muted);flex:none;width:20px}
-.row .t{font-size:12.4px;line-height:1.5;flex:1;min-width:0}
-.row .u{font:500 9.5px/1 ui-monospace,monospace;flex:none;color:var(--muted);padding:2px 4px;border-radius:3px;border:1px solid var(--line);align-self:center;margin-top:1px}
-.row .u.on{color:#06232a;background:#22d3ee;border-color:#22d3ee;font-weight:700}
-.row .u.none{border:0;color:#414a5a;padding:0 1px}
-.row .e{font:500 9px/1 ui-monospace,monospace;flex:none;color:var(--muted);align-self:center;opacity:.85;letter-spacing:-.02em}
-.row .e.gpu{color:var(--m3)}
-.row .e.api{color:var(--m4)}
-.row .ck{color:var(--ok);font-size:10px;line-height:1;flex:none;align-self:center}
-.row.anim .t::after{content:"▶";font-size:7px;color:#22d3ee;margin-left:5px;vertical-align:middle;opacity:.9}
-.row.dimbase .t{color:#5f6878}
-.row.dim{opacity:.28}
-.row.dim:hover{background:transparent}
-.row.done .t{color:#6d7788}
-.row.done .t::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--ok);margin-right:6px;vertical-align:middle;opacity:.9}
-
-/* 单元轨道 */
-.unitsec{margin-top:52px}
-.uh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:22px;margin-bottom:4px}
-.uh h2{font-size:15px;font-weight:600;margin:0;white-space:nowrap}
-.uh .p{font-size:12px;color:var(--muted);max-width:520px;text-align:right}
-.utrack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:16px}
-.ucard{
-  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
-  background:var(--panel);border:1px solid var(--line);border-radius:9px;
-  padding:10px 13px;font:inherit;color:var(--ink);transition:border-color .15s,background .15s
-}
-.ucard:hover{border-color:var(--line2);background:var(--panel2)}
-.ucard.done{border-color:#1f5c46}
-.ucard .n{font:600 11px/1 ui-monospace,monospace;color:var(--muted);flex:none}
-.ucard .nm{font-size:13px;font-weight:500;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ucard .wks{font:400 10.5px/1 ui-monospace,monospace;color:var(--muted);flex:none}
-.ucard .st{font-size:10px;padding:1px 6px;border-radius:999px;flex:none}
-.ucard .st.ok{color:#8ef0c4;background:#0f2a22;border:1px solid #1f5c46}
-.ucard .st.plan{color:#8a94a6;background:#161b23;border:1px solid #333c4b}
-.ucard .sw{font-size:10px;color:#06232a;background:#22d3ee;border-radius:4px;padding:2px 5px;flex:none;font-weight:700}
-.ucard .sw.off{color:#4b5464;background:transparent;border:1px dashed #333c4b;font-weight:400}
-
-/* 抽屉 */
-.scrim{position:fixed;inset:0;background:rgba(4,6,10,.62);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .22s;z-index:70}
-.scrim.on{opacity:1;pointer-events:auto}
-.drawer{
-  position:fixed;z-index:80;top:0;right:0;bottom:0;width:min(500px,100vw);
-  background:var(--panel);border-left:1px solid var(--line2);box-shadow:-24px 0 60px rgba(0,0,0,.5);
-  transform:translateX(102%);visibility:hidden;
-  transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s;
-  overflow-y:auto;padding:26px 26px 44px
-}
-.drawer.open{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s}
-.drawer .x{position:absolute;top:16px;right:16px;width:30px;height:30px;border-radius:50%;
-  border:1px solid var(--line2);background:var(--panel2);color:var(--ink2);font-size:15px;line-height:1;cursor:pointer}
-.drawer .x:hover{border-color:var(--ink2);color:var(--ink)}
-.dhead{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:18px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ink2);border:1px solid var(--line2);border-radius:999px;padding:1px 9px}
-.chip i{width:8px;height:8px;border-radius:2px;display:inline-block}
-.chip.wk{color:#06232a;background:#e7eaf0;border-color:#e7eaf0;font-weight:700;font-family:ui-monospace,monospace}
-.chip.env.local{color:#c4ccda}
-.chip.env.gpu{color:#d7c9ff;border-color:#4a3c72}
-.chip.env.api{color:#a8f3cd;border-color:#1f5c46}
-.drawer h3{font-size:23px;line-height:1.4;margin:0;font-weight:600;letter-spacing:-.015em;padding-right:34px}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
-.pair .p{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 13px}
-.pair .p .d{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--muted);letter-spacing:.06em;margin-bottom:5px}
-.pair .p .t{font-size:13px;line-height:1.55;color:var(--ink)}
-.pair .p .lnk{display:inline-block;margin-top:7px;font-size:11.5px;color:#a5f3fc;text-decoration:none;border-bottom:1px solid #1f5c46}
-.pair .p .lnk:hover{border-color:#22d3ee}
-.pub{display:inline-block;width:5px;height:5px;border-radius:50%;margin-left:5px;vertical-align:middle;flex:none}
-.pub.live{background:#34d399}
-.pub.draft{background:#fbbf24}
-.pub.written{background:transparent;border:1px solid #6b7789}
-.fld{margin:0 0 18px}
-.fld .lb{font-size:11px;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
-.fld p{margin:0;font-size:14px;color:var(--ink2);line-height:1.75}
-.fld .val{font-size:14px;color:var(--ink);background:var(--panel2);border-left:2px solid var(--ok);border-radius:0 6px 6px 0;padding:7px 12px}
-.checks{display:grid;gap:6px}
-.checks label{display:flex;align-items:baseline;gap:8px;font-size:13.5px;color:var(--ink2);cursor:pointer}
-.checks input{flex:none;margin:0;accent-color:var(--ok)}
-.lab .acts{flex-direction:row;flex-wrap:wrap}
-.lab details{margin-top:8px;color:var(--ink2);font-size:13px}
-.lab summary{cursor:pointer;color:#a5f3fc}
-.lab details p{margin-top:6px;font-size:13px}
-.lab pre{margin:8px 0 0;padding:10px 12px;background:var(--bg);border-radius:6px;overflow:auto;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
-.fld .envline{font-size:13.5px;color:var(--ink2);line-height:1.7}
-.fld .envline b{color:var(--ink);font-weight:500}
-.donebtn{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;
-  background:transparent;border:1px dashed var(--line2);border-radius:9px;padding:10px 14px;
-  color:var(--ink2);font-size:13.5px;cursor:pointer;margin:2px 0 16px;text-align:left}
-.donebtn:hover{border-color:#465264;color:var(--ink)}
-.donebtn.on{background:#0f2a22;border:1px solid #1f5c46;color:#a8f3cd}
-.donebtn small{color:var(--muted);font-size:11px}
-.donebtn.on small{color:#6fae93}
-.acts{display:flex;flex-direction:column;gap:8px}
-.acts a,.acts .dis{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:10px 14px;border:1px solid var(--line2);border-radius:9px;
-  text-decoration:none;font:inherit;font-size:13.5px;color:var(--ink);background:var(--panel2)
-}
-.acts a:hover{border-color:var(--ink2)}
-.acts .go{border-color:#1f5c46;background:#0f2a22;color:#a8f3cd}
-.acts .go:hover{border-color:#2f8a68}
-.acts .dis{border-style:dashed;color:#5b6577;cursor:default}
-.acts small{color:var(--muted);font-size:11.5px}
-.acts .dis small{color:#5b6577}
-.dnav{display:flex;justify-content:space-between;gap:8px;margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
-.dnav button{background:transparent;border:0;color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer;padding:4px 0;text-align:left}
-.dnav button:hover{color:var(--ink)}
-
-footer{margin:60px 0 0;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:18px;padding-bottom:56px}
-footer .note{max-width:560px}
-
-@media(max-width:1000px){
-  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .utrack{grid-template-columns:1fr}
-  .uh{flex-direction:column}.uh .p{text-align:left}
-  .ecards{grid-template-columns:1fr}
-  .fnote{margin-left:0;width:100%}
-}
-@media(max-width:620px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-  h1{font-size:23px}
-  .pair{grid-template-columns:1fr}
-  .drawer{padding:22px 18px 40px}
-  .row .e{display:none}
-  .ucard .nm{white-space:normal;overflow-wrap:anywhere}
-}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .row,.fchip,.ucard,.drawer,.scrim{transition:none}
-}
-</style>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="map.css">
 </head>
 <body>
-
-<header class="top"><div class="wrap">
-  <div class="crumb">Learn by Building：从零构建 AI 系统 · 学习者地图</div>
-  <h1>30 周，把 AI 系统一块一块建起来</h1>
-  <p class="lead">每周先读站内讲解，再做演示、自查和 GitHub 练习。<b id="foundation">共同基础</b>，之后可按学习路线筛选。</p>
-  <div class="resume" id="resume" hidden>
-    <a id="resume-btn" href="lessons/?week=1"><span id="resume-action">开始学习</span><b id="resume-t"></b> →</a>
-    <button id="reset-done" class="linkbtn" type="button" hidden>清空我的进度</button>
-  </div>
-  <div class="stats" id="stats"></div>
-  <p class="publication-summary" id="publication-summary"></p>
-</div></header>
-
-<div class="wrap">
-  <section class="entry" aria-labelledby="entry-h">
-    <div class="ehead">
-      <h2 id="entry-h">从哪开始</h2>
-      <p>三条入口不是三种课程，而是同一张图的三种走法。</p>
+<header class="top">
+  <div class="wrap">
+    <p class="crumb" lang="en">Learn by Building</p>
+    <h1>30 周，把 AI 系统<span class="headline-phrase">一块一块建起来</span></h1>
+    <p class="lead">每周读站内讲解，再做演示、自查和 GitHub 练习。<strong id="foundation">共同基础</strong>，之后可沿「模型与系统」或「Agent 工程」深入。</p>
+    <div class="resume" id="resume" hidden>
+      <a id="resume-btn" class="button primary" href="lessons/?week=1"><span id="resume-action">开始学习</span><span id="resume-t"></span></a>
+      <button id="reset-done" class="text-button" type="button" hidden>清空我的进度</button>
     </div>
-    <div class="ecards">
-      <div class="ecard">
-        <span class="who">适合：有编程基础，想重建知识结构</span>
+    <dl class="stats" id="stats"></dl>
+    <p class="publication-summary" id="publication-summary"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="map-section" aria-labelledby="entry-title">
+    <h2 id="entry-title">从哪开始</h2>
+    <div class="routes">
+      <div class="route">
         <h3>从头走完整条主线</h3>
-        <p>按依赖顺序从 Python、数学、机器学习走到软件工厂。先补齐原理，再进入项目；适合准备系统转入 AI 工程的人。</p>
-        <button class="go primary" type="button" data-open="1">查看第 1 周安排 →</button>
+        <p>从 Python、数学和机器学习起步，按依赖顺序学原理、做项目，最后实现软件工厂。</p>
+        <button class="text-button" type="button" data-open="1" aria-controls="week-detail">查看第 1 周安排</button>
       </div>
-      <div class="ecard">
-        <span class="who">适合：会写代码，缺 AI 系统经验</span>
+      <div class="route">
         <h3>先做项目，再补原理</h3>
-        <p>从 Mini Autograd 进入，每个单元先跑通、再读原理。遇到不懂的机制，回到对应周补课；适合以作品驱动学习的人。</p>
-        <button class="go" type="button" data-open="4">打开 W04 →</button>
+        <p>从 Mini Autograd 入手，先跑通代码。遇到需要的概念，回到对应周补上原理。</p>
+        <button class="text-button" type="button" data-open="4" aria-controls="week-detail">从 W04 做起</button>
       </div>
-      <div class="ecard">
-        <span class="who">适合：要做可交付的 AI 系统</span>
+      <div class="route">
         <h3>直接看工程化主线</h3>
-        <p>从 RAG 起进入 Agent、Coding Agent 与软件工厂，重点看受控执行、评估、成本与生产化；适合已有模型调用经验的人。</p>
-        <button class="go" type="button" data-open="18" data-track="agent">跳到 W18 →</button>
+        <p>适合已有模型调用经验的读者。从 RAG 进入 Agent 和软件工厂，练习受控执行、评估与生产化。</p>
+        <button class="text-button" type="button" data-open="18" data-track="agent" aria-controls="week-detail">跳到 W18</button>
       </div>
     </div>
   </section>
-</div>
 
-<div class="wrap" style="margin-top:38px">
-  <div class="striphead">
-    <h2>按周走</h2>
-    <span class="p">六条竖线是六个模块；方块是落到哪个单元，「–」表示不落代码。点任一格看本周交付与工程证据。</span>
-  </div>
-  <div class="filters" id="filters">
-    <div class="fgroup" data-k="track"><span class="fl">路线</span></div>
-    <div class="fgroup" data-k="env"><span class="fl">环境</span></div>
-    <span class="fnote" id="fnote"></span>
-  </div>
-  <div class="grid" id="grid"></div>
-</div>
+  <section class="map-section" aria-labelledby="weeks-title">
+    <div class="section-head">
+      <h2 id="weeks-title" tabindex="-1">按周走</h2>
+      <p>选一周查看讲解、练习和验收。周标题右侧的编号对应下方的代码单元。</p>
+    </div>
+    <div class="filters" id="filters">
+      <div class="filter-group" role="group" aria-label="路线" data-k="track"><span aria-hidden="true">路线</span></div>
+      <div class="filter-group" role="group" aria-label="运行环境" data-k="env"><span aria-hidden="true">环境</span></div>
+      <p class="fnote" id="fnote" aria-live="polite"></p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
 
-<section class="wrap unitsec">
-  <div class="uh">
-    <h2>按代码单元看</h2>
-    <span class="p">十二个代码单元，有的要三周才写完。动画挂在单元上，也挂在周上；全部学完的单元会变绿。</span>
-  </div>
-  <div class="utrack" id="utrack"></div>
-</section>
+  <section class="map-section week-detail" id="week-detail" aria-labelledby="week-title" hidden></section>
+
+  <section class="map-section" aria-labelledby="units-title">
+    <div class="section-head">
+      <h2 id="units-title">按代码单元看</h2>
+      <p>有动画的单元直接打开讲解，其余单元跳到对应的第一周。</p>
+    </div>
+    <div class="utrack" id="utrack"></div>
+  </section>
+</main>
 
 <footer><div class="wrap">
-  <span>周次、两讲、交付与证据照 <span class="mono">factory/plan.json</span>；本页数据由 <span class="mono">make sync</span> 投影生成。文章状态同源，单元状态来自 <span class="mono">factory/queue.json</span>。</span>
-  <span class="note">范围只做 AI 工程主干。具身智能、多模态与分布式训练是实现细节之外的延伸方向，不在 30 周交付承诺内。</span>
-  <a class="lnk" id="practice-repo" href="https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/course-code" target="_blank" rel="noopener">GitHub 代码仓库</a>
+  <p>课程编排见 <code>factory/plan.json</code>，代码单元见 <code>factory/queue.json</code>。</p>
+  <p>30 周覆盖 AI 工程主干。具身智能、多模态与分布式训练可作为延伸方向。</p>
+  <p><a id="practice-repo" href="https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/course-code" target="_blank" rel="noopener">GitHub 代码仓库</a></p>
 </div></footer>
-
-<div class="scrim" id="scrim"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true"></aside>
 
 <script src="learning-progress.js"></script>
 <script>
 /* plan:start */
 /* 由 scripts/plan_sync.py 从 plan.json + queue.json 生成，勿手改（make sync） */
 const MODULES = [
-  {id:'m1', no:'①', name:'编程与机器学习基础', weeks:'W1–5', color:'#94a3b8',
+  {id:'m1', no:'①', name:'编程与机器学习基础', weeks:'W1–5',
    desc:'先把工具链、数学直觉和梯度下降跑通。前三周没有代码单元，是 03 的前置。'},
-  {id:'m2', no:'②', name:'深度学习与大模型原理', weeks:'W6–11', color:'#22d3ee',
+  {id:'m2', no:'②', name:'深度学习与大模型原理', weeks:'W6–11',
    desc:'注意力 → Transformer → 分词 → GPT → 架构零件 → 数据。六周下来，一个语言模型的每个零件都亲手写过。'},
-  {id:'m3', no:'③', name:'训练与推理基础设施', weeks:'W12–17', color:'#a78bfa',
+  {id:'m3', no:'③', name:'训练与推理基础设施', weeks:'W12–17',
    desc:'微调、对齐、推理优化、推理框架、服务化、结构化输出。模型能跑之后，问题变成怎么用得动、用得起、输出能不能被程序接住。'},
-  {id:'m4', no:'④', name:'RAG 与 Agent 工程', weeks:'W18–22', color:'#34d399',
+  {id:'m4', no:'④', name:'RAG 与 Agent 工程', weeks:'W18–22',
    desc:'把模型变成系统。RAG 解决「它不知道」，Agent Runtime 解决「它做不完」，MCP 解决「它接不上」。'},
-  {id:'m5', no:'⑤', name:'AI 软件工程', weeks:'W23–29', color:'#fbbf24',
+  {id:'m5', no:'⑤', name:'AI 软件工程', weeks:'W23–29',
    desc:'让模型去改代码。难点不在生成，在受控、可验证、可回滚；Harness 与评估是这一段的骨架。'},
-  {id:'m6', no:'⑥', name:'生产级 AI 系统', weeks:'W30', color:'#fb7185',
+  {id:'m6', no:'⑥', name:'生产级 AI 系统', weeks:'W30',
    desc:'综合项目。前面所有零件串成一条从需求到 PR 的流水线。'},
 ];
 
 const TRACKS = [
-  {id:'core', name:'共同基础', color:'#22d3ee', weeks:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], desc:'Python、数学、机器学习、Autograd、MLP、Transformer、Tokenizer 与 Mini GPT。学完一个语言模型的每个零件，再决定往哪条线走。'},
-  {id:'model', name:'模型与推理系统', color:'#a78bfa', weeks:[12, 13, 14, 15, 16, 17, 27, 28, 29], desc:'训练、微调、对齐、推理优化、推理框架与服务化；W27–29 回到评估与生产化。作品：Mini LLM Lab、LLM 服务。不承诺分布式训练实现与算子/编译器开发，软件栈只读到源码层。'},
-  {id:'agent', name:'Agent 软件工程', color:'#34d399', weeks:[14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30], desc:'W14–17 补推理基础与服务化，W18 起进入 RAG、Agent Runtime、Coding Agent 与软件工厂；W27–29 与模型线合流到评估与生产化。W12–13 微调/对齐为选修。'},
+  {id:'core', name:'共同基础', weeks:[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], desc:'Python、数学、机器学习、Autograd、MLP、Transformer、Tokenizer 与 Mini GPT。学完一个语言模型的每个零件，再决定往哪条线走。'},
+  {id:'model', name:'模型与推理系统', weeks:[12, 13, 14, 15, 16, 17, 27, 28, 29], desc:'训练、微调、对齐、推理优化、推理框架与服务化；W27–29 回到评估与生产化。作品：Mini LLM Lab、LLM 服务。不承诺分布式训练实现与算子/编译器开发，软件栈只读到源码层。'},
+  {id:'agent', name:'Agent 软件工程', weeks:[14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30], desc:'W14–17 补推理基础与服务化，W18 起进入 RAG、Agent Runtime、Coding Agent 与软件工厂；W27–29 与模型线合流到评估与生产化。W12–13 微调/对齐为选修。'},
 ];
 
 const WEEKS = [
@@ -401,23 +168,21 @@ const INDUSTRY = [
 ];
 /* plan:end */
 
-/* ===== 基础工具 ===== */
+/* 基础工具 */
 const $ = s => document.querySelector(s);
 const pad = n => String(n).padStart(2, '0');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const U = k => UNITS.find(u => u.no === k);
-const modOf = m => MODULES.find(x => x.id === m);
 const weekOf = w => WEEKS.find(x => x.w === w);
 const MAXW = WEEKS.reduce((n, x) => Math.max(n, x.w), 1);
 const FIRST_CODE = UNITS[0] ? UNITS[0].id : '03-mini-autograd';
 const ENV = {
-  local: {short:'本', label:'本机运行', note:'练习可在支持本周 Python 版本的电脑上用 CPU 完成。'},
+  local: {label:'本机运行', note:'练习可在支持本周 Python 版本的电脑上用 CPU 完成。'},
   gpu:   {short:'云', label:'云 GPU / 预录 / 源码阅读', note:'三级降级：有卡就实测并标注型号、显存与费用；没有卡用预录结果或只读源码，报告里必须写清数字来自哪一级。'},
   api:   {short:'API', label:'API / 假模型', note:'没有 GPU 也能跑；模型调用可用 API，或用假模型跑通主干链路。'}
 };
-const trackOfWeek = w => TRACKS.filter(t => t.weeks.includes(w));
 
-/* 本机进度：只存 done 周次与最后一次打开的周 */
+/* 本机进度 */
 const progress = (() => {
   const stored = readCourseProgress();
   return {
@@ -431,20 +196,19 @@ function saveProgress(){
   writeCourseProgress({...progress, done:[...progress.done].sort((a,b)=>a-b)});
 }
 
-/* ===== 文章状态 ===== */
 const SLOTS = WEEKS.length * 2;
 const lessonCount = WEEKS.filter(week => week.detail?.lesson).length;
 const ST_TEXT = {live:'已发', draft:'草稿箱', written:'已写好', planned:'未写'};
+const STAGE_TEXT = {shipped:'已发布', verified:'已验证', planned:'计划中'};
 const slotOf = (x, s) => (x.p || []).find(p => p.s === s || p.s === 'both');
 const markOf = x => {
-  const ps = x.p || [];
-  if (ps.some(p => p.st === 'live')) return 'live';
-  if (ps.some(p => p.st === 'draft')) return 'draft';
-  if (ps.length) return 'written';
-  return '';
+  const posts = x.p || [];
+  return ['live', 'draft', 'written'].find(state => posts.some(p => p.st === state));
 };
-
 const filters = {track:progress.track, env:'all'};
+const detail = $('#week-detail');
+let curW = null, lastFocus = null;
+
 function routeWeeks(){
   const track = TRACKS.find(t => t.id === filters.track);
   return track ? WEEKS.filter(w => track.weeks.includes(w.w)) : WEEKS;
@@ -469,16 +233,15 @@ function rememberWeek(w){
   renderStats();
 }
 
-/* ===== 头部统计 ===== */
 function renderStats(){
   const done = progress.done.size;
   $('#stats').innerHTML = [
-    [WEEKS.length, '周', ''],
-    [MODULES.length, '个模块', ''],
-    [lessonCount, '节站内讲解', ''],
-    [UNITS.length, '个代码单元', ''],
-    [`${done} / ${WEEKS.length}`, '我的进度', done ? '#34d399' : '']
-  ].map(([v, k, c]) => `<div class="stat"><div class="v"${c ? ` style="color:${c}"` : ''}>${v}</div><div class="k">${k}</div></div>`).join('');
+    [WEEKS.length, '周'],
+    [MODULES.length, '个模块'],
+    [lessonCount, '节站内讲解'],
+    [UNITS.length, '个代码单元'],
+    [`${done} / ${WEEKS.length}`, '我的进度', done]
+  ].map(([value, label, started]) => `<div class="stat"><dt>${label}</dt><dd${started ? ' class="started"' : ''}>${value}</dd></div>`).join('');
 
   const next = resumeWeek();
   const resume = $('#resume-btn');
@@ -497,346 +260,298 @@ function renderStats(){
   $('#resume-t').textContent = `W${pad(next.w)} ${lab ? lab.label : next.t}`;
 }
 
-/* ===== 筛选 ===== */
 function selectTrack(track){
   filters.track = track;
   progress.track = track;
   saveProgress();
   renderStats();
-  renderFilters();
   applyFilters();
+  if (curW) renderWeekNav();
 }
 function renderFilters(){
-  const tf = $('#filters [data-k="track"]');
-  const ef = $('#filters [data-k="env"]');
-  tf.querySelectorAll('.fchip').forEach(n => n.remove());
-  ef.querySelectorAll('.fchip').forEach(n => n.remove());
-
-  const mk = (k, v, label, color) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'fchip'; b.dataset.k = k; b.dataset.v = v;
-    b.setAttribute('aria-pressed', String(filters[k] === v));
-    b.innerHTML = (color ? `<i style="background:${color}"></i>` : '') + esc(label);
-    b.addEventListener('click', () => {
-      const selected = filters[k] === v ? 'all' : v;
-      if (k === 'track') selectTrack(selected);
-      else { filters.env = selected; renderFilters(); applyFilters(); }
+  const add = (key, value, label) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'fchip';
+    button.dataset.k = key;
+    button.dataset.v = value;
+    button.textContent = label;
+    button.addEventListener('click', () => {
+      const selected = filters[key] === value ? 'all' : value;
+      if (key === 'track') selectTrack(selected);
+      else {
+        filters.env = selected;
+        applyFilters();
+      }
     });
-    return b;
+    $(`#filters [data-k="${key}"]`).appendChild(button);
   };
-  tf.appendChild(mk('track', 'all', '全部路线'));
-  TRACKS.forEach(t => tf.appendChild(mk('track', t.id, t.name, t.color)));
-  ef.appendChild(mk('env', 'all', '全部环境'));
-  Object.entries(ENV).forEach(([k, v]) => ef.appendChild(mk('env', k, v.label)));
-
-  const t = TRACKS.find(x => x.id === filters.track);
-  const parts = [];
-  if (t) parts.push(`${t.name}：${t.desc}`);
-  if (filters.env !== 'all') parts.push(`${ENV[filters.env].label}：${ENV[filters.env].note}`);
-  $('#fnote').textContent = parts.join('　') || '点路线或环境筛选；再点一次取消。';
+  add('track', 'all', '全部路线');
+  TRACKS.forEach(t => add('track', t.id, t.name));
+  add('env', 'all', '全部环境');
+  Object.entries(ENV).forEach(([key, env]) => add('env', key, env.label));
 }
 function applyFilters(){
-  document.querySelectorAll('.row').forEach(row => {
-    const x = weekOf(+row.dataset.w);
-    if (!x) return;
-    const tOK = filters.track === 'all' || TRACKS.find(t => t.id === filters.track).weeks.includes(x.w);
-    const eOK = filters.env === 'all' || (x.env || 'local') === filters.env;
-    row.classList.toggle('dim', !(tOK && eOK));
+  $('#filters').querySelectorAll('.fchip').forEach(button => {
+    button.setAttribute('aria-pressed', String(filters[button.dataset.k] === button.dataset.v));
+  });
+
+  const track = TRACKS.find(t => t.id === filters.track);
+  const env = ENV[filters.env];
+  const notes = [];
+  if (track) notes.push(`${track.name}：${track.desc}`);
+  if (env) notes.push(`${env.label}：${env.note}`);
+  const note = $('#fnote');
+  note.textContent = notes.join('　');
+  note.hidden = !notes.length;
+
+  const grid = $('#grid');
+  grid.classList.toggle('is-filtered', Boolean(track || env));
+  grid.querySelectorAll('.row').forEach(row => {
+    const week = weekOf(+row.dataset.w);
+    const matchesTrack = !track || track.weeks.includes(week.w);
+    const matchesEnv = !env || (week.env || 'local') === filters.env;
+    row.classList.toggle('dim', !(matchesTrack && matchesEnv));
   });
 }
 
-/* ===== 六列 ===== */
 function renderGrid(){
   const grid = $('#grid');
   grid.innerHTML = '';
   MODULES.forEach(m => {
-    const rows = WEEKS.filter(x => x.m === m.id);
-    const col = document.createElement('div');
+    const weeks = WEEKS.filter(x => x.m === m.id);
+    const col = document.createElement('section');
     col.className = 'col';
-    col.style.setProperty('--railc', m.color);
     col.innerHTML = `
-      <div class="bar" style="background:${m.color}"></div>
-      <div class="ch">
-        <span class="no">${esc(m.no)} 模块</span>
-        <span class="nm">${esc(m.name)}</span>
-        <span class="wk">${esc(m.weeks)} · ${rows.length} 周</span>
-      </div>
+      <h3>${esc(m.name)}</h3>
+      <span class="wk mono">${esc(m.weeks)}</span>
       <div class="rail"></div>`;
     const rail = col.querySelector('.rail');
-    rows.forEach((x, i) => {
-      const prevU = i > 0 ? rows[i - 1].u : undefined;
-      const u = x.u ? U(x.u) : null;
-      const b = document.createElement('button');
-      b.className = 'row' + (x.u ? '' : ' dimbase') + (x.detail?.anim?.path || u?.anim ? ' anim' : '') + (progress.done.has(x.w) ? ' done' : '');
-      b.type = 'button';
-      b.dataset.w = x.w;
-      b.style.setProperty('--dot', x.u ? m.color : '#2a3240');
-      const pill = x.u
-        ? `<span class="u ${u && u.stage === 'verified' ? 'on' : ''}">${esc(x.u)}</span>`
-        : `<span class="u none">–</span>`;
-      const showPill = x.u !== prevU;
-      const mk = markOf(x);
+    weeks.forEach((x, i) => {
+      const button = document.createElement('button');
+      const done = progress.done.has(x.w);
       const env = ENV[x.env] || ENV.local;
-      b.innerHTML = `<span class="w">W${pad(x.w)}</span>` +
-        `<span class="t">${esc(x.t)}${mk ? `<span class="pub ${mk}" title="文章：${ST_TEXT[mk]}"></span>` : ''}</span>` +
-        `${showPill ? pill : ''}` +
-        `<span class="e ${x.env || 'local'}" title="${env.label}">${env.short}</span>` +
-        (progress.done.has(x.w) ? '<span class="ck" aria-label="已学完">✓</span>' : '');
-      b.setAttribute('aria-label', `W${pad(x.w)} ${x.t}，${env.label}${progress.done.has(x.w) ? '，已学完' : ''}`);
-      b.addEventListener('click', () => open(x.w));
-      b.addEventListener('mouseenter', e => tip(x, e));
-      b.addEventListener('mousemove', moveTip);
-      b.addEventListener('mouseleave', hideTip);
-      rail.appendChild(b);
+      const article = markOf(x);
+      const unit = x.u && x.u !== weeks[i - 1]?.u ? `<span class="u">${esc(x.u)}</span>` : '';
+      button.className = done ? 'row done' : 'row';
+      button.type = 'button';
+      button.dataset.w = x.w;
+      button.innerHTML = `
+        <span class="w mono">W${pad(x.w)}</span>
+        <span class="t">${esc(x.t)}${article ? `<span class="pub ${article}" title="文章：${ST_TEXT[article]}"></span>` : ''}</span>
+        <span class="row-meta">${env.short ? `<span title="${env.label}">${env.short}</span>` : ''}${unit}${done ? '<span class="ck">✓</span>' : ''}</span>`;
+
+      const labels = [`W${pad(x.w)} ${x.t}`, env.label];
+      if (x.u) labels.push(`代码单元 ${x.u}`);
+      if (article) labels.push(`文章${ST_TEXT[article]}`);
+      if (done) labels.push('已学完');
+      button.setAttribute('aria-label', labels.join('，'));
+      button.setAttribute('aria-controls', detail.id);
+      button.setAttribute('aria-expanded', String(x.w === curW));
+      button.addEventListener('click', () => openWeek(x.w, button));
+      rail.appendChild(button);
     });
     grid.appendChild(col);
   });
 }
 
-/* ===== 单元轨道 ===== */
-function unitDone(no){
-  const ws = WEEKS.filter(x => x.u === no).map(x => x.w);
-  return ws.length > 0 && ws.every(w => progress.done.has(w));
-}
 function renderUnits(){
-  const utrack = $('#utrack');
-  utrack.innerHTML = '';
+  const track = $('#utrack');
+  track.innerHTML = '';
   UNITS.forEach(u => {
-    const b = document.createElement('button');
-    b.className = 'ucard' + (unitDone(u.no) ? ' done' : '');
-    b.type = 'button';
-    b.innerHTML = `
-      <span class="n">${esc(u.no)}</span>
+    const weeks = WEEKS.filter(x => x.u === u.no);
+    const done = weeks.length > 0 && weeks.every(x => progress.done.has(x.w));
+    const item = document.createElement(u.anim ? 'a' : 'button');
+    item.className = 'unit-row';
+    item.innerHTML = `
+      <span class="n mono">${esc(u.no)}</span>
       <span class="nm">${esc(u.name)}</span>
-      <span class="wks">${esc(u.wks)}</span>
-      <span class="st ${u.stage === 'verified' ? 'ok' : 'plan'}">${u.stage === 'verified' ? '已验证' : '计划中'}</span>
-      ${u.anim ? '<span class="sw">▶ 动画</span>' : '<span class="sw off">动画</span>'}`;
-    b.addEventListener('click', () => {
-      if (u.anim) location.href = u.anim;
-      else open(firstWeekOf(u.no));
-    });
-    utrack.appendChild(b);
+      <span class="unit-meta">
+        <span class="mono">${esc(u.wks)}</span>
+        <span class="status ${done ? 'done' : ''}">${done ? '已学完 ✓' : (STAGE_TEXT[u.stage] || STAGE_TEXT.planned)}</span>
+        ${u.anim ? '<span class="animation-link">动画</span>' : ''}
+      </span>`;
+    if (u.anim) item.href = u.anim;
+    else {
+      item.type = 'button';
+      item.setAttribute('aria-controls', detail.id);
+      item.addEventListener('click', () => openWeek(weeks[0]?.w || 1, item));
+    }
+    track.appendChild(item);
   });
 }
-function firstWeekOf(k){ const x = WEEKS.find(x => x.u === k); return x ? x.w : 1; }
 
-/* ===== 提示 ===== */
-const tipEl = document.createElement('div');
-tipEl.id = 'tip';
-tipEl.style.cssText = 'position:fixed;z-index:90;pointer-events:none;max-width:310px;background:#0a0c10;border:1px solid #2e3746;border-radius:8px;padding:8px 11px;font-size:12.5px;line-height:1.6;color:#b6bdcb;opacity:0;transition:opacity .12s;box-shadow:0 12px 28px rgba(0,0,0,.6)';
-document.body.appendChild(tipEl);
-function tip(x, e){
-  const u = x.u ? U(x.u) : null;
-  const mk = markOf(x);
-  const env = ENV[x.env] || ENV.local;
-  tipEl.innerHTML = `<b style="color:#e7eaf0;display:block;margin-bottom:3px;font-size:13px">W${pad(x.w)} · ${esc(x.t)}</b>` +
-    `周二 ${esc(x.th)}<br>周五 ${esc(x.pr)}` +
-    (u ? `<br><span style="color:#5b6577">${esc(x.u)} ${esc(u.name)}</span>` : '') +
-    `<br><span style="color:#5b6577">环境：${env.label}</span>` +
-    (mk ? `<br><span style="color:#5b6577">文章：${ST_TEXT[mk]}</span>` : '') +
-    (progress.done.has(x.w) ? '<br><span style="color:#8ef0c4">已标记学完</span>' : '');
-  tipEl.style.opacity = 1;
-  if (e) moveTip(e);
+function setHash(hash){
+  try { history.replaceState(null, '', hash || location.pathname + location.search); } catch (e) { /* file:// 忽略 */ }
 }
-function moveTip(e){
-  const pad2 = 14;
-  let x = e.clientX + pad2, y = e.clientY + pad2;
-  const w = tipEl.offsetWidth, h = tipEl.offsetHeight;
-  if (x + w > innerWidth - 8) x = e.clientX - w - pad2;
-  if (y + h > innerHeight - 8) y = e.clientY - h - pad2;
-  tipEl.style.left = x + 'px';
-  tipEl.style.top = y + 'px';
+function syncWeekState(){
+  $('#grid').querySelectorAll('.row').forEach(row => {
+    row.setAttribute('aria-expanded', String(+row.dataset.w === curW));
+  });
 }
-function hideTip(){ tipEl.style.opacity = 0; }
-
-/* ===== 抽屉 ===== */
-const drawer = $('#drawer'), scrim = $('#scrim');
-let curW = null, lastFocus = null;
-
-function setHash(w){
-  try { history.replaceState(null, '', '#w' + w); } catch (e) { /* file:// 忽略 */ }
+function renderWeekNav(){
+  const nav = detail.querySelector('.dnav');
+  const prev = adjacentWeek(curW, -1);
+  const next = adjacentWeek(curW, 1);
+  nav.innerHTML = `
+    ${prev ? `<button class="text-button" type="button" data-week="${prev.w}">上一周 · W${pad(prev.w)} ${esc(prev.t)}</button>` : '<span></span>'}
+    ${next ? `<button class="text-button" type="button" data-week="${next.w}">下一周 · W${pad(next.w)} ${esc(next.t)}</button>` : ''}`;
 }
-function clearHash(){
-  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* file:// 忽略 */ }
-}
-
-function open(w, remember){
+function openWeek(w, trigger, remember = true){
   const x = weekOf(w);
   if (!x) return;
-  if (!drawer.classList.contains('open')) lastFocus = document.activeElement;
+  if (trigger) lastFocus = trigger;
   curW = w;
-  if (remember !== false) rememberWeek(w);
+  if (remember) rememberWeek(w);
 
-  const m = modOf(x.m);
+  const m = MODULES.find(module => module.id === x.m);
   const u = x.u ? U(x.u) : null;
   const env = ENV[x.env] || ENV.local;
-  const prev = adjacentWeek(x.w, -1);
-  const next = adjacentWeek(x.w, 1);
-  const done = progress.done.has(x.w);
-  const tracks = trackOfWeek(x.w);
+  const done = progress.done.has(w);
+  const tracks = TRACKS.filter(t => t.weeks.includes(w));
   const lab = x.detail?.lab;
   const lesson = x.detail?.lesson;
-  const animPath = x.detail?.anim?.path || u?.anim;
-  const animTitle = x.detail?.anim?.title || (x.w === 4 ? '反向传播' : x.w === 6 ? 'Attention' : '');
+  const anim = x.detail?.anim?.path || u?.anim;
   const checks = x.detail?.checks || [x.proof];
   const checked = Array.isArray(progress.checks[w]) ? progress.checks[w] : [];
   const checkItems = checks.map((item, i) =>
     `<label><input type="checkbox" data-check="${i}"${checked.includes(item) ? ' checked' : ''}>${esc(item)}</label>`
   ).join('');
 
-  const card = (slot, label, fallback) => {
-    const p = slotOf(x, slot);
-    const merged = p && p.s === 'both' && slot === 'practice';
-    const title = p ? (merged ? '与周二同一篇，一起发' : p.t) : fallback;
-    const st = p ? `<span class="st ${p.st}">${ST_TEXT[p.st] || '未写'}</span>` : `<span class="st planned">未写</span>`;
-    const link = p && p.url ? `<a class="lnk" href="${esc(p.url)}" target="_blank" rel="noopener">读这一篇 →</a>` : '';
-    return `<div class="p"><div class="d">${label}${st}</div><div class="t">${esc(title)}</div>${link}</div>`;
+  const articleRow = (slot, label, fallback) => {
+    const post = slotOf(x, slot);
+    const shared = post?.s === 'both' && slot === 'practice';
+    const title = shared ? '与原理篇合刊' : (post?.t || fallback);
+    const state = post?.st || 'planned';
+    return `<div class="article-row">
+      <p>${label}<span class="status ${state}">${ST_TEXT[state]}</span></p>
+      <div>${esc(title)}</div>
+      ${post?.url && !shared ? `<a href="${esc(post.url)}" target="_blank" rel="noopener">阅读文章</a>` : ''}
+    </div>`;
   };
 
-  const firstRead = x.w === 1
+  const firstRead = w === 1
     ? INTRO.map(i => i.article
-        ? `<a class="go" href="${esc(i.article)}" target="_blank" rel="noopener"><span>先读：${esc(i.name)}</span><small>入口文章 · 已群发</small></a>`
-        : `<div class="dis"><span>先读：${esc(i.name)}</span><small>草稿箱待发</small></div>`).join('')
+        ? `<a href="${esc(i.article)}" target="_blank" rel="noopener">先读：${esc(i.name)}</a>`
+        : `<span>先读：${esc(i.name)}<small>草稿箱待发</small></span>`).join('')
     : '';
+  const animationLink = anim
+    ? `<a href="${esc(anim)}">${esc(x.detail?.anim?.title || '看动画讲解')}</a>`
+    : '';
+  const unitPath = u?.id || x.detail?.unit_label || FIRST_CODE;
+  const meta = [m.name, ...tracks.map(t => t.name)].map(esc).join(' / ');
 
-  drawer.innerHTML = `
-    <button class="x" type="button" aria-label="关闭">✕</button>
-    <div class="dhead">
-      <div class="chips">
-        <span class="chip"><i style="background:${m.color}"></i>${esc(m.no)} ${esc(m.name)}</span>
-        <span class="chip wk">W${pad(x.w)}</span>
-        ${u ? `<span class="chip">${esc(x.u)} ${esc(u.name)}</span>` : '<span class="chip">前置周</span>'}
-        ${tracks.map(t => `<span class="chip"><i style="background:${t.color}"></i>${esc(t.name)}</span>`).join('')}
-        <span class="chip env ${x.env || 'local'}">${env.label}</span>
+  detail.innerHTML = `
+    <header class="detail-head">
+      <div class="section-head">
+        <p class="detail-meta"><span class="mono">W${pad(w)}</span>　${meta}</p>
+        <button class="text-button" type="button" id="close-week">收起本周详情</button>
       </div>
-      <h3 id="drawer-title">${esc(x.t)}</h3>
-    </div>
-
-    ${lesson ? `<div class="fld"><div class="acts"><a class="go" href="${esc(lesson)}"><span>学习本周知识</span><small>原理、例子与分步演示</small></a></div></div>` : ''}
-    ${lab ? `<div class="fld lab">
-      <div class="acts">
-        ${lab.code ? `<a class="go" href="${esc(lab.code)}" target="_blank" rel="noopener" data-lab>查看 GitHub 代码</a>` : ''}
-        <a class="${lab.code ? '' : 'go'}" href="${esc(lab.preview)}" target="_blank" rel="noopener" data-lab>${esc(lab.label)}</a>
-        ${lab.download ? `<a href="${esc(lab.download)}" data-lab>${esc(lab.download_label)}</a>` : ''}
+      <h2 id="week-title" tabindex="-1">${esc(x.t)}</h2>
+    </header>
+    <div class="detail-layout">
+      <div>
+        <section>
+          <h3>本周交付</h3>
+          <p>${esc(x.ac)}</p>
+          <div class="detail-actions">
+            ${lesson ? `<a href="${esc(lesson)}">学习本周知识</a>` : ''}
+            ${lab?.code ? `<a href="${esc(lab.code)}" data-lab target="_blank" rel="noopener">查看 GitHub 代码</a>` : ''}
+            ${lab ? `<a href="${esc(lab.preview)}" data-lab target="_blank" rel="noopener">${esc(lab.label)}</a>` : ''}
+            ${lab?.download ? `<a href="${esc(lab.download)}" data-lab>${esc(lab.download_label)}</a>` : ''}
+            ${animationLink}
+          </div>
+          ${lab ? `<details class="lab"><summary>运行方法</summary><p>${esc(lab.setup)}</p>
+            ${lab.download ? '' : `<p><a href="${esc($('#practice-repo').href)}" target="_blank" rel="noopener">查看仓库的克隆命令</a></p>`}
+            <pre><code>${esc(lab.command)}</code></pre></details>` : ''}
+        </section>
+        ${(!lesson || x.p?.length) ? `<div class="article-list">
+          ${articleRow('theory', '周二 · 原理篇', x.th)}
+          ${articleRow('practice', '周五 · 实践篇', x.pr)}
+        </div>` : ''}
+        ${firstRead ? `<section><h3>入门文章</h3><div class="detail-links">${firstRead}</div></section>` : ''}
       </div>
-      <details><summary>运行方法</summary><p>${esc(lab.setup)}</p>
-        ${lab.download ? '' : `<p><a class="lnk" href="${esc($('#practice-repo').href)}" target="_blank" rel="noopener">查看仓库的克隆命令</a></p>`}
-        <pre><code>${esc(lab.command)}</code></pre></details>
-    </div>` : ''}
-
-    <div class="fld"><div class="lb">本周交付</div><div class="val">${esc(x.ac)}</div></div>
-
-    ${(!lesson || x.p?.length) ? `<div class="pair">
-      ${card('theory', '周二 · 原理篇', x.th)}
-      ${card('practice', '周五 · 实践篇', x.pr)}
-    </div>` : ''}
-
-    <div class="fld"><div class="lb" id="checks-title">验收自查</div><div class="checks" role="group" aria-labelledby="checks-title">${checkItems}</div></div>
-
-    <button class="donebtn ${done ? 'on' : ''}" type="button" id="donebtn" aria-pressed="${done}">
-      <span>${done ? '已学完 ✓' : '标记这一周学完'}</span>
-      <small>${done ? '再点一次取消' : '只保存在本机浏览器'}</small>
-    </button>
-
-    <div class="fld"><div class="lb">运行环境</div>
-      <p class="envline"><b>${env.label}</b>：${esc(env.note)}</p>
-    </div>
-
-    <div class="fld"><div class="lb">落到哪里</div>
-      <p>${u
-        ? `这一周写进 <span class="mono" style="color:#a5f3fc">units/${esc(u.id)}</span>，覆盖 ${esc(u.wks)}${u.wks.includes('–') ? '（同一目录跨多周）' : ''}。`
-        : `前置练习目录 <span class="mono" style="color:#a5f3fc">units/${esc(x.detail?.unit_label || FIRST_CODE)}</span>`}</p>
-    </div>
-
-    <div class="fld"><div class="lb">入口</div>
-      <div class="acts">
-        ${firstRead}
-        ${animPath
-          ? `<a class="go" href="${esc(animPath)}"><span>看动画讲解</span><small>${animTitle ? `${esc(animTitle)} · ` : ''}一步步</small></a>`
-          : lesson ? '' : `<div class="dis"><span>动画讲解</span><small>未制作</small></div>`}
-        ${lab ? '' : '<div class="dis"><span>练习代码</span><small>待发布</small></div>'}
+      <div>
+        <section>
+          <h3 id="checks-title">验收自查</h3>
+          <div class="checks" role="group" aria-labelledby="checks-title">${checkItems}</div>
+          <button class="button donebtn" type="button" id="donebtn" aria-pressed="${done}" aria-describedby="save-note">${done ? '已学完 ✓' : '标记这一周学完'}</button>
+          <p id="save-note" class="save-note">${done ? '再点一次取消' : '只保存在本机浏览器'}</p>
+        </section>
+        <section>
+          <h3>运行环境</h3>
+          <p><strong>${env.label}</strong>：${esc(env.note)}</p>
+        </section>
+        <section>
+          <h3>代码目录</h3>
+          <p><code class="mono">units/${esc(unitPath)}</code>${u ? `（${esc(u.wks)}）` : '（前置练习）'}</p>
+        </section>
       </div>
     </div>
+    <nav class="dnav" aria-label="前后周"></nav>`;
 
-    <div class="dnav">
-      ${prev ? `<button type="button" data-w="${prev.w}">← W${pad(prev.w)} ${esc(prev.t)}</button>` : '<span></span>'}
-      ${next ? `<button type="button" data-w="${next.w}">W${pad(next.w)} ${esc(next.t)} →</button>` : '<span></span>'}
-    </div>`;
-
-  drawer.querySelector('.x').addEventListener('click', () => close());
-  drawer.querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', () => open(+b.dataset.w)));
-  drawer.querySelector('#donebtn').addEventListener('click', () => toggleDone(x.w));
-  drawer.querySelectorAll('[data-lab]').forEach(link => link.addEventListener('click', () => rememberWeek(w)));
-  const checklist = drawer.querySelector('.checks');
+  renderWeekNav();
+  detail.querySelector('#close-week').addEventListener('click', () => closeWeek());
+  detail.querySelector('#donebtn').addEventListener('click', () => toggleDone(w));
+  detail.querySelectorAll('[data-lab]').forEach(link => link.addEventListener('click', () => rememberWeek(w)));
+  const checklist = detail.querySelector('.checks');
   checklist.addEventListener('change', () => {
     progress.checks[w] = [...checklist.querySelectorAll(':checked')].map(input => checks[+input.dataset.check]);
     saveProgress();
   });
 
-  drawer.classList.add('open');
-  drawer.setAttribute('aria-hidden', 'false');
-  scrim.classList.add('on');
-  drawer.scrollTop = 0;
-  setHash(x.w);
-  drawer.querySelector('.x').focus();
+  detail.hidden = false;
+  syncWeekState();
+  setHash('#w' + w);
+  $('#week-title').focus({preventScroll:true});
+  detail.scrollIntoView({block:'start'});
 }
-
-function close(){
-  const wasOpen = drawer.classList.contains('open');
-  drawer.classList.remove('open');
-  drawer.setAttribute('aria-hidden', 'true');
-  scrim.classList.remove('on');
+function closeWeek(clear = true){
+  const trigger = lastFocus?.getClientRects().length ? lastFocus : $(`#grid .row[data-w="${curW}"]`);
   curW = null;
-  clearHash();
-  if (wasOpen && lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+  lastFocus = null;
+  detail.hidden = true;
+  syncWeekState();
+  if (clear) setHash('');
+  trigger?.focus();
 }
 
 function toggleDone(w){
   if (progress.done.has(w)) progress.done.delete(w);
   else progress.done.add(w);
-  progress.last = w;
-  saveProgress();
-  renderStats();
+  rememberWeek(w);
   renderGrid();
   renderUnits();
   applyFilters();
 
-  // 就地更新按钮，不重开抽屉：保留滚动位置与焦点
-  const btn = drawer.querySelector('#donebtn');
-  if (btn) {
-    const on = progress.done.has(w);
-    btn.classList.toggle('on', on);
-    btn.setAttribute('aria-pressed', String(on));
-    btn.querySelector('span').textContent = on ? '已学完 ✓' : '标记这一周学完';
-    btn.querySelector('small').textContent = on ? '再点一次取消' : '只保存在本机浏览器';
-  }
+  const on = progress.done.has(w);
+  const button = $('#donebtn');
+  button.setAttribute('aria-pressed', String(on));
+  button.textContent = on ? '已学完 ✓' : '标记这一周学完';
+  $('#save-note').textContent = on ? '再点一次取消' : '只保存在本机浏览器';
 }
 
-/* 焦点圈在抽屉内 */
-addEventListener('keydown', e => {
-  if (e.key === 'Escape' && drawer.classList.contains('open')) { close(); return; }
-  if (!curW) return;
-  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+detail.addEventListener('click', e => {
+  const button = e.target.closest('.dnav button');
+  if (button) openWeek(+button.dataset.week);
+});
+detail.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeWeek();
+  } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
     const week = adjacentWeek(curW, e.key === 'ArrowRight' ? 1 : -1);
-    if (week) open(week.w);
-    return;
-  }
-  if (e.key === 'Tab' && drawer.classList.contains('open')) {
-    const focusables = [...drawer.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),summary')].filter(n => n.offsetParent !== null);
-    if (!focusables.length) return;
-    const first = focusables[0], last = focusables[focusables.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    if (week) {
+      e.preventDefault();
+      openWeek(week.w);
+    }
   }
 });
 
-scrim.addEventListener('click', () => close());
-
-/* ===== 入口与筛选按钮 ===== */
-document.querySelectorAll('[data-open]').forEach(b => b.addEventListener('click', () => {
+document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => {
   filters.env = 'all';
-  selectTrack(b.dataset.track || 'all');
-  open(+b.dataset.open);
+  selectTrack(button.dataset.track || 'all');
+  openWeek(+button.dataset.open, button);
 }));
 $('#resume-btn').addEventListener('click', e => {
   const week = resumeWeek();
@@ -845,15 +560,22 @@ $('#resume-btn').addEventListener('click', e => {
     return;
   }
   e.preventDefault();
-  if (week) open(week.w);
+  if (week) openWeek(week.w, e.currentTarget);
 });
 $('#reset-done').addEventListener('click', () => {
   if (!confirm('清空本机的学习进度？只影响这个浏览器，不影响仓库。')) return;
-  progress.done.clear(); progress.last = null; progress.checks = {};
-  saveProgress(); renderStats(); renderGrid(); renderUnits(); applyFilters();
+  progress.done.clear();
+  progress.last = null;
+  progress.checks = {};
+  if (curW) closeWeek();
+  saveProgress();
+  renderStats();
+  renderGrid();
+  renderUnits();
+  applyFilters();
+  $('#weeks-title').focus();
 });
 
-/* ===== 启动 ===== */
 const coreWeeks = TRACKS.find(t => t.id === 'core').weeks;
 $('#foundation').textContent = `W${Math.min(...coreWeeks)}–${Math.max(...coreWeeks)} 是共同基础`;
 renderStats();
@@ -869,15 +591,13 @@ renderGrid();
 renderUnits();
 applyFilters();
 
-(function(){
-  const m = /^#w(\d{1,2})$/.exec(location.hash);
-  if (m) open(Math.min(MAXW, Math.max(1, +m[1])), false);
-})();
-addEventListener('hashchange', () => {
-  const m = /^#w(\d{1,2})$/.exec(location.hash);
-  if (m) open(Math.min(MAXW, Math.max(1, +m[1])), false);
-  else if (drawer.classList.contains('open')) close();
-});
+function followHash(){
+  const match = /^#w(\d{1,2})$/.exec(location.hash);
+  if (match) openWeek(Math.min(MAXW, Math.max(1, +match[1])), null, false);
+  else if (curW) closeWeek(false);
+}
+followHash();
+addEventListener('hashchange', followHash);
 
 function refreshLastLesson(){
   const last = weekOf(readCourseProgress().last)?.w || null;

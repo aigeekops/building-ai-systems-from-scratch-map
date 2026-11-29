@@ -86,6 +86,7 @@
   addEventListener('keydown', e=>{
     if(e.target instanceof HTMLElement){
       if(e.target.isContentEditable || e.target.matches('input,select,textarea')) return;
+      if(e.target.matches('.scrollable-stage') && e.target.scrollWidth > e.target.clientWidth && ['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
       if(e.key === ' ' && e.target.closest('button,a,summary')) return;
     }
     if(e.key === 'ArrowRight' || e.key === ' '){ e.preventDefault(); stop(); go(cur+1); }
@@ -95,7 +96,10 @@
 
   // 左右滑动（移动端）
   let sx = null;
-  addEventListener('touchstart', e=>{ sx = e.touches[0].clientX; }, {passive:true});
+  addEventListener('touchstart', e=>{
+    const diagram = e.target.closest('.scrollable-stage');
+    sx = diagram && diagram.scrollWidth > diagram.clientWidth ? null : e.touches[0].clientX;
+  }, {passive:true});
   addEventListener('touchend', e=>{
     if(sx === null) return;
     const dx = e.changedTouches[0].clientX - sx;

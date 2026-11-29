@@ -128,6 +128,9 @@ if (lesson.lab) {
   if (lesson.lab.code) get("practice-links").append(newTab("查看 GitHub 代码", lesson.lab.code));
   get("practice-links").append(newTab(lesson.lab.label, lesson.lab.preview));
   if (lesson.lab.download) get("practice-links").append(link(lesson.lab.download_label, lesson.lab.download));
+  get("practice-links").querySelectorAll("a").forEach((action, index) => {
+    action.className = index === 0 ? "button primary" : "button";
+  });
 }
 for (const [offset, action] of [[1, "下一周"], [-1, "上一周"]]) {
   const target = weeks[index + offset];
@@ -153,6 +156,7 @@ if (steps[0].shortTitle) {
   steps.forEach((step, stepIndex) => {
     const button = element("button", step.shortTitle);
     button.type = "button";
+    button.className = "button";
     button.addEventListener("click", () => { pause(); draw(stepIndex); });
     stage.append(button);
     stepButtons.push(button);
@@ -172,21 +176,22 @@ if (vectorCanvas) {
 function plotVectors(normalized) {
   vectorCanvas.setAttribute("aria-label", normalized ? "三个单位向量，B 与 q 同向" : "A=(4,3)，B=(2,0)，q=(1,0)");
   const canvas = vectorCanvas.getContext("2d");
+  const colors = getComputedStyle(document.documentElement);
   const x0 = 60;
   const y0 = 195;
   const scale = normalized ? 145 : 54;
   canvas.clearRect(0, 0, vectorCanvas.width, vectorCanvas.height);
   canvas.lineWidth = 2;
-  canvas.strokeStyle = "#7690aa";
+  canvas.strokeStyle = colors.getPropertyValue("--line-strong");
   canvas.beginPath();
   canvas.moveTo(x0, 15);
   canvas.lineTo(x0, y0);
   canvas.lineTo(455, y0);
   canvas.stroke();
   for (const [label, x, y, color, dash] of [
-    ["B", normalized ? 1 : 2, 0, "#92e1b9", []],
-    ["A", normalized ? 0.8 : 4, normalized ? 0.6 : 3, "#abe2ff", []],
-    ["q", 1, 0, "#ffd392", [4, 8]],
+    ["B", normalized ? 1 : 2, 0, colors.getPropertyValue("--muted"), []],
+    ["A", normalized ? 0.8 : 4, normalized ? 0.6 : 3, colors.getPropertyValue("--ink"), []],
+    ["q", 1, 0, colors.getPropertyValue("--brand"), [4, 8]],
   ]) {
     const x1 = x0 + scale * x, y1 = y0 - scale * y;
     canvas.strokeStyle = canvas.fillStyle = color;
