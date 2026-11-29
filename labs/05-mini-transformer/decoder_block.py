@@ -27,6 +27,7 @@ def layer_norm(X, gamma=None, beta=None, *, eps=1e-5):
 def decoder_block(
     X, *, W_Q, W_K, W_V, W_O, W1, b1, W2, b2, num_heads,
     gamma1=None, beta1=None, gamma2=None, beta2=None, causal=True,
+    normalize=layer_norm,
 ):
     """依次计算因果注意力、Add & Norm、前馈网络和第二次 Add & Norm。"""
     X = np.asarray(X, dtype=np.float64)
@@ -46,13 +47,13 @@ def decoder_block(
     O_concat, A = multi_head_attention(Q, K, V, num_heads=num_heads, causal=causal)
     O_attn = O_concat @ W_O
     R1 = X + O_attn
-    H = layer_norm(R1, gamma1, beta1)
+    H = normalize(R1, gamma1, beta1)
 
     U = H @ W1 + b1
     G = np.maximum(U, 0)
     F = G @ W2 + b2
     R2 = H + F
-    Y = layer_norm(R2, gamma2, beta2)
+    Y = normalize(R2, gamma2, beta2)
 
     return Y, {
         "Q": Q, "K": K, "V": V, "A": A,

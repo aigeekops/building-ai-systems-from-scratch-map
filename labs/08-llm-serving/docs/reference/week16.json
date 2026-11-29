@@ -1,0 +1,38 @@
+{
+  "fake": [
+    {
+      "event": "text",
+      "text": "你"
+    },
+    {
+      "event": "text",
+      "text": "好"
+    },
+    {
+      "event": "done",
+      "attempts": 2
+    }
+  ],
+  "local": [
+    {
+      "event": "text",
+      "text": "退款申请"
+    },
+    {
+      "event": "text",
+      "text": "可在订单页提交。"
+    },
+    {
+      "event": "done",
+      "attempts": 1
+    }
+  ],
+  "limit": [
+    true,
+    false,
+    true
+  ],
+  "binding": "127.0.0.1",
+  "data_retained": "计数窗口保留，不记录请求正文",
+  "provider_fee_per_request": 0
+}

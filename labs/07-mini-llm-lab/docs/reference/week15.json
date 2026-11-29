@@ -1,0 +1,73 @@
+{
+  "environment": {
+    "device": "CPU",
+    "machine": "arm64",
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.16",
+    "numpy": "2.2.6",
+    "blas": "accelerate"
+  },
+  "cached": {
+    "text": "我想吃苹果。\n我想",
+    "mean_ttft_ms": 0.12523398618213832,
+    "p95_request_ms": 0.4065640969201922,
+    "chars_per_second": 18325.85678504102,
+    "requests": 8,
+    "prompt_chars": 3,
+    "new_chars": 6,
+    "concurrency": 1,
+    "provider_fee_per_request": 0
+  },
+  "full_prefix": {
+    "text": "我想吃苹果。\n我想",
+    "mean_ttft_ms": 0.05792715819552541,
+    "p95_request_ms": 0.3591937711462378,
+    "chars_per_second": 19392.62963539208,
+    "requests": 8,
+    "prompt_chars": 3,
+    "new_chars": 6,
+    "concurrency": 1,
+    "provider_fee_per_request": 0
+  },
+  "prefix_tokens_checked": 4,
+  "cache_bytes": 1024,
+  "static_schedule": [
+    [
+      0,
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      2
+    ]
+  ],
+  "continuous_schedule": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1
+    ]
+  ],
+  "elapsed_ms": 242.56
+}

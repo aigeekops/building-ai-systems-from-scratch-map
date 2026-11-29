@@ -1,0 +1,110 @@
+{
+  "baseline": {
+    "k": 1,
+    "queries": 4,
+    "mean_recall": 0.75,
+    "mean_reciprocal_rank": 0.875,
+    "details": [
+      {
+        "question": "退款到账要多久",
+        "gold": [
+          "D1"
+        ],
+        "retrieved": [
+          "D2",
+          "D1"
+        ],
+        "recall": 0.0,
+        "reciprocal_rank": 0.5
+      },
+      {
+        "question": "退款申请需要什么",
+        "gold": [
+          "D2"
+        ],
+        "retrieved": [
+          "D2",
+          "D1"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      {
+        "question": "发票抬头怎么填",
+        "gold": [
+          "D3"
+        ],
+        "retrieved": [
+          "D3"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      {
+        "question": "快递改地址可以吗",
+        "gold": [
+          "D4"
+        ],
+        "retrieved": [
+          "D4"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    ]
+  },
+  "reranked": {
+    "k": 1,
+    "queries": 4,
+    "mean_recall": 1.0,
+    "mean_reciprocal_rank": 1.0,
+    "details": [
+      {
+        "question": "退款到账要多久",
+        "gold": [
+          "D1"
+        ],
+        "retrieved": [
+          "D1",
+          "D2"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      {
+        "question": "退款申请需要什么",
+        "gold": [
+          "D2"
+        ],
+        "retrieved": [
+          "D2",
+          "D1"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      {
+        "question": "发票抬头怎么填",
+        "gold": [
+          "D3"
+        ],
+        "retrieved": [
+          "D3"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0
+      },
+      {
+        "question": "快递改地址可以吗",
+        "gold": [
+          "D4"
+        ],
+        "retrieved": [
+          "D4"
+        ],
+        "recall": 1.0,
+        "reciprocal_rank": 1.0
+      }
+    ]
+  }
+}

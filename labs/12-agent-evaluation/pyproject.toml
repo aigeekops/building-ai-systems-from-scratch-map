@@ -1,0 +1,12 @@
+[project]
+name = "12_agent_evaluation"
+version = "0.1.0"
+description = "Agent 评估与 Trace —— Learn by Building 教学单元"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/aigeekops/building-ai-systems-from-scratch"
+
+[tool.setuptools]
+py-modules = ["agent_evaluation"]

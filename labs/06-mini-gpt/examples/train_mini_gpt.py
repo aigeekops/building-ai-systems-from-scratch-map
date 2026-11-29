@@ -23,12 +23,13 @@ PROMPT = "我想"
 NEW_CHARS = 18
 
 
-def train(ids, vocab_size):
+def train(ids, vocab_size, *, normalization="layer", steps=STEPS, seed=SEED):
     if len(ids) <= CONTEXT_LENGTH:
         raise ValueError("语料长度必须大于上下文窗口，才能切出下一字符标签")
-    rng = np.random.default_rng(SEED)
+    rng = np.random.default_rng(seed)
     model = MiniGPT(
         vocab_size, context_length=CONTEXT_LENGTH, width=WIDTH, num_heads=NUM_HEADS, rng=rng,
+        normalization=normalization,
     )
     targets = len(ids) - 1
     evaluation = [
@@ -40,11 +41,11 @@ def train(ids, vocab_size):
         return sum(model.loss(x, y) * len(y) for x, y in evaluation) / targets
 
     history = [(0, full_corpus_loss())]
-    for step in range(1, STEPS + 1):
+    for step in range(1, steps + 1):
         start = int(rng.integers(0, len(ids) - CONTEXT_LENGTH))
         x, y = next_char_window(ids, start, CONTEXT_LENGTH)
         model.train_step(x, y, LEARNING_RATE)
-        if step % RECORD_EVERY == 0 or step == STEPS:
+        if step % RECORD_EVERY == 0 or step == steps:
             history.append((step, full_corpus_loss()))
     return model, history
 

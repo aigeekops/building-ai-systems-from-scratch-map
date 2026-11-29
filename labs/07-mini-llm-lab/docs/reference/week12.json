@@ -1,0 +1,94 @@
+{
+  "seed": 42,
+  "steps_per_run": 200,
+  "examples": 64,
+  "dense_parameters": 24,
+  "lora": {
+    "loss": [
+      [
+        0,
+        0.122719
+      ],
+      [
+        40,
+        0.10244
+      ],
+      [
+        80,
+        0.01612
+      ],
+      [
+        120,
+        0.000265
+      ],
+      [
+        160,
+        7e-06
+      ],
+      [
+        200,
+        0.0
+      ]
+    ],
+    "delta_rank": 1,
+    "A": [
+      1,
+      6
+    ],
+    "B": [
+      4,
+      1
+    ],
+    "trained": 10
+  },
+  "nf4_lora": {
+    "loss": [
+      [
+        0,
+        0.122322
+      ],
+      [
+        40,
+        0.107466
+      ],
+      [
+        80,
+        0.026304
+      ],
+      [
+        120,
+        0.002116
+      ],
+      [
+        160,
+        0.001676
+      ],
+      [
+        200,
+        0.001665
+      ]
+    ],
+    "delta_rank": 1,
+    "A": [
+      1,
+      6
+    ],
+    "B": [
+      4,
+      1
+    ],
+    "trained": 10
+  },
+  "frozen_nf4_bytes_with_scales": 24,
+  "frozen_fp64_bytes": 192,
+  "provider_fee": 0,
+  "environment": {
+    "device": "CPU",
+    "machine": "arm64",
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.16",
+    "numpy": "2.2.6",
+    "blas": "accelerate"
+  },
+  "elapsed_ms": 34.5
+}

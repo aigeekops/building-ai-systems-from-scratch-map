@@ -7,7 +7,7 @@ import numpy as np
 
 # 练习 ZIP 和仓库沿用相同的并列目录，直接载入第 7 周的两个模块。
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "05-mini-transformer"))
-from decoder_block import decoder_block
+from decoder_block import decoder_block, layer_norm
 from self_attention import split_heads
 
 
@@ -58,10 +58,26 @@ def layer_norm_backward(dY, X, gamma):
     return dX, (dY * normalized).sum(axis=0), dY.sum(axis=0)
 
 
+def rms_norm(X, gamma, _beta=None):
+    return X / np.sqrt((X ** 2).mean(axis=-1, keepdims=True) + 1e-5) * gamma
+
+
+def rms_norm_backward(dY, X, gamma):
+    inv_rms = 1 / np.sqrt((X ** 2).mean(axis=-1, keepdims=True) + 1e-5)
+    normalized = X * inv_rms
+    scaled = dY * gamma
+    dX = inv_rms * (scaled - normalized * (scaled * normalized).mean(axis=-1, keepdims=True))
+    return dX, (dY * normalized).sum(axis=0), None
+
+
 class MiniGPT:
-    def __init__(self, vocab_size, *, context_length, width, num_heads, rng):
+    def __init__(self, vocab_size, *, context_length, width, num_heads, rng, normalization="layer"):
         self.context_length = context_length
         self.num_heads = num_heads
+        self.normalize, self.norm_backward = {
+            "layer": (layer_norm, layer_norm_backward),
+            "rms": (rms_norm, rms_norm_backward),
+        }[normalization]
         ff_width = 2 * width
 
         def weight(fan_in, fan_out):
@@ -71,9 +87,10 @@ class MiniGPT:
         self.block.update({
             "W1": weight(width, ff_width), "b1": np.zeros(ff_width),
             "W2": weight(ff_width, width), "b2": np.zeros(width),
-            "gamma1": np.ones(width), "beta1": np.zeros(width),
-            "gamma2": np.ones(width), "beta2": np.zeros(width),
+            "gamma1": np.ones(width), "gamma2": np.ones(width),
         })
+        if normalization == "layer":
+            self.block.update(beta1=np.zeros(width), beta2=np.zeros(width))
         self.parameters = {
             "E": rng.normal(0, 0.2, size=(vocab_size, width)),
             "P": rng.normal(0, 0.2, size=(context_length, width)),
@@ -86,7 +103,9 @@ class MiniGPT:
             raise ValueError("输入必须是非空的一维字符 ID，且长度不超过上下文窗口")
         p = self.parameters
         X = p["E"][ids] + p["P"][:len(ids)]
-        Y, cache = decoder_block(X, num_heads=self.num_heads, causal=True, **self.block)
+        Y, cache = decoder_block(
+            X, num_heads=self.num_heads, causal=True, normalize=self.normalize, **self.block,
+        )
         return Y @ p["W_vocab"], (X, Y, cache)
 
     def loss(self, ids, targets):
@@ -101,7 +120,7 @@ class MiniGPT:
         grad = {"W_vocab": Y.T @ d_logits}
         dY = d_logits @ p["W_vocab"].T
 
-        dR2, grad["gamma2"], grad["beta2"] = layer_norm_backward(dY, c["R2"], p["gamma2"])
+        dR2, grad["gamma2"], d_beta2 = self.norm_backward(dY, c["R2"], p["gamma2"])
         grad["W2"] = c["G"].T @ dR2
         grad["b2"] = dR2.sum(axis=0)
         dU = (dR2 @ p["W2"].T) * (c["U"] > 0)
@@ -110,7 +129,9 @@ class MiniGPT:
         # 残差节点的梯度还会沿直连分支回到 H。
         dH = dR2 + dU @ p["W1"].T
 
-        dR1, grad["gamma1"], grad["beta1"] = layer_norm_backward(dH, c["R1"], p["gamma1"])
+        dR1, grad["gamma1"], d_beta1 = self.norm_backward(dH, c["R1"], p["gamma1"])
+        if d_beta1 is not None:
+            grad.update(beta1=d_beta1, beta2=d_beta2)
         grad["W_O"] = c["O_concat"].T @ dR1
         dO = split_heads(dR1 @ p["W_O"].T, self.num_heads)
         Q, K, V = (split_heads(c[name], self.num_heads) for name in ("Q", "K", "V"))

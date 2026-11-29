@@ -1,0 +1,15 @@
+[project]
+name = "07_mini_llm_lab"
+version = "0.1.0"
+description = "Mini LLM Lab —— Learn by Building 教学单元"
+requires-python = ">=3.9"
+dependencies = [
+    'numpy==1.26.4; python_version < "3.10"',
+    'numpy==2.2.6; python_version >= "3.10"',
+]
+
+[project.urls]
+Homepage = "https://github.com/aigeekops/building-ai-systems-from-scratch"
+
+[tool.setuptools]
+py-modules = ["mini_llm_lab"]

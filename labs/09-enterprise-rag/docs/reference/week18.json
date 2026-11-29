@@ -1,0 +1,28 @@
+{
+  "vectors": {
+    "A": {
+      "dot": 4,
+      "norm": 5.0,
+      "cosine": 0.8
+    },
+    "B": {
+      "dot": 2,
+      "norm": 2.0,
+      "cosine": 1.0
+    }
+  },
+  "retrieval_hit": {
+    "answer": "申请通过后，款项通常在三个工作日内退回原支付方式。 [D1]",
+    "citations": [
+      {
+        "id": "D1",
+        "title": "退款到账",
+        "evidence": "申请通过后，款项通常在三个工作日内退回原支付方式。"
+      }
+    ]
+  },
+  "no_evidence": {
+    "answer": "资料中找不到对应说明。",
+    "citations": []
+  }
+}

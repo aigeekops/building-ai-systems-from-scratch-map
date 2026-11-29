@@ -1,0 +1,36 @@
+{
+  "first_attempt_rejections": 2,
+  "cases": 3,
+  "final_schema_violations": 0,
+  "results": [
+    {
+      "source": "model",
+      "value": {
+        "topic": "退款",
+        "needs_human": false
+      },
+      "validation_errors": []
+    },
+    {
+      "source": "model",
+      "value": {
+        "topic": "订单",
+        "needs_human": false
+      },
+      "validation_errors": [
+        "needs_human 必须是布尔值"
+      ]
+    },
+    {
+      "source": "fallback",
+      "value": {
+        "topic": "其他",
+        "needs_human": true
+      },
+      "validation_errors": [
+        "Expecting value: line 1 column 1 (char 0)",
+        "topic 不属于支持的类别"
+      ]
+    }
+  ]
+}

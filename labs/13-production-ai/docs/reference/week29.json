@@ -1,0 +1,101 @@
+{
+  "fault_injected": "第一个上游调用超时",
+  "responses": [
+    {
+      "request_id": "r1",
+      "route": "fallback",
+      "reason": "upstream_timeout",
+      "simulated_cost_cents": 3,
+      "budget_spent_cents": 3,
+      "answer": "请先提供订单号。"
+    },
+    {
+      "request_id": "r2",
+      "route": "fallback",
+      "reason": "circuit_open",
+      "simulated_cost_cents": 0,
+      "budget_spent_cents": 3,
+      "answer": "请先提供订单号。"
+    },
+    {
+      "request_id": "region-test",
+      "route": "rejected",
+      "reason": "region_boundary",
+      "simulated_cost_cents": 0,
+      "budget_spent_cents": 3,
+      "answer": null
+    },
+    {
+      "request_id": "r3",
+      "route": "primary",
+      "reason": "ok",
+      "simulated_cost_cents": 3,
+      "budget_spent_cents": 6,
+      "answer": "已接通主模型。"
+    },
+    {
+      "request_id": "r4",
+      "route": "fallback",
+      "reason": "budget_limit",
+      "simulated_cost_cents": 0,
+      "budget_spent_cents": 6,
+      "answer": "请先提供订单号。"
+    },
+    {
+      "request_id": "r5",
+      "route": "rejected",
+      "reason": "request_limit",
+      "simulated_cost_cents": 0,
+      "budget_spent_cents": 6,
+      "answer": null
+    }
+  ],
+  "trace": [
+    {
+      "request_id": "r1",
+      "route": "fallback",
+      "reason": "upstream_timeout",
+      "simulated_cost_cents": 3,
+      "budget_spent_cents": 3
+    },
+    {
+      "request_id": "r2",
+      "route": "fallback",
+      "reason": "circuit_open",
+      "simulated_cost_cents": 0,
+      "budget_spent_cents": 3
+    },
+    {
+      "request_id": "region-test",
+      "route": "rejected",
+      "reason": "region_boundary",
+      "simulated_cost_cents": 0,
+      "budget_spent_cents": 3
+    },
+    {
+      "request_id": "r3",
+      "route": "primary",
+      "reason": "ok",
+      "simulated_cost_cents": 3,
+      "budget_spent_cents": 6
+    },
+    {
+      "request_id": "r4",
+      "route": "fallback",
+      "reason": "budget_limit",
+      "simulated_cost_cents": 0,
+      "budget_spent_cents": 6
+    },
+    {
+      "request_id": "r5",
+      "route": "rejected",
+      "reason": "request_limit",
+      "simulated_cost_cents": 0,
+      "budget_spent_cents": 6
+    }
+  ],
+  "upstream_calls": 2,
+  "budget_cents": 6,
+  "budget_spent_cents": 6,
+  "retention": "本地内存中仅保留教学 Trace 和去重结果"
+}

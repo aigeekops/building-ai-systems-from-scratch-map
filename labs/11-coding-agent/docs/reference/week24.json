@@ -1,0 +1,27 @@
+{
+  "calls": [
+    {
+      "action": "write-report",
+      "status": "ok",
+      "stdout": ""
+    },
+    {
+      "action": "unknown",
+      "status": "blocked",
+      "reason": "command"
+    },
+    {
+      "action": "write-report",
+      "status": "blocked",
+      "reason": "path"
+    },
+    {
+      "action": "sleep",
+      "status": "timeout"
+    }
+  ],
+  "files": [
+    "report.txt"
+  ],
+  "outside_written": false
+}

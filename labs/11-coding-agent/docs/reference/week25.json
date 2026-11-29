@@ -1,0 +1,54 @@
+{
+  "model": "第 20 周固定脚本",
+  "cases": 5,
+  "fail_fast_passed": 4,
+  "validation_feedback_passed": 5,
+  "changed": {
+    "repair_arguments": {
+      "before": [
+        {
+          "step": 1,
+          "event": "model_proposal",
+          "fixture_tokens": 4
+        },
+        {
+          "step": 1,
+          "event": "invalid_arguments",
+          "tool": "lookup"
+        }
+      ],
+      "after": [
+        {
+          "step": 1,
+          "event": "model_proposal",
+          "fixture_tokens": 4
+        },
+        {
+          "step": 1,
+          "event": "invalid_arguments",
+          "tool": "lookup"
+        },
+        {
+          "step": 2,
+          "event": "model_proposal",
+          "fixture_tokens": 4
+        },
+        {
+          "step": 2,
+          "event": "observation",
+          "tool": "lookup",
+          "value": "退款需要订单号。"
+        },
+        {
+          "step": 3,
+          "event": "model_proposal",
+          "fixture_tokens": 4
+        },
+        {
+          "step": 3,
+          "event": "completed"
+        }
+      ]
+    }
+  }
+}

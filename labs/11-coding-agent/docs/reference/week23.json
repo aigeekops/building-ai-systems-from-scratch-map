@@ -1,0 +1,23 @@
+{
+  "issue": "# ISSUE-01 · 空集合显示为一条",
+  "answer": "counter.py 第 2 行把最小值设成 1，空结果被抬成一条。",
+  "expected": {
+    "zero": 0,
+    "positive": 4
+  },
+  "diff": "--- a/counter.py\n+++ b/counter.py\n@@ -1,2 +1,2 @@\n def visible_count(count):\n-    return max(1, count)\n+    return max(0, count)\n",
+  "trace": [
+    {
+      "phase": "read",
+      "file": "ISSUE-01.md"
+    },
+    {
+      "phase": "read",
+      "file": "counter.py"
+    },
+    {
+      "phase": "propose",
+      "modified_workspace": false
+    }
+  ]
+}

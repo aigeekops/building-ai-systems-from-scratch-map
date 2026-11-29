@@ -1,0 +1,62 @@
+{
+  "environment": {
+    "device": "CPU",
+    "machine": "arm64",
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.16",
+    "numpy": "2.2.6",
+    "blas": "accelerate"
+  },
+  "raw_file_bytes": 29588,
+  "nf4_file_bytes": 9150,
+  "raw_weight_payload_bytes": 25984,
+  "nf4_weight_payload_bytes": 2800,
+  "max_logit_difference": 1.626143507357485,
+  "original": {
+    "text": "我想吃苹果。\n我想",
+    "mean_ttft_ms": 0.06363540887832642,
+    "p95_request_ms": 0.4304399713873862,
+    "chars_per_second": 18104.09372961836,
+    "requests": 8,
+    "prompt_chars": 3,
+    "new_chars": 6,
+    "concurrency": 1,
+    "provider_fee_per_request": 0
+  },
+  "after_nf4_reload": {
+    "text": "我想吃面。\n你想吃",
+    "mean_ttft_ms": 0.053864612709730864,
+    "p95_request_ms": 0.3058604197576642,
+    "chars_per_second": 20068.64336339629,
+    "requests": 8,
+    "prompt_chars": 3,
+    "new_chars": 6,
+    "concurrency": 1,
+    "provider_fee_per_request": 0
+  },
+  "two_concurrent_requests": {
+    "original": {
+      "text": "我想吃苹果。\n我想",
+      "mean_ttft_ms": 0.06370310438796878,
+      "p95_request_ms": 0.6058519007638095,
+      "chars_per_second": 15180.265196304133,
+      "requests": 8,
+      "prompt_chars": 3,
+      "new_chars": 6,
+      "concurrency": 2,
+      "provider_fee_per_request": 0
+    },
+    "after_nf4_reload": {
+      "text": "我想吃面。\n你想吃",
+      "mean_ttft_ms": 0.05627097561955452,
+      "p95_request_ms": 0.3636124194599688,
+      "chars_per_second": 16110.53887865388,
+      "requests": 8,
+      "prompt_chars": 3,
+      "new_chars": 6,
+      "concurrency": 2,
+      "provider_fee_per_request": 0
+    }
+  },
+  "elapsed_ms": 230.29
+}

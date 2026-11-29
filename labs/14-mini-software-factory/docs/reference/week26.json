@@ -1,0 +1,40 @@
+{
+  "first_attempt": {
+    "completed": {
+      "data": 2,
+      "instructions": "核对数据",
+      "index": 3
+    },
+    "waves": [
+      [
+        "data",
+        "instructions"
+      ],
+      [
+        "index"
+      ],
+      [
+        "check"
+      ]
+    ],
+    "failed": {
+      "check": "模拟校验暂不可用"
+    }
+  },
+  "resumed": {
+    "completed": {
+      "data": 2,
+      "instructions": "核对数据",
+      "index": 3,
+      "check": {
+        "sum": 5
+      }
+    },
+    "waves": [
+      [
+        "check"
+      ]
+    ],
+    "failed": {}
+  }
+}

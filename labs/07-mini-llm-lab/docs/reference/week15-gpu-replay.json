@@ -1,0 +1,14 @@
+{
+  "record": "vLLM 团队于 2024-09-05 发布的历史基准",
+  "source": "https://vllm.ai/blog/2024-09-05-perf-update",
+  "reproduction": "https://github.com/vllm-project/vllm/issues/8176",
+  "hardware": "1x NVIDIA H100",
+  "model": "Llama 3 8B",
+  "workload": {"dataset": "ShareGPT", "requests": 500, "mean_input_tokens": 202, "mean_output_tokens": 179},
+  "comparison": ["vLLM v0.5.3", "vLLM v0.6.0"],
+  "reported_throughput_ratio_approx": 2.7,
+  "reported_tpot_speed_ratio_approx_at_32_qps": 5,
+  "ttft": "按到达率分列，见团队报告附录",
+  "comparable_peak_vram_mib": null,
+  "scope": "该结果由原作者提供。与本课的 NumPy CPU 观测分开阅读。"
+}

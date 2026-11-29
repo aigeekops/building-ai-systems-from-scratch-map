@@ -1,0 +1,74 @@
+{
+  "statistics": {
+    "raw_lines": 15,
+    "empty_lines": 1,
+    "duplicates_removed": 3,
+    "unique_lines": 11
+  },
+  "train_documents": [
+    "我想吃饭。",
+    "我想喝水。",
+    "我想读书。",
+    "我想喝茶。",
+    "我想吃苹果。",
+    "你想读故事。",
+    "你想画小猫。",
+    "你想学数学。",
+    "我想画小猫。"
+  ],
+  "validation_documents": [
+    "你想吃饭。",
+    "我想读数学。"
+  ],
+  "budget": {
+    "steps": 120,
+    "targets_per_step": 8,
+    "training_targets": 960
+  },
+  "loss": [
+    {
+      "step": 0,
+      "targets_seen": 0,
+      "train_loss": 3.307291,
+      "validation_loss": 3.14168
+    },
+    {
+      "step": 20,
+      "targets_seen": 160,
+      "train_loss": 2.259304,
+      "validation_loss": 2.52009
+    },
+    {
+      "step": 40,
+      "targets_seen": 320,
+      "train_loss": 1.621304,
+      "validation_loss": 2.168887
+    },
+    {
+      "step": 60,
+      "targets_seen": 480,
+      "train_loss": 1.20624,
+      "validation_loss": 1.873336
+    },
+    {
+      "step": 80,
+      "targets_seen": 640,
+      "train_loss": 0.9882,
+      "validation_loss": 1.835984
+    },
+    {
+      "step": 100,
+      "targets_seen": 800,
+      "train_loss": 0.82062,
+      "validation_loss": 1.663771
+    },
+    {
+      "step": 120,
+      "targets_seen": 960,
+      "train_loss": 0.744195,
+      "validation_loss": 1.540354
+    }
+  ],
+  "restored_greedy": "我想读书。\n我想喝茶",
+  "temperature_0_8": "我想读书。\n你想读故"
+}

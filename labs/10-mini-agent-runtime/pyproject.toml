@@ -1,0 +1,12 @@
+[project]
+name = "10_mini_agent_runtime"
+version = "0.1.0"
+description = "Mini Agent Runtime —— Learn by Building 教学单元"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/aigeekops/building-ai-systems-from-scratch"
+
+[tool.setuptools]
+py-modules = ["mini_agent_runtime"]

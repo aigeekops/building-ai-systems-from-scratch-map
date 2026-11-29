@@ -1,0 +1,68 @@
+{
+  "responses": [
+    "我想喝水。",
+    "随便。",
+    "要喝温水吗？"
+  ],
+  "preference_pairs": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      2,
+      1
+    ]
+  ],
+  "loss": [
+    [
+      0,
+      0.693147
+    ],
+    [
+      35,
+      0.306099
+    ],
+    [
+      70,
+      0.194842
+    ],
+    [
+      105,
+      0.143597
+    ],
+    [
+      140,
+      0.114002
+    ]
+  ],
+  "policy_scores": [
+    3.746757,
+    -3.046757,
+    -0.3
+  ],
+  "held_out_conflict": {
+    "chosen": 2,
+    "rejected": 0,
+    "matched": false
+  },
+  "grpo_example_group_advantages": [
+    1.0,
+    -1.0,
+    1.0,
+    -1.0
+  ],
+  "environment": {
+    "device": "CPU",
+    "machine": "arm64",
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.12.16",
+    "numpy": "2.2.6",
+    "blas": "accelerate"
+  },
+  "elapsed_ms": 9.14
+}
