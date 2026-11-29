@@ -1,0 +1,31 @@
+{
+  "python": "3.12.16",
+  "numpy": "2.2.6",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "seed": 42,
+  "epochs": 3000,
+  "learning_rate": 0.05,
+  "batch_size": 4,
+  "warmup_epochs": 100,
+  "seconds": {
+    "scalar": [
+      0.739609,
+      0.722147,
+      0.782714,
+      0.731099,
+      0.779327
+    ],
+    "matrix": [
+      0.048429,
+      0.048249,
+      0.049919,
+      0.04829,
+      0.047625
+    ]
+  },
+  "median_seconds": {
+    "scalar": 0.739609,
+    "matrix": 0.04829
+  },
+  "speedup": 15.32
+}
