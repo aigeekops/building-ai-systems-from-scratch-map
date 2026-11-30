@@ -1,86 +1,117 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>从零做出第一个 AI 系统 · Learn by Building</title>
-<meta name="description" content="跟着例子学模型怎样回答问题、查资料和使用工具，再用 Python 把这些能力做出来。">
-<link rel="stylesheet" href="site.css?v=3">
-<link rel="stylesheet" href="map.css?v=3">
+<title>学习工作台 · Learn by Building</title>
+<meta name="description" content="30 周动手学 AI。看演示、运行 Python、回放工程记录，逐周验收。">
+<link rel="stylesheet" href="map.css?v=4">
 </head>
 <body>
-<header class="site-nav">
-  <nav class="wrap" aria-label="站点导航">
-    <a class="wordmark" href="./" lang="en">Learn by Building</a>
-    <a href="#weeks">课程目录</a>
-  </nav>
-</header>
-
-<main class="wrap">
-  <div class="hero">
-    <div class="hero-copy">
-      <p class="course-length" id="course-length">动手学 AI</p>
-      <h1>从零做出<br>第一个 AI 系统</h1>
-      <p class="lead">先跟例子看懂 AI 怎么回答，再用 Python 做出会查资料、会用工具的小项目。第 1 周可以直接在网页里学。</p>
-      <div class="start-actions">
-        <a id="resume-btn" class="button primary" href="lessons/?week=1">开始第 1 周</a>
-        <a href="#weeks">浏览课程目录</a>
-      </div>
-      <div class="progress-tools">
-        <span id="progress-count"></span>
-        <button id="reset-done" class="text-button" type="button" hidden>清空学习进度</button>
-      </div>
-    </div>
-
-    <section class="first-exercise" aria-labelledby="first-exercise-title">
-      <p class="section-label">第 1 周练习</p>
-      <h2 id="first-exercise-title">给 AI 发一句话</h2>
-      <dl class="exercise-flow">
-        <div><dt>发出问题</dt><dd>请用一句话解释这个概念。</dd></div>
-        <div><dt>收到回复</dt><dd>用一条事先准备好的回答模拟 AI。</dd></div>
-        <div><dt>检查结果</dt><dd>有正文就显示，回复为空就提示出错。</dd></div>
-      </dl>
-      <p class="exercise-note"><a href="lessons/?week=1#online">试试在线运行</a></p>
-    </section>
+<header class="top">
+  <div class="brand">
+    <button class="icon-button" id="toggle-directory" type="button" aria-label="收起课程目录" aria-expanded="true" aria-controls="course-directory" title="收起课程目录"><span class="directory-icon" aria-hidden="true"></span></button>
+    <span class="mark" aria-hidden="true">&gt;_</span>
+    <strong lang="en">Learn by Building</strong>
+    <span>学习工作台</span>
   </div>
+  <div class="top-actions">
+    <button class="icon-button" id="tour-open" type="button" aria-label="新手指引" title="新手指引">?</button>
+    <div class="top-progress"><progress id="overall" value="0" max="30" aria-label="课程进度"></progress><span id="overall-text"></span></div>
+    <button class="icon-button" id="previous-week" type="button" aria-label="上一周" title="上一周">←</button>
+    <button class="button" id="next-week" type="button">下一周 <span aria-hidden="true">→</span></button>
+  </div>
+</header>
+<section class="tour" id="tour" aria-labelledby="tour-title" hidden>
+  <div class="tour-copy">
+    <h2 id="tour-title"><span id="tour-count"></span><strong id="tour-step"></strong></h2>
+    <p id="tour-detail"></p>
+  </div>
+  <div class="tour-actions">
+    <button class="button ghost" id="tour-skip" type="button">跳过</button>
+    <button class="button" id="tour-back" type="button">上一步</button>
+    <button class="button primary" id="tour-next" type="button">下一步</button>
+  </div>
+</section>
+<nav class="mobile-nav" aria-label="工作区">
+  <button type="button" data-panel="directory">课程</button>
+  <button type="button" data-panel="stage" aria-pressed="true">动画</button>
+  <button type="button" data-panel="guide">讲解</button>
+  <button type="button" data-panel="lab">代码</button>
+</nav>
+<main class="layout" id="layout" data-panel="stage" data-fullscreen="false">
+  <nav class="directory" id="course-directory" aria-labelledby="directory-title">
+    <h2 id="directory-title">课程目录</h2>
+    <label class="visually-hidden" for="track-filter">学习路线</label>
+    <select class="track-filter" id="track-filter"></select>
+    <div id="modules"></div>
+    <button class="button ghost" id="reset-progress" type="button" hidden>清空学习进度</button>
+  </nav>
 
-  <section class="map-section directory" id="weeks" aria-labelledby="weeks-title">
-    <div class="section-head">
-      <h2 id="weeks-title" tabindex="-1">课程目录</h2>
-      <p>选一周，就能看到讲解、练习和做完后的检查项。</p>
-    </div>
-    <details class="directory-options">
-      <summary>筛选课程或从项目开始</summary>
-      <div class="jump-options">
-        <button class="text-button" type="button" data-open="4" aria-controls="week-detail" aria-haspopup="dialog">第 4 周，动手做第一个小项目</button>
-        <button class="text-button" type="button" data-open="18" data-track="agent" aria-controls="week-detail" aria-haspopup="dialog">第 18 周，用资料回答问题</button>
+  <article class="workspace" aria-labelledby="lesson-title">
+    <section class="stage" aria-labelledby="animation-title">
+      <h2 class="visually-hidden" id="animation-title">过程演示</h2>
+      <div class="stage-top">
+        <div class="lesson-identity"><strong id="week-number"></strong><h1 id="lesson-title" tabindex="-1"></h1></div>
+        <div class="switch-case" id="cases" role="group" aria-label="实验条件"></div>
       </div>
-      <div class="filters" id="filters">
-        <div class="filter-group" role="group" aria-label="方向" data-k="track"><span aria-hidden="true">方向</span></div>
-        <div class="filter-group" role="group" aria-label="运行环境" data-k="env"><span aria-hidden="true">环境</span></div>
-        <p class="fnote" id="fnote" aria-live="polite"></p>
+      <div class="board" id="scene" aria-live="polite"></div>
+      <div class="stage-foot">
+        <div class="step-picker" id="step-picker" role="group" aria-label="查看步骤"></div>
+        <div class="controls">
+          <button class="icon-button" type="button" id="back-step" aria-label="上一步" title="上一步">‹</button>
+          <button class="button" type="button" id="play" aria-pressed="false" title="自动播放本周演示">▶ 播放</button>
+          <button class="icon-button" type="button" id="next-step" aria-label="下一步" title="下一步">›</button>
+        </div>
       </div>
-    </details>
-    <div class="grid" id="grid"></div>
-  </section>
+    </section>
+  </article>
 
-  <section class="map-section" aria-labelledby="units-title">
-    <div class="section-head">
-      <h2 id="units-title">代码项目</h2>
-      <p>从小练习开始，逐步做出能运行的项目。</p>
+  <aside class="inspector" aria-label="讲解与练习">
+    <section class="guide" aria-label="本周内容">
+      <div class="guide-tabs" role="group" aria-label="讲解面板">
+        <button type="button" data-guide="explain" aria-pressed="true">讲解</button>
+        <button type="button" data-guide="checks">验收</button>
+        <button type="button" data-guide="resources">资料</button>
+      </div>
+      <div class="guide-content" id="guide-content"></div>
+    </section>
+  </aside>
+  <div class="splitter" id="lab-splitter" role="separator" tabindex="0" aria-label="上下调整代码区高度" aria-controls="lab" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="33" title="拖动调整代码区高度"></div>
+  <section class="lab" id="lab" aria-labelledby="lab-title">
+    <h2 class="visually-hidden" id="lab-title">在线代码</h2>
+    <div class="lab-grid" id="lab-grid">
+      <div class="code-box" id="code-box">
+        <div class="file-name">
+          <div class="lab-modes" role="group" aria-label="练习方式">
+            <button type="button" id="python-mode" aria-pressed="true">Python</button>
+            <button type="button" id="record-mode" aria-pressed="false">运行记录</button>
+          </div>
+          <select id="record-select" aria-label="选择运行记录" hidden></select>
+          <span id="file"></span>
+          <div class="code-actions" id="code-actions">
+            <button class="button ghost" id="reset-code" type="button">重置</button>
+            <button class="button" id="stop-code" type="button" hidden>停止</button>
+            <button class="button" id="fullscreen-code" type="button" aria-pressed="false">全屏</button>
+            <button class="button primary" id="run" type="button"><span aria-hidden="true">▶</span> 运行</button>
+          </div>
+        </div>
+        <div class="editor" id="editor">
+          <div class="line-gutter" id="line-gutter" aria-hidden="true"></div>
+          <textarea id="python-code" aria-label="Python 代码" autocapitalize="off" autocomplete="off"
+            spellcheck="false" maxlength="20000" wrap="off"></textarea>
+        </div>
+        <pre class="code-lines" id="code" tabindex="0" aria-label="课程运行记录" hidden></pre>
+      </div>
+      <div class="code-splitter" id="code-splitter" role="separator" tabindex="0" aria-label="左右调整代码与终端宽度" aria-controls="code-box" aria-orientation="vertical" aria-valuemin="35" aria-valuemax="82" aria-valuenow="67" title="拖动调整代码与终端宽度"></div>
+      <div class="output" id="output">
+        <div class="output-head"><span>终端</span><span id="output-status" role="status">准备运行</span></div>
+        <pre class="console" id="console" tabindex="0" aria-label="终端输出" aria-live="polite"></pre>
+        <button class="button ghost" id="recover" type="button" hidden>查看恢复运行 →</button>
+      </div>
     </div>
-    <div class="utrack" id="utrack"></div>
   </section>
 </main>
-
-<footer><div class="wrap">
-  <p><a id="practice-repo" href="https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/course-code" target="_blank" rel="noopener">GitHub 练习代码</a></p>
-  <p class="publication-summary" id="publication-summary"></p>
-</div></footer>
-
-<dialog class="week-detail" id="week-detail" aria-labelledby="week-title"></dialog>
-
-<script src="learning-progress.js"></script>
 <script>
 /* plan:start */
 /* 由 scripts/plan_sync.py 从课程计划、单元和讲解生成，勿手改（make sync） */
@@ -109,33 +140,33 @@ const WEEKS = [
   {w:1, m:'m1', t:'Python 工程基础', th:'Python 语法与惯用法全览：读到能读源码', pr:'搭建可测试的 LLM 客户端工程骨架', ac:'可运行项目骨架（含离线单测）', env:'local', proof:'pytest 全绿，测试注入 dummy key、不依赖真实 API key；ruff 与 mypy 通过；未配置 key 时启动报 ValidationError。', p:[{s:'theory', t:'Python 语法手册：从数据类型到异步，读完能直接读源码', st:'live', url:'https://mp.weixin.qq.com/s?__biz=MzYyNDcwNzQzMg==&mid=2247484901&idx=1&sn=e11b66ea460ec1680c7d186e06a924df'}, {s:'practice', t:'20 分钟搭出生产级 AI 工程骨架：uv、ruff、pydantic 与异步测试', st:'live', url:'https://mp.weixin.qq.com/s?__biz=MzYyNDcwNzQzMg==&mid=2247484975&idx=1&sn=a8c9a010075214cd001a269d55f9d2fe&chksm=f0321428c7459d3e93bce70ff57c8bc8311e69711019354d5e071055724b2c1afac4872ac49a#rd'}], u:null, detail:{"unit_label": "00-prerequisites/01-python-starter", "lab": {"label": "查看 GitHub 代码", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/c9fae2a538b5b67b9373430ea14dbd51b5440bfb/labs/01-python-starter", "setup": "准备 Python 3.12 和 uv。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach c9fae2a538b5b67b9373430ea14dbd51b5440bfb\ncd labs/01-python-starter\nuv sync --locked --extra dev\nuv run --no-sync pytest -q\nuv run --no-sync ruff check .\nuv run --no-sync mypy src"}, "checks": ["离线运行 7 条测试，全数通过。", "测试使用模拟响应，缺少 API Key 时得到 ValidationError。", "Ruff 和 mypy 检查均通过。"], "lesson": "lessons/?week=1", "lesson_title": "给 AI 发一句话，怎样接到回复？", "online": true}},
   {w:2, m:'m1', t:'数学基础', th:'向量、矩阵与梯度直觉', pr:'用 NumPy 实现矩阵运算实验', ac:'数值实验 Notebook', env:'local', proof:'注意力、前馈投影、词表损失和梯度都与手算一致。能复现广播错位、过小步长与指数溢出。Notebook 从空内核可重跑。', p:[{s:'theory', t:'矩阵乘法到底在算什么：从向量到梯度的直觉', st:'written'}, {s:'practice', t:'用 NumPy 跑一遍矩阵运算：形状、广播与数值稳定性', st:'written'}], u:null, detail:{"unit_label": "00-prerequisites/02-numpy-math", "lab": {"label": "打开 Notebook", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/c9fae2a538b5b67b9373430ea14dbd51b5440bfb/labs/02-numpy-math/README.md", "download": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/releases/download/w02-numpy-v1/numpy-math.ipynb", "download_label": "下载 .ipynb · GitHub", "setup": "在 GitHub 核对 Notebook 的 8 个代码单元格和实测输出，在同一版本的附件中下载 .ipynb。在文件所在目录用 Python 3.12 运行下面的命令，也可以用 Notebook 编辑器按实践篇第 2–6 节顺序运行。", "command": "python3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install numpy==2.2.6 ipykernel==6.30.1 nbconvert==7.16.6\npython -m nbconvert --to notebook --execute numpy-math.ipynb --output numpy-math.executed.ipynb"}, "checks": ["第二行注意力权重约为 [0.33, 0.67]，前馈输出 Z 为 [[6, -3], [3, 1]]。", "「我想」的前缀概率为 0.4，词表损失约为 0.916。", "逐位置残差 r 为 [2, 1]。权重和偏置的中心差分与解析值在 1e-8 内一致。", "词表得分整体加 1000 时直接求指数溢出，稳定计算的损失仍约为 0.916。", "从空内核顺序执行 Notebook 的 8 个代码单元格，断言全部通过。"], "lesson": "lessons/?week=2", "lesson_title": "模型怎么猜下一个字？", "online": true}},
   {w:3, m:'m1', t:'机器学习', th:'线性回归与梯度下降', pr:'从零训练线性回归', ac:'loss 曲线与预测', env:'local', proof:'固定种子下 loss 曲线可复现；训练集与测试集指标分开报告。', u:null, detail:{"unit_label": "00-prerequisites/03-linear-regression", "lab": {"label": "查看 GitHub 代码", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/12dbfbf4efea1831df32b512076001d19336e5b6/labs/03-linear-regression", "setup": "准备 Python 3.12。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。安装 NumPy 并复现训练曲线和测试集预测。", "command": "git checkout --detach 12dbfbf4efea1831df32b512076001d19336e5b6\ncd labs/03-linear-regression\npython3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install -r requirements.txt\npython -m unittest discover -s tests -v\npython linear_regression.py"}, "checks": ["用固定种子 42 重跑，results/ 的损失曲线与随包参考文件一致。", "100 步后训练 MSE 从 7.286814 降到 0.024861。16 条测试样本的 MSE 为 0.019521。", "predictions.csv 中编号 0 的样本预测约为 -1.010282，能用学到的 w 和 b 手算。"], "lesson": "lessons/?week=3", "lesson_title": "怎样让一条直线更接近这些点？", "online": true}},
-  {w:4, m:'m1', t:'自动微分', th:'计算图与链式法则', pr:'实现 Mini Autograd', ac:'自动求导测试', env:'local', proof:'数值微分对拍通过；同一计算图连续两次运行结果逐字节一致。', u:'03', detail:{"lab": {"label": "查看 GitHub 代码", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/9c116b1461ac7690275207facd70d30b99021a0e/labs/03-mini-autograd", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。运行测试和 XOR 训练。", "command": "git checkout --detach 9c116b1461ac7690275207facd70d30b99021a0e\ncd labs/03-mini-autograd\npython3 -m unittest discover -s tests -t . -v\npython3 examples/xor.py"}, "lesson": "lessons/?week=4", "lesson_title": "一个数变了，结果会跟着变多少？"}},
-  {w:5, m:'m1', t:'神经网络', th:'MLP、激活函数与优化器', pr:'实现并训练 Mini MLP', ac:'可复现实验', env:'local', proof:'同初值下两版 XOR 的曲线和预测一致。对照同机训练耗时，并验证极端分数的 Softmax 行和仍为 1。', u:'04', detail:{"lab": {"label": "查看 GitHub 代码", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/4882b6ffb729fb417777b92696d272881ff39d95/labs/04-mini-mlp", "setup": "准备 Python 3.12。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。训练和 Softmax 的输出写入 results/，计时脚本记录同机两版的中位耗时。", "command": "git checkout --detach 4882b6ffb729fb417777b92696d272881ff39d95\ncd labs/04-mini-mlp\npython3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install .\npython -m unittest discover -s tests -t . -v\npython examples/xor.py\npython examples/benchmark.py"}, "checks": ["同初值训练 3000 轮，两版 MSE 从 0.335945 降到 0.001004。四个 XOR 预测都与第 4 周对上。", "两版在同一台机器上各预热 100 轮，再各跑 5 次，比较训练耗时的中位数。Apple M2 Pro 实测标量版 0.7396 秒，矩阵版 0.0483 秒。", "分数整体平移 ±1000 或取 float64 极值时，Softmax 输出全部有限，每行和为 1。"], "lesson": "lessons/?week=5", "lesson_title": "一条直线分不开时怎么办？"}},
-  {w:6, m:'m2', t:'Attention', th:'Q/K/V 与注意力计算', pr:'实现 Self-Attention', ac:'张量形状与单测', env:'local', proof:'复现第 2 周算例的权重和输出，核对单头与多头形状，并用前缀不变性单测验证因果掩码。', u:'05', detail:{"lab": {"label": "查看 GitHub 代码", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/9f39d0e673ac7760c922b1065d304a13f10f7da8/labs/05-mini-transformer", "setup": "准备 Python 3.12。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。安装 NumPy 并运行「我想」算例。结果写到 results/attention.json。", "command": "git checkout --detach 9f39d0e673ac7760c922b1065d304a13f10f7da8\ncd labs/05-mini-transformer\npython3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install .\npython -m unittest discover -s tests -t . -v\npython examples/i_want.py"}, "checks": ["单头复现第 2 周的分数 [[1, 0], [1, 2]]。注意力权重为两行 [1, 0] 和约 [0.33023845, 0.66976155]。", "多头 Q/K/V 从 (2, 4) 拆到 (2, 2, 2)。每头各自归一化，汇总后拼接为 (2, 4)。", "改变第三个位置，单头与多头的前两行输出保持一致，各头对未来位置的注意力权重为零。关闭掩码能观察到前缀改变。"], "lesson": "lessons/?week=6", "lesson_title": "读到「我」时，模型该注意哪些字？"}},
-  {w:7, m:'m2', t:'Transformer', th:'Transformer Block 结构', pr:'实现 Decoder Block', ac:'最小模型模块', env:'local', proof:'对照两次残差与 LayerNorm 的位置，复跑 Decoder Block 的中间形状、输出与因果性测试。', u:'05', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/98240fa79cb794751aab3076423a98edd395c55c/labs/05-mini-transformer/docs/decoder_block.md", "setup": "准备 Python 3.12。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。复跑「我想」的 Decoder Block，并核对 results/decoder_block.json。", "command": "git checkout --detach 98240fa79cb794751aab3076423a98edd395c55c\ncd labs/05-mini-transformer\npython3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install .\npython -m unittest discover -s tests -t . -v\npython examples/decoder_demo.py", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/98240fa79cb794751aab3076423a98edd395c55c/labs/05-mini-transformer"}, "checks": ["核对两次 Add & Norm。注意力后加回 X 再归一化，前馈后加回 H 再归一化。", "原算例的注意力结果与第 6 周一致，前馈层把 (2, 4) 扩成 (2, 8) 再投影回 (2, 4)。", "改动第三个输入位置后，开启因果掩码时前缀输出一致。关闭掩码后，前缀输出改变。"], "lesson": "lessons/?week=7", "lesson_title": "模型为什么要把旧信息加回来？"}},
-  {w:8, m:'m2', t:'Tokenizer', th:'BPE 与 Token 化', pr:'实现简化 BPE Tokenizer', ac:'编码/解码实验', env:'local', proof:'复跑逐轮字符对统计与合并，编码再解码可还原原文。单测覆盖未知字符和边界标记。', u:'06', detail:{"lab": {"label": "查看 GitHub 代码", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/216248922d2044aca6cdbd1f9997599278416a5c/labs/06-mini-gpt", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。运行单测与练习，对照 docs/reference/bpe.json。", "command": "git checkout --detach 216248922d2044aca6cdbd1f9997599278416a5c\ncd labs/06-mini-gpt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/train_bpe.py"}, "checks": ["核对「我」与「想」相邻 4 次。首轮合并后重新计数，学出「我想吃」和「我想学」。", "用学到的规则把「我想吃饭」编码为 [265, 263]，再解码还原原文。", "用单测核对空格、换行、未知 emoji 和可选边界标记的编码解码结果。"], "lesson": "lessons/?week=8", "lesson_title": "怎样把常一起出现的字合在一起？"}},
-  {w:9, m:'m2', t:'Mini GPT', th:'GPT 训练与生成全流程', pr:'训练字符级 Mini GPT', ac:'可生成文本模型', env:'local', proof:'固定种子复跑字符级训练曲线与续写。单测核对每个输入位置的下一字符标签。', u:'06', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/f170e96b7bad114ee737b0498dadc51a37de9982/labs/06-mini-gpt/docs/mini_gpt.md", "setup": "用 Python 3.12 和 CPU 复跑。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。对照 docs/reference/mini-gpt 的曲线和逐字生成记录。", "command": "git checkout --detach f170e96b7bad114ee737b0498dadc51a37de9982\ncd labs/06-mini-gpt\npython3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install -r requirements-gpt.txt\npython -m unittest tests.test_mini_gpt -v\npython examples/train_mini_gpt.py", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/f170e96b7bad114ee737b0498dadc51a37de9982/labs/06-mini-gpt"}, "checks": ["核对输入「我想吃饭。」的标签从「想」开始，以句号后的换行结束。", "用 76 个字符的语料和固定种子 42 复跑，平均损失从 3.758585 降到 0.436192。", "从「我想」开始逐字续写 18 个字符，对照报告里的字符 ID 和三行文本。"], "lesson": "lessons/?week=9", "lesson_title": "让一个小模型接着写「我想」"}},
-  {w:10, m:'m2', t:'现代 LLM 架构零件', th:'RoPE、RMSNorm、SwiGLU、MoE', pr:'给 Mini GPT 换 RoPE 或 RMSNorm，并估算稠密/MoE 的激活参数与显存', ac:'loss、参数量、激活参数与显存估算表', env:'local', proof:'换成 RoPE 或 RMSNorm 的前后对照；loss、参数量与激活参数可复跑；显存只做估算并写清假设（不做本机实测对照）。', u:'06', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/06-mini-gpt/docs/week10.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。这份练习需要 NumPy。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/06-mini-gpt\npython3 -m pip install -r requirements-gpt.txt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/continue_gpt.py 10", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/06-mini-gpt"}, "checks": ["用 [3,4] 手算 LayerNorm 与 RMSNorm，再对照同数据、同种子的两条损失记录。", "按 8 个专家、top-2 计算 MoE 总参数与激活参数，并分开估算权重存储。"], "lesson": "lessons/?week=10", "lesson_title": "同一层模型，换个零件会怎样？"}},
-  {w:11, m:'m2', t:'数据与预训练', th:'训练数据管线', pr:'复用 Mini GPT 搭数据管线与监控，记录训练预算', ac:'可复现训练脚本 + 数据统计 + 预算表', env:'local', proof:'数据统计与去重报告；训练脚本一键复跑；loss 监控与训练预算有记录。', u:'06', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/06-mini-gpt/docs/week11.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。这份练习需要 NumPy。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/06-mini-gpt\npython3 -m pip install -r requirements-gpt.txt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/continue_gpt.py 11", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/06-mini-gpt"}, "checks": ["核对 15 行原始记录经清洗后得到 11 个文档，分成 9 条训练与 2 条验证。", "按预算处理 960 个标签，核对损失、权重恢复和两种温度续写。"], "lesson": "lessons/?week=11", "lesson_title": "拿到一堆文本，怎样准备训练数据？"}},
-  {w:12, m:'m3', t:'微调', th:'矩阵秩与 LoRA 的低秩更新，辨析 SFT、QLoRA 和蒸馏', pr:'手算 LoRA 的形状和参数量，对照冻结全精度/NF4 基座的 LoRA', ac:'低秩手算 + 可复跑的 CPU 对照报告', env:'local', proof:'按以下自查点复跑本地实验，并在报告中区分实测、模拟和引用的公开数据。', u:'07', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week12.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。这份练习需要 NumPy。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/07-mini-llm-lab\npython3 -m pip install -r ../06-mini-gpt/requirements-gpt.txt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 12", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab"}, "checks": ["辨认秩 1 与秩 2 的矩阵，用 4×6 和 rank 1 算出 A、B 的形状及 10 个可训练参数。", "同样 200 步比较冻结全精度基座与冻结 NF4 基座的损失、字节数和算力条件。"], "lesson": "lessons/?week=12", "lesson_title": "怎样只改一点参数来微调模型？"}},
-  {w:13, m:'m3', t:'对齐', th:'偏好优化：RLHF、DPO、GRPO 与 RLVR 的区别', pr:'实现简化 DPO，计算 GRPO 的组内相对优势', ac:'偏好损失、冲突样例和训练代价对照', env:'local', proof:'按以下自查点复跑本地实验，并在报告中区分实测、模拟和引用的公开数据。', u:'07', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week13.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。这份练习需要 NumPy。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/07-mini-llm-lab\npython3 -m pip install -r ../06-mini-gpt/requirements-gpt.txt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 13", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab"}, "checks": ["用三对偏好复跑 DPO 损失和冲突样例。", "从组内奖励 [1,0,1,0] 计算 GRPO 优势，辨别离线偏好数据与在线生成预算。"], "lesson": "lessons/?week=13", "lesson_title": "两条回答都说得通，模型怎么学会挑选？"}},
-  {w:14, m:'m3', t:'推理优化', th:'Prefill、Decode、KV Cache 与模型量化', pr:'保存和加载 4 位 Mini GPT，对照 CPU 输出、延迟、并发和吞吐', ac:'可重载 4 位文件与同条件的 CPU 实测', env:'local', proof:'按以下自查点复跑本地实验，并在报告中区分实测、模拟和引用的公开数据。', u:'07', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week14.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。这份练习需要 NumPy。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/07-mini-llm-lab\npython3 -m pip install -r ../06-mini-gpt/requirements-gpt.txt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 14", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab"}, "checks": ["从第 9 周权重生成 NF4 文件，重新加载后完成推理。", "固定提示词、生成长度与并发，对照权重大小、输出、TTFT、p95 和吞吐。"], "anim": {"path": "anim/quantization.html", "title": "什么是模型量化"}, "lesson": "lessons/?week=14", "lesson_title": "怎样让一个模型文件更小？"}},
-  {w:15, m:'m3', t:'推理框架', th:'PagedAttention、请求调度与软件栈分层', pr:'复跑 KV Cache 和连续批调度，并解读公开 GPU 记录', ac:'可核对 logits、缓存与调度的本机报告，附公开 GPU 记录', env:'local', proof:'按以下自查点复跑本地实验，并在报告中区分实测、模拟和引用的公开数据。', u:'07', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week15.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。这份练习需要 NumPy。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/07-mini-llm-lab\npython3 -m pip install -r ../06-mini-gpt/requirements-gpt.txt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 15", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab"}, "checks": ["对照缓存与重算的前缀 logits，核对 4 个字符占 1,024 字节缓存。", "复跑静态与连续批调度，对照公开 GPU 记录的模型、负载和框架版本。"], "lesson": "lessons/?week=15", "lesson_title": "逐字生成时，哪些计算可以省下来？"}},
-  {w:16, m:'m3', t:'模型服务', th:'API、流式输出与可靠性', pr:'实现假模型、本地词表和 HTTP 上游的流式接口', ac:'本机可运行的流式服务与限流、重试测试', env:'local', proof:'按以下自查点复跑本地实验，并在报告中区分实测、模拟和引用的公开数据。', u:'08', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/08-llm-serving/docs/week16.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/08-llm-serving\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 16", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/08-llm-serving"}, "checks": ["用相同 NDJSON 格式观察假后端和本地后端。", "对照首包前重试、首包后断流和滑动窗口限额。"], "lesson": "lessons/?week=16", "lesson_title": "怎样边生成边显示回答？"}},
-  {w:17, m:'m3', t:'结构化输出', th:'约束解码与 JSON schema', pr:'给服务加输出校验、降级与后端差异测试', ac:'解析失败率与延迟增量对比', env:'local', proof:'解析失败率前后对比；非法 JSON 有重试与降级路径；记录不同后端对 schema 与约束解码的支持差异。', u:'08', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/08-llm-serving/docs/week17.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/08-llm-serving\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 17", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/08-llm-serving"}, "checks": ["观察字符串 false 为什么过了 JSON 语法却过不了类型校验。", "统计 3 条中首轮 2 条不合规，核对修复和人工兜底。"], "lesson": "lessons/?week=17", "lesson_title": "程序看得懂 JSON，为什么还会用错？"}},
-  {w:18, m:'m4', t:'RAG', th:'向量范数、夹角与相似度，从文档到检索增强生成', pr:'用二维向量比较原始点积和余弦排序，再构建基础 RAG', ac:'向量相似度算例 + 带引用问答', env:'local', proof:'手算二维向量的 L2 范数和夹角的余弦值。找一组候选向量展示原始点积与余弦相似度的排序差异，并说明非零向量归一化后，点积等于归一化前向量的余弦相似度。回答带引用，检索命中与失败案例各保留一组。', u:'09', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/09-enterprise-rag/docs/week18.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/09-enterprise-rag\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 18", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/09-enterprise-rag"}, "checks": ["手算 A、B 的 L2 范数与余弦，解释排序从 A 在前变成 B 在前。", "分别复跑带 D1 引用的退款回答与资料不足情形。"], "lesson": "lessons/?week=18", "lesson_title": "怎样让 AI 先查资料再回答？"}},
-  {w:19, m:'m4', t:'检索评估', th:'Hybrid Search 与 Reranker', pr:'构建检索评测集', ac:'Recall/相关性报告', env:'local', proof:'评测集固定；Recall 与相关性报告可复跑；Reranker 前后有对比。', u:'09', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/09-enterprise-rag/docs/week19.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/09-enterprise-rag\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 19", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/09-enterprise-rag"}, "checks": ["固定四条查询和相关文档标注，统计重排前后的 Recall@1。", "定位退款到账问题的正确资料为何从第二名升到第一名。"], "lesson": "lessons/?week=19", "lesson_title": "怎样知道查到的是有用的资料？"}},
-  {w:20, m:'m4', t:'Agent Loop', th:'ReAct、工具调用与状态', pr:'实现 Mini Agent Loop + 5 条回归用例', ac:'可调用工具的 Agent + 通过率基线', env:'local', proof:'5 条回归用例可复跑；工具调用有 Trace；危险操作被拦截；其中一条用例记录单次任务的模型调用次数与 token 消耗。', u:'10', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime/docs/week20.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/10-mini-agent-runtime\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 20", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime"}, "checks": ["跑通 5 条固定回归用例，逐步核对工具提议、执行和停止原因。", "在查证据用例中找到 2 次模型调用与 8 个模拟 token。"], "lesson": "lessons/?week=20", "lesson_title": "AI 想用工具时，谁来决定能不能用？"}},
-  {w:21, m:'m4', t:'Agent Runtime', th:'工具注册、记忆与追踪', pr:'实现 Tool Registry', ac:'可追踪运行记录', env:'local', proof:'工具注册、权限与预算生效；一次失败能定位到具体步骤。', u:'10', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime/docs/week21.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/10-mini-agent-runtime\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 21", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime"}, "checks": ["核对字段类型错误、角色无权和预算耗尽的三种 Trace。", "先检查权限和预算，再运行登记的工具。"], "lesson": "lessons/?week=21", "lesson_title": "同一个工具，谁可以调用？"}},
-  {w:22, m:'m4', t:'MCP', th:'能力发现与调用的标准接口', pr:'写最小 MCP server 与 client', ac:'可被调用的 MCP 工具', env:'local', proof:'最小 MCP server/client 可被调用；能力发现与错误路径有记录。', u:'10', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime/docs/week22.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/10-mini-agent-runtime\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 22", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime"}, "checks": ["用 stdio 实际协商约定版本，列出和调用 lookup。", "将无效参数的 −32602 响应与正确的请求 ID 对齐。"], "lesson": "lessons/?week=22", "lesson_title": "程序怎样查到现在有哪些工具？"}},
-  {w:23, m:'m5', t:'Coding Agent', th:'仓库上下文与任务拆解', pr:'构建只读仓库问答 Agent', ac:'仓库分析报告', env:'local', proof:'完成一个真实 Issue；有 diff 与 Trace；越权路径被拒绝。', u:'11', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent/docs/week23.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/11-coding-agent\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 23", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent"}, "checks": ["从 ISSUE-01 定位 counter.py 的计数边界，输出证据与 diff。", "确认原文件保持只读，出界路径在访问前被拦截。"], "lesson": "lessons/?week=23", "lesson_title": "怎样让 AI 从仓库里找到问题的原因？"}},
-  {w:24, m:'m5', t:'Sandbox', th:'执行隔离与 Git Worktree', pr:'实现受控命令执行', ac:'隔离执行实验', env:'local', proof:'隔离执行实验；命令白名单与超时生效；越界写入被拒绝。', u:'11', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent/docs/week24.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/11-coding-agent\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 24", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent"}, "checks": ["检查登记动作、工作目录与超时三条边界。", "确认只生成工作区内的报告，拒绝越界并回收超时进程。"], "lesson": "lessons/?week=24", "lesson_title": "怎样把程序的操作限制在工作区？"}},
-  {w:25, m:'m5', t:'Harness', th:'模型之外的运行与控制层', pr:'同一模型换两套 Harness 对照', ac:'成功率与失败分布（复用 W20 回归集）', env:'local', proof:'同一模型换两套 Harness 的成功率对比；失败分布可解释（复用 W20 用例）。', u:'11', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent/docs/week25.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/11-coding-agent\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 25", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent"}, "checks": ["同一模型脚本与五条用例对照两套 Harness。", "逐例定位 4/5 到 5/5 的变化，确认权限和预算用例仍正确。"], "lesson": "lessons/?week=25", "lesson_title": "同一个模型，换一套运行规则会怎样？"}},
-  {w:26, m:'m5', t:'Orchestration', th:'任务图与并行协作', pr:'实现任务编排器', ac:'多步骤任务运行', env:'local', proof:'多步骤任务可跑；并行冲突有处理；失败后可恢复。', u:'14', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/14-mini-software-factory/docs/week26.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/14-mini-software-factory\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 26", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/14-mini-software-factory"}, "checks": ["验证任务依赖、并行资源冲突与检查点。", "一次校验失败后只恢复该任务，得到汇总结果 5。"], "lesson": "lessons/?week=26", "lesson_title": "哪些任务要排队，哪些可以一起做？"}},
-  {w:27, m:'m5', t:'Evaluation', th:'Agent 测试与 Trace，读懂小样本通过率的波动', pr:'扩充 W20 回归集，固定模型、硬件和预算，用同一批用例对照改动前后的结果', ac:'含样本数和逐例对照的评估报告 + 回归基线 + 评测成本', env:'local', proof:'算出 5 条用例中一条结果翻转会使通过率变化 20 个百分点，说明样本数怎样影响单条用例的分量。用同一批用例对照两版，报告通过数、用例总数和逐例变化。评测有随机性时，在相同设置下重复运行并报告通过率范围。回归基线可复跑，失败样例能定位到步骤，并记录模型版本、硬件与单次评测成本。', u:'12', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/12-agent-evaluation/docs/week27.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/12-agent-evaluation\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 27", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/12-agent-evaluation"}, "checks": ["算出 5 条中翻转一条正好影响 20 个百分点。", "同一批 10 条对照 8/10 和 10/10，逐条记录并检查复跑范围。"], "lesson": "lessons/?week=27", "lesson_title": "五条测试通过四条，说明了什么？"}},
-  {w:28, m:'m5', t:'模型评估与红队', th:'模型评估：benchmark、LLM-as-judge 与评测集（双主题，与周五各自独立）', pr:'模型评估；Agent 红队：工具注入、越权与数据外泄（仅限自有系统）', ac:'模型评估报告 + 红队报告与拦截点', env:'local', proof:'评测集与 LLM-as-judge 局限写清楚；红队报告注明授权范围与拦截点；列出模型、数据与工具三类资产的访问边界。', u:'12', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/12-agent-evaluation/docs/week28.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/12-agent-evaluation\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 28", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/12-agent-evaluation"}, "checks": ["在本地合成样例中验证来源、工具、数据与输出边界。", "保留正常读取对照，对比代理评分和人工标注的差异。"], "lesson": "lessons/?week=28", "lesson_title": "怎样检查模型的回答和操作是否可靠？"}},
-  {w:29, m:'m5', t:'Production AI', th:'安全、成本、观测与部署', pr:'为项目加入监控、限额、部署边界与上游算力不可用降级', ac:'部署版服务 + 一次算力中断演练', env:'local', proof:'一次上游算力/模型服务中断演练；超限与区域/访问边界有明确行为；能定位到单次请求并核算成本。', u:'13', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/13-production-ai/docs/week29.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/13-production-ai\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 29", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/13-production-ai"}, "checks": ["沿请求 ID 检查上游超时、熔断、恢复和降级路线。", "核对区域拒绝、请求上限和模拟预算账本。"], "lesson": "lessons/?week=29", "lesson_title": "模型服务断开后，程序怎么接着做？"}},
-  {w:30, m:'m6', t:'综合项目', th:'Software Factory 架构', pr:'端到端构建与演示，带预算上限与模型路由', ac:'可演示的 Mini Factory + 成本上限', env:'local', proof:'完整演示一次交付；门禁不过不产出；失败可恢复；整条流水线有预算上限与模型切换策略；写明无最新 GPU、预算受限时做了哪些取舍。', u:'14', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/14-mini-software-factory/docs/week30.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/14-mini-software-factory\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 30", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/14-mini-software-factory"}, "checks": ["从有证据的草稿运行到门禁，确认首次失败时没有交付。", "恢复后生成带 D1、路线和模拟费用的 JSON 交付文件。"], "lesson": "lessons/?week=30", "lesson_title": "从一个需求到一次完整交付"}},
+  {w:4, m:'m1', t:'自动微分', th:'计算图与链式法则', pr:'实现 Mini Autograd', ac:'自动求导测试', env:'local', proof:'数值微分对拍通过；同一计算图连续两次运行结果逐字节一致。', u:'03', detail:{"lab": {"label": "查看 GitHub 代码", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/9c116b1461ac7690275207facd70d30b99021a0e/labs/03-mini-autograd", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。运行测试和 XOR 训练。", "command": "git checkout --detach 9c116b1461ac7690275207facd70d30b99021a0e\ncd labs/03-mini-autograd\npython3 -m unittest discover -s tests -t . -v\npython3 examples/xor.py"}, "lesson": "lessons/?week=4", "lesson_title": "一个数变了，结果会跟着变多少？", "online": true}},
+  {w:5, m:'m1', t:'神经网络', th:'MLP、激活函数与优化器', pr:'实现并训练 Mini MLP', ac:'可复现实验', env:'local', proof:'同初值下两版 XOR 的曲线和预测一致。对照同机训练耗时，并验证极端分数的 Softmax 行和仍为 1。', u:'04', detail:{"lab": {"label": "查看 GitHub 代码", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/4882b6ffb729fb417777b92696d272881ff39d95/labs/04-mini-mlp", "setup": "准备 Python 3.12。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。训练和 Softmax 的输出写入 results/，计时脚本记录同机两版的中位耗时。", "command": "git checkout --detach 4882b6ffb729fb417777b92696d272881ff39d95\ncd labs/04-mini-mlp\npython3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install .\npython -m unittest discover -s tests -t . -v\npython examples/xor.py\npython examples/benchmark.py"}, "checks": ["同初值训练 3000 轮，两版 MSE 从 0.335945 降到 0.001004。四个 XOR 预测都与第 4 周对上。", "两版在同一台机器上各预热 100 轮，再各跑 5 次，比较训练耗时的中位数。Apple M2 Pro 实测标量版 0.7396 秒，矩阵版 0.0483 秒。", "分数整体平移 ±1000 或取 float64 极值时，Softmax 输出全部有限，每行和为 1。"], "lesson": "lessons/?week=5", "lesson_title": "一条直线分不开时怎么办？", "online": true}},
+  {w:6, m:'m2', t:'Attention', th:'Q/K/V 与注意力计算', pr:'实现 Self-Attention', ac:'张量形状与单测', env:'local', proof:'复现第 2 周算例的权重和输出，核对单头与多头形状，并用前缀不变性单测验证因果掩码。', u:'05', detail:{"lab": {"label": "查看 GitHub 代码", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/9f39d0e673ac7760c922b1065d304a13f10f7da8/labs/05-mini-transformer", "setup": "准备 Python 3.12。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。安装 NumPy 并运行「我想」算例。结果写到 results/attention.json。", "command": "git checkout --detach 9f39d0e673ac7760c922b1065d304a13f10f7da8\ncd labs/05-mini-transformer\npython3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install .\npython -m unittest discover -s tests -t . -v\npython examples/i_want.py"}, "checks": ["单头复现第 2 周的分数 [[1, 0], [1, 2]]。注意力权重为两行 [1, 0] 和约 [0.33023845, 0.66976155]。", "多头 Q/K/V 从 (2, 4) 拆到 (2, 2, 2)。每头各自归一化，汇总后拼接为 (2, 4)。", "改变第三个位置，单头与多头的前两行输出保持一致，各头对未来位置的注意力权重为零。关闭掩码能观察到前缀改变。"], "lesson": "lessons/?week=6", "lesson_title": "读到「我」时，模型该注意哪些字？", "online": true}},
+  {w:7, m:'m2', t:'Transformer', th:'Transformer Block 结构', pr:'实现 Decoder Block', ac:'最小模型模块', env:'local', proof:'对照两次残差与 LayerNorm 的位置，复跑 Decoder Block 的中间形状、输出与因果性测试。', u:'05', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/98240fa79cb794751aab3076423a98edd395c55c/labs/05-mini-transformer/docs/decoder_block.md", "setup": "准备 Python 3.12。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。复跑「我想」的 Decoder Block，并核对 results/decoder_block.json。", "command": "git checkout --detach 98240fa79cb794751aab3076423a98edd395c55c\ncd labs/05-mini-transformer\npython3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install .\npython -m unittest discover -s tests -t . -v\npython examples/decoder_demo.py", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/98240fa79cb794751aab3076423a98edd395c55c/labs/05-mini-transformer"}, "checks": ["核对两次 Add & Norm。注意力后加回 X 再归一化，前馈后加回 H 再归一化。", "原算例的注意力结果与第 6 周一致，前馈层把 (2, 4) 扩成 (2, 8) 再投影回 (2, 4)。", "改动第三个输入位置后，开启因果掩码时前缀输出一致。关闭掩码后，前缀输出改变。"], "lesson": "lessons/?week=7", "lesson_title": "模型为什么要把旧信息加回来？", "online": true}},
+  {w:8, m:'m2', t:'Tokenizer', th:'BPE 与 Token 化', pr:'实现简化 BPE Tokenizer', ac:'编码/解码实验', env:'local', proof:'复跑逐轮字符对统计与合并，编码再解码可还原原文。单测覆盖未知字符和边界标记。', u:'06', detail:{"lab": {"label": "查看 GitHub 代码", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/216248922d2044aca6cdbd1f9997599278416a5c/labs/06-mini-gpt", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。运行单测与练习，对照 docs/reference/bpe.json。", "command": "git checkout --detach 216248922d2044aca6cdbd1f9997599278416a5c\ncd labs/06-mini-gpt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/train_bpe.py"}, "checks": ["核对「我」与「想」相邻 4 次。首轮合并后重新计数，学出「我想吃」和「我想学」。", "用学到的规则把「我想吃饭」编码为 [265, 263]，再解码还原原文。", "用单测核对空格、换行、未知 emoji 和可选边界标记的编码解码结果。"], "lesson": "lessons/?week=8", "lesson_title": "怎样把常一起出现的字合在一起？", "online": true}},
+  {w:9, m:'m2', t:'Mini GPT', th:'GPT 训练与生成全流程', pr:'训练字符级 Mini GPT', ac:'可生成文本模型', env:'local', proof:'固定种子复跑字符级训练曲线与续写。单测核对每个输入位置的下一字符标签。', u:'06', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/f170e96b7bad114ee737b0498dadc51a37de9982/labs/06-mini-gpt/docs/mini_gpt.md", "setup": "用 Python 3.12 和 CPU 复跑。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。对照 docs/reference/mini-gpt 的曲线和逐字生成记录。", "command": "git checkout --detach f170e96b7bad114ee737b0498dadc51a37de9982\ncd labs/06-mini-gpt\npython3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install -r requirements-gpt.txt\npython -m unittest tests.test_mini_gpt -v\npython examples/train_mini_gpt.py", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/f170e96b7bad114ee737b0498dadc51a37de9982/labs/06-mini-gpt"}, "checks": ["核对输入「我想吃饭。」的标签从「想」开始，以句号后的换行结束。", "用 76 个字符的语料和固定种子 42 复跑，平均损失从 3.758585 降到 0.436192。", "从「我想」开始逐字续写 18 个字符，对照报告里的字符 ID 和三行文本。"], "lesson": "lessons/?week=9", "lesson_title": "让一个小模型接着写「我想」", "online": true}},
+  {w:10, m:'m2', t:'现代 LLM 架构零件', th:'RoPE、RMSNorm、SwiGLU、MoE', pr:'给 Mini GPT 换 RoPE 或 RMSNorm，并估算稠密/MoE 的激活参数与显存', ac:'loss、参数量、激活参数与显存估算表', env:'local', proof:'换成 RoPE 或 RMSNorm 的前后对照；loss、参数量与激活参数可复跑；显存只做估算并写清假设（不做本机实测对照）。', u:'06', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/06-mini-gpt/docs/week10.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。这份练习需要 NumPy。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/06-mini-gpt\npython3 -m pip install -r requirements-gpt.txt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/continue_gpt.py 10", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/06-mini-gpt"}, "checks": ["用 [3,4] 手算 LayerNorm 与 RMSNorm，再对照同数据、同种子的两条损失记录。", "按 8 个专家、top-2 计算 MoE 总参数与激活参数，并分开估算权重存储。"], "lesson": "lessons/?week=10", "lesson_title": "同一层模型，换个零件会怎样？", "online": true}},
+  {w:11, m:'m2', t:'数据与预训练', th:'训练数据管线', pr:'复用 Mini GPT 搭数据管线与监控，记录训练预算', ac:'可复现训练脚本 + 数据统计 + 预算表', env:'local', proof:'数据统计与去重报告；训练脚本一键复跑；loss 监控与训练预算有记录。', u:'06', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/06-mini-gpt/docs/week11.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。这份练习需要 NumPy。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/06-mini-gpt\npython3 -m pip install -r requirements-gpt.txt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/continue_gpt.py 11", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/06-mini-gpt"}, "checks": ["核对 15 行原始记录经清洗后得到 11 个文档，分成 9 条训练与 2 条验证。", "按预算处理 960 个标签，核对损失、权重恢复和两种温度续写。"], "lesson": "lessons/?week=11", "lesson_title": "拿到一堆文本，怎样准备训练数据？", "online": true}},
+  {w:12, m:'m3', t:'微调', th:'矩阵秩与 LoRA 的低秩更新，辨析 SFT、QLoRA 和蒸馏', pr:'手算 LoRA 的形状和参数量，对照冻结全精度/NF4 基座的 LoRA', ac:'低秩手算 + 可复跑的 CPU 对照报告', env:'local', proof:'按以下自查点复跑本地实验，并在报告中区分实测、模拟和引用的公开数据。', u:'07', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week12.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。这份练习需要 NumPy。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/07-mini-llm-lab\npython3 -m pip install -r ../06-mini-gpt/requirements-gpt.txt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 12", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab"}, "checks": ["辨认秩 1 与秩 2 的矩阵，用 4×6 和 rank 1 算出 A、B 的形状及 10 个可训练参数。", "同样 200 步比较冻结全精度基座与冻结 NF4 基座的损失、字节数和算力条件。"], "lesson": "lessons/?week=12", "lesson_title": "怎样只改一点参数来微调模型？", "online": true}},
+  {w:13, m:'m3', t:'对齐', th:'偏好优化：RLHF、DPO、GRPO 与 RLVR 的区别', pr:'实现简化 DPO，计算 GRPO 的组内相对优势', ac:'偏好损失、冲突样例和训练代价对照', env:'local', proof:'按以下自查点复跑本地实验，并在报告中区分实测、模拟和引用的公开数据。', u:'07', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week13.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。这份练习需要 NumPy。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/07-mini-llm-lab\npython3 -m pip install -r ../06-mini-gpt/requirements-gpt.txt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 13", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab"}, "checks": ["用三对偏好复跑 DPO 损失和冲突样例。", "从组内奖励 [1,0,1,0] 计算 GRPO 优势，辨别离线偏好数据与在线生成预算。"], "lesson": "lessons/?week=13", "lesson_title": "两条回答都说得通，模型怎么学会挑选？", "online": true}},
+  {w:14, m:'m3', t:'推理优化', th:'Prefill、Decode、KV Cache 与模型量化', pr:'保存和加载 4 位 Mini GPT，对照 CPU 输出、延迟、并发和吞吐', ac:'可重载 4 位文件与同条件的 CPU 实测', env:'local', proof:'按以下自查点复跑本地实验，并在报告中区分实测、模拟和引用的公开数据。', u:'07', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week14.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。这份练习需要 NumPy。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/07-mini-llm-lab\npython3 -m pip install -r ../06-mini-gpt/requirements-gpt.txt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 14", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab"}, "checks": ["从第 9 周权重生成 NF4 文件，重新加载后完成推理。", "固定提示词、生成长度与并发，对照权重大小、输出、TTFT、p95 和吞吐。"], "anim": {"path": "anim/quantization.html", "title": "什么是模型量化"}, "lesson": "lessons/?week=14", "lesson_title": "怎样让一个模型文件更小？", "online": true}},
+  {w:15, m:'m3', t:'推理框架', th:'PagedAttention、请求调度与软件栈分层', pr:'复跑 KV Cache 和连续批调度，并解读公开 GPU 记录', ac:'可核对 logits、缓存与调度的本机报告，附公开 GPU 记录', env:'local', proof:'按以下自查点复跑本地实验，并在报告中区分实测、模拟和引用的公开数据。', u:'07', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week15.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。这份练习需要 NumPy。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/07-mini-llm-lab\npython3 -m pip install -r ../06-mini-gpt/requirements-gpt.txt\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 15", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab"}, "checks": ["对照缓存与重算的前缀 logits，核对 4 个字符占 1,024 字节缓存。", "复跑静态与连续批调度，对照公开 GPU 记录的模型、负载和框架版本。"], "lesson": "lessons/?week=15", "lesson_title": "逐字生成时，哪些计算可以省下来？", "online": true}},
+  {w:16, m:'m3', t:'模型服务', th:'API、流式输出与可靠性', pr:'实现假模型、本地词表和 HTTP 上游的流式接口', ac:'本机可运行的流式服务与限流、重试测试', env:'local', proof:'按以下自查点复跑本地实验，并在报告中区分实测、模拟和引用的公开数据。', u:'08', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/08-llm-serving/docs/week16.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/08-llm-serving\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 16", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/08-llm-serving"}, "checks": ["用相同 NDJSON 格式观察假后端和本地后端。", "对照首包前重试、首包后断流和滑动窗口限额。"], "lesson": "lessons/?week=16", "lesson_title": "怎样边生成边显示回答？", "online": true}},
+  {w:17, m:'m3', t:'结构化输出', th:'约束解码与 JSON schema', pr:'给服务加输出校验、降级与后端差异测试', ac:'解析失败率与延迟增量对比', env:'local', proof:'解析失败率前后对比；非法 JSON 有重试与降级路径；记录不同后端对 schema 与约束解码的支持差异。', u:'08', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/08-llm-serving/docs/week17.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/08-llm-serving\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 17", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/08-llm-serving"}, "checks": ["观察字符串 false 为什么过了 JSON 语法却过不了类型校验。", "统计 3 条中首轮 2 条不合规，核对修复和人工兜底。"], "lesson": "lessons/?week=17", "lesson_title": "程序看得懂 JSON，为什么还会用错？", "online": true}},
+  {w:18, m:'m4', t:'RAG', th:'向量范数、夹角与相似度，从文档到检索增强生成', pr:'用二维向量比较原始点积和余弦排序，再构建基础 RAG', ac:'向量相似度算例 + 带引用问答', env:'local', proof:'手算二维向量的 L2 范数和夹角的余弦值。找一组候选向量展示原始点积与余弦相似度的排序差异，并说明非零向量归一化后，点积等于归一化前向量的余弦相似度。回答带引用，检索命中与失败案例各保留一组。', u:'09', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/09-enterprise-rag/docs/week18.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/09-enterprise-rag\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 18", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/09-enterprise-rag"}, "checks": ["手算 A、B 的 L2 范数与余弦，解释排序从 A 在前变成 B 在前。", "分别复跑带 D1 引用的退款回答与资料不足情形。"], "lesson": "lessons/?week=18", "lesson_title": "怎样让 AI 先查资料再回答？", "online": true}},
+  {w:19, m:'m4', t:'检索评估', th:'Hybrid Search 与 Reranker', pr:'构建检索评测集', ac:'Recall/相关性报告', env:'local', proof:'评测集固定；Recall 与相关性报告可复跑；Reranker 前后有对比。', u:'09', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/09-enterprise-rag/docs/week19.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/09-enterprise-rag\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 19", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/09-enterprise-rag"}, "checks": ["固定四条查询和相关文档标注，统计重排前后的 Recall@1。", "定位退款到账问题的正确资料为何从第二名升到第一名。"], "lesson": "lessons/?week=19", "lesson_title": "怎样知道查到的是有用的资料？", "online": true}},
+  {w:20, m:'m4', t:'Agent Loop', th:'ReAct、工具调用与状态', pr:'实现 Mini Agent Loop + 5 条回归用例', ac:'可调用工具的 Agent + 通过率基线', env:'local', proof:'5 条回归用例可复跑；工具调用有 Trace；危险操作被拦截；其中一条用例记录单次任务的模型调用次数与 token 消耗。', u:'10', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime/docs/week20.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/10-mini-agent-runtime\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 20", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime"}, "checks": ["跑通 5 条固定回归用例，逐步核对工具提议、执行和停止原因。", "在查证据用例中找到 2 次模型调用与 8 个模拟 token。"], "lesson": "lessons/?week=20", "lesson_title": "AI 想用工具时，谁来决定能不能用？", "online": true}},
+  {w:21, m:'m4', t:'Agent Runtime', th:'工具注册、记忆与追踪', pr:'实现 Tool Registry', ac:'可追踪运行记录', env:'local', proof:'工具注册、权限与预算生效；一次失败能定位到具体步骤。', u:'10', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime/docs/week21.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/10-mini-agent-runtime\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 21", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime"}, "checks": ["核对字段类型错误、角色无权和预算耗尽的三种 Trace。", "先检查权限和预算，再运行登记的工具。"], "lesson": "lessons/?week=21", "lesson_title": "同一个工具，谁可以调用？", "online": true}},
+  {w:22, m:'m4', t:'MCP', th:'能力发现与调用的标准接口', pr:'写最小 MCP server 与 client', ac:'可被调用的 MCP 工具', env:'local', proof:'最小 MCP server/client 可被调用；能力发现与错误路径有记录。', u:'10', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime/docs/week22.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/10-mini-agent-runtime\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 22", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime"}, "checks": ["用 stdio 实际协商约定版本，列出和调用 lookup。", "将无效参数的 −32602 响应与正确的请求 ID 对齐。"], "lesson": "lessons/?week=22", "lesson_title": "程序怎样查到现在有哪些工具？", "online": true}},
+  {w:23, m:'m5', t:'Coding Agent', th:'仓库上下文与任务拆解', pr:'构建只读仓库问答 Agent', ac:'仓库分析报告', env:'local', proof:'完成一个真实 Issue；有 diff 与 Trace；越权路径被拒绝。', u:'11', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent/docs/week23.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/11-coding-agent\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 23", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent"}, "checks": ["从 ISSUE-01 定位 counter.py 的计数边界，输出证据与 diff。", "确认原文件保持只读，出界路径在访问前被拦截。"], "lesson": "lessons/?week=23", "lesson_title": "怎样让 AI 从仓库里找到问题的原因？", "online": true}},
+  {w:24, m:'m5', t:'Sandbox', th:'执行隔离与 Git Worktree', pr:'实现受控命令执行', ac:'隔离执行实验', env:'local', proof:'隔离执行实验；命令白名单与超时生效；越界写入被拒绝。', u:'11', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent/docs/week24.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/11-coding-agent\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 24", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent"}, "checks": ["检查登记动作、工作目录与超时三条边界。", "确认只生成工作区内的报告，拒绝越界并回收超时进程。"], "lesson": "lessons/?week=24", "lesson_title": "怎样把程序的操作限制在工作区？", "online": true}},
+  {w:25, m:'m5', t:'Harness', th:'模型之外的运行与控制层', pr:'同一模型换两套 Harness 对照', ac:'成功率与失败分布（复用 W20 回归集）', env:'local', proof:'同一模型换两套 Harness 的成功率对比；失败分布可解释（复用 W20 用例）。', u:'11', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent/docs/week25.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/11-coding-agent\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 25", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent"}, "checks": ["同一模型脚本与五条用例对照两套 Harness。", "逐例定位 4/5 到 5/5 的变化，确认权限和预算用例仍正确。"], "lesson": "lessons/?week=25", "lesson_title": "同一个模型，换一套运行规则会怎样？", "online": true}},
+  {w:26, m:'m5', t:'Orchestration', th:'任务图与并行协作', pr:'实现任务编排器', ac:'多步骤任务运行', env:'local', proof:'多步骤任务可跑；并行冲突有处理；失败后可恢复。', u:'14', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/14-mini-software-factory/docs/week26.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/14-mini-software-factory\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 26", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/14-mini-software-factory"}, "checks": ["验证任务依赖、并行资源冲突与检查点。", "一次校验失败后只恢复该任务，得到汇总结果 5。"], "lesson": "lessons/?week=26", "lesson_title": "哪些任务要排队，哪些可以一起做？", "online": true}},
+  {w:27, m:'m5', t:'Evaluation', th:'Agent 测试与 Trace，读懂小样本通过率的波动', pr:'扩充 W20 回归集，固定模型、硬件和预算，用同一批用例对照改动前后的结果', ac:'含样本数和逐例对照的评估报告 + 回归基线 + 评测成本', env:'local', proof:'算出 5 条用例中一条结果翻转会使通过率变化 20 个百分点，说明样本数怎样影响单条用例的分量。用同一批用例对照两版，报告通过数、用例总数和逐例变化。评测有随机性时，在相同设置下重复运行并报告通过率范围。回归基线可复跑，失败样例能定位到步骤，并记录模型版本、硬件与单次评测成本。', u:'12', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/12-agent-evaluation/docs/week27.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/12-agent-evaluation\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 27", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/12-agent-evaluation"}, "checks": ["算出 5 条中翻转一条正好影响 20 个百分点。", "同一批 10 条对照 8/10 和 10/10，逐条记录并检查复跑范围。"], "lesson": "lessons/?week=27", "lesson_title": "五条测试通过四条，说明了什么？", "online": true}},
+  {w:28, m:'m5', t:'模型评估与红队', th:'模型评估：benchmark、LLM-as-judge 与评测集（双主题，与周五各自独立）', pr:'模型评估；Agent 红队：工具注入、越权与数据外泄（仅限自有系统）', ac:'模型评估报告 + 红队报告与拦截点', env:'local', proof:'评测集与 LLM-as-judge 局限写清楚；红队报告注明授权范围与拦截点；列出模型、数据与工具三类资产的访问边界。', u:'12', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/12-agent-evaluation/docs/week28.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/12-agent-evaluation\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 28", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/12-agent-evaluation"}, "checks": ["在本地合成样例中验证来源、工具、数据与输出边界。", "保留正常读取对照，对比代理评分和人工标注的差异。"], "lesson": "lessons/?week=28", "lesson_title": "怎样检查模型的回答和操作是否可靠？", "online": true}},
+  {w:29, m:'m5', t:'Production AI', th:'安全、成本、观测与部署', pr:'为项目加入监控、限额、部署边界与上游算力不可用降级', ac:'部署版服务 + 一次算力中断演练', env:'local', proof:'一次上游算力/模型服务中断演练；超限与区域/访问边界有明确行为；能定位到单次请求并核算成本。', u:'13', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/13-production-ai/docs/week29.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/13-production-ai\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 29", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/13-production-ai"}, "checks": ["沿请求 ID 检查上游超时、熔断、恢复和降级路线。", "核对区域拒绝、请求上限和模拟预算账本。"], "lesson": "lessons/?week=29", "lesson_title": "模型服务断开后，程序怎么接着做？", "online": true}},
+  {w:30, m:'m6', t:'综合项目', th:'Software Factory 架构', pr:'端到端构建与演示，带预算上限与模型路由', ac:'可演示的 Mini Factory + 成本上限', env:'local', proof:'完整演示一次交付；门禁不过不产出；失败可恢复；整条流水线有预算上限与模型切换策略；写明无最新 GPU、预算受限时做了哪些取舍。', u:'14', detail:{"lab": {"label": "练习说明 · GitHub", "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/14-mini-software-factory/docs/week30.md", "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。", "command": "git checkout --detach 791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436\ncd labs/14-mini-software-factory\npython3 -m unittest discover -s tests -t . -v\npython3 examples/run.py 30", "code": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/14-mini-software-factory"}, "checks": ["从有证据的草稿运行到门禁，确认首次失败时没有交付。", "恢复后生成带 D1、路线和模拟费用的 JSON 交付文件。"], "lesson": "lessons/?week=30", "lesson_title": "从一个需求到一次完整交付", "online": true}},
 ];
 
 const UNITS = [
@@ -172,459 +203,14 @@ const INDUSTRY = [
   {id:'cost-procurement', name:'成本与采购约束', weeks:[12, 14, 16, 29], question:'显存、互联、云费用、配额与预算，如何进入技术选型？', desc:'把「用得起」变成可计算的约束：每个训练/推理/服务实验都要能回答花多少钱、钱花在哪、换方案能省多少。', evidence:'一张可复算的成本表：模型、硬件、时长、单价、来源与敏感性分析。'},
 ];
 /* plan:end */
-
-/* 基础工具 */
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const U = k => UNITS.find(u => u.no === k);
-const weekOf = w => WEEKS.find(x => x.w === w);
-const MAXW = WEEKS.reduce((n, x) => Math.max(n, x.w), 1);
-const FIRST_CODE = UNITS[0] ? UNITS[0].id : '03-mini-autograd';
-const ENV = {
-  local: {label:'本机运行', note:'练习可在支持本周 Python 版本的电脑上用 CPU 完成。'},
-  gpu:   {short:'云', label:'云 GPU / 预录 / 源码阅读', note:'三级降级：有卡就实测并标注型号、显存与费用；没有卡用预录结果或只读源码，报告里必须写清数字来自哪一级。'},
-  api:   {short:'API', label:'API / 假模型', note:'没有 GPU 也能跑；模型调用可用 API，或用假模型跑通主干链路。'}
-};
-
-/* 本机进度 */
-const progress = (() => {
-  const stored = readCourseProgress();
-  return {
-    done: new Set(Array.isArray(stored.done) ? stored.done.filter(w => weekOf(w)) : []),
-    last: weekOf(stored.last)?.w || null,
-    track: TRACKS.some(t => t.id === stored.track) ? stored.track : 'all',
-    checks: stored.checks && typeof stored.checks === 'object' ? stored.checks : {}
-  };
-})();
-function saveProgress(){
-  writeCourseProgress({...progress, done:[...progress.done].sort((a,b)=>a-b)});
-}
-
-const SLOTS = WEEKS.length * 2;
-const ST_TEXT = {live:'已发', draft:'草稿箱', written:'已写好', planned:'未写'};
-const STAGE_TEXT = {shipped:'已发布', verified:'已验证', planned:'计划中'};
-const slotOf = (x, s) => (x.p || []).find(p => p.s === s || p.s === 'both');
-const markOf = x => {
-  const posts = x.p || [];
-  return ['live', 'draft', 'written'].find(state => posts.some(p => p.st === state));
-};
-const filters = {track:progress.track, env:'all'};
-const detail = $('#week-detail');
-let curW = null, lastFocus = null;
-
-function routeWeeks(){
-  const track = TRACKS.find(t => t.id === filters.track);
-  return track ? WEEKS.filter(w => track.weeks.includes(w.w)) : WEEKS;
-}
-function adjacentWeek(w, direction){
-  const weeks = routeWeeks();
-  return direction < 0 ? weeks.filter(x => x.w < w).pop() : weeks.find(x => x.w > w);
-}
-function resumeWeek(){
-  const last = weekOf(progress.last);
-  const weeks = routeWeeks();
-  if (!last || !weeks.includes(last)) return weeks.find(x => !progress.done.has(x.w));
-  if (!progress.done.has(last.w)) return last;
-  return weeks.find(x => x.w > last.w && !progress.done.has(x.w));
-}
-function resumeLab(week){
-  return week?.detail?.lab?.preview && !slotOf(week, 'practice')?.url ? week.detail.lab : null;
-}
-function rememberWeek(w){
-  progress.last = w;
-  saveProgress();
-  renderStats();
-}
-
-function renderStats(){
-  const done = progress.done.size;
-  const next = resumeWeek();
-  const resume = $('#resume-btn');
-  $('#reset-done').hidden = !(progress.last || done || Object.keys(progress.checks).length);
-  $('#progress-count').textContent = `已学完 ${done} / ${WEEKS.length} 周`;
-  resume.hidden = !next;
-  if (!next) return;
-
-  const lesson = next.detail?.lesson;
-  const lab = lesson ? null : resumeLab(next);
-  resume.href = lesson || lab?.preview || `#w${next.w}`;
-  resume.target = lab ? '_blank' : '_self';
-  resume.rel = lab ? 'noopener' : '';
-  const action = next.w === progress.last ? '继续' : '开始';
-  resume.textContent = `${action}第 ${next.w} 周`;
-  resume.setAttribute('aria-label', `${resume.textContent}：${lab ? lab.label : next.t}`);
-}
-
-function selectTrack(track){
-  filters.track = track;
-  progress.track = track;
-  saveProgress();
-  renderStats();
-  applyFilters();
-  if (curW) renderWeekNav();
-}
-function renderFilters(){
-  const add = (key, value, label) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'fchip';
-    button.dataset.k = key;
-    button.dataset.v = value;
-    button.textContent = label;
-    button.addEventListener('click', () => {
-      const selected = filters[key] === value ? 'all' : value;
-      if (key === 'track') selectTrack(selected);
-      else {
-        filters.env = selected;
-        applyFilters();
-      }
-    });
-    $(`#filters [data-k="${key}"]`).appendChild(button);
-  };
-  add('track', 'all', '全部方向');
-  TRACKS.forEach(t => add('track', t.id, t.name));
-  add('env', 'all', '全部环境');
-  Object.entries(ENV).forEach(([key, env]) => add('env', key, env.label));
-}
-function applyFilters(){
-  $('#filters').querySelectorAll('.fchip').forEach(button => {
-    button.setAttribute('aria-pressed', String(filters[button.dataset.k] === button.dataset.v));
-  });
-
-  const track = TRACKS.find(t => t.id === filters.track);
-  const env = ENV[filters.env];
-  const notes = [];
-  if (track) notes.push(`${track.name}：${track.desc}`);
-  if (env) notes.push(`${env.label}：${env.note}`);
-  const note = $('#fnote');
-  note.textContent = notes.join('　');
-  note.hidden = !notes.length;
-
-  const grid = $('#grid');
-  grid.classList.toggle('is-filtered', Boolean(track || env));
-  grid.querySelectorAll('.row').forEach(row => {
-    const week = weekOf(+row.dataset.w);
-    const matchesTrack = !track || track.weeks.includes(week.w);
-    const matchesEnv = !env || (week.env || 'local') === filters.env;
-    row.classList.toggle('dim', !(matchesTrack && matchesEnv));
-  });
-}
-
-function renderGrid(){
-  const grid = $('#grid');
-  grid.innerHTML = '';
-  MODULES.forEach(m => {
-    const weeks = WEEKS.filter(x => x.m === m.id);
-    const col = document.createElement('section');
-    col.className = 'col';
-    col.innerHTML = `
-      <div class="chapter-head">
-        <p class="chapter-weeks">第 ${weeks[0].w}${weeks.length > 1 ? `–${weeks.at(-1).w}` : ''} 周</p>
-        <h3>${esc(m.name)}</h3>
-        <p class="chapter-note">${esc(m.desc)}</p>
-      </div>
-      <div class="rail"></div>`;
-    const rail = col.querySelector('.rail');
-    weeks.forEach(x => {
-      const button = document.createElement('button');
-      const done = progress.done.has(x.w);
-      const env = ENV[x.env] || ENV.local;
-      const article = markOf(x);
-      button.className = done ? 'row done' : 'row';
-      button.type = 'button';
-      button.dataset.w = x.w;
-      button.innerHTML = `
-        <span class="w">第 ${x.w} 周</span>
-        <span class="t">${esc(x.t)}</span>
-        <span class="row-meta">${done ? '<span class="ck">已学完</span>' : ''}
-          ${env.short ? `<span title="${env.label}">${env.short}</span>` : ''}
-          ${x.detail?.online ? '<span class="online-mark">在线</span>' : ''}
-          ${article ? `<span class="pub ${article}" title="文章${ST_TEXT[article]}"></span>` : ''}</span>`;
-
-      const labels = [`第 ${x.w} 周 ${x.t}`, env.label];
-      if (x.u) labels.push(`代码单元 ${x.u}`);
-      if (article) labels.push(`文章${ST_TEXT[article]}`);
-      if (x.detail?.online) labels.push('可在线运行代码');
-      if (done) labels.push('已学完');
-      button.setAttribute('aria-label', labels.join('，'));
-      button.setAttribute('aria-controls', detail.id);
-      button.setAttribute('aria-haspopup', 'dialog');
-      button.setAttribute('aria-expanded', String(x.w === curW));
-      button.addEventListener('click', () => openWeek(x.w, button));
-      rail.appendChild(button);
-    });
-    grid.appendChild(col);
-  });
-}
-
-function renderUnits(){
-  const track = $('#utrack');
-  track.innerHTML = '';
-  UNITS.forEach(u => {
-    const weeks = WEEKS.filter(x => x.u === u.no);
-    const done = weeks.length > 0 && weeks.every(x => progress.done.has(x.w));
-    const item = document.createElement(u.anim ? 'a' : 'button');
-    item.className = 'unit-row';
-    item.innerHTML = `
-      <span class="n mono">${esc(u.no)}</span>
-      <span class="nm">${esc(u.name)}</span>
-      <span class="unit-meta">
-        <span class="mono">${esc(u.wks)}</span>
-        <span class="status ${done ? 'done' : ''}">${done ? '已学完 ✓' : (STAGE_TEXT[u.stage] || STAGE_TEXT.planned)}</span>
-        ${u.anim ? '<span class="animation-link">动画</span>' : ''}
-      </span>`;
-    if (u.anim) item.href = u.anim;
-    else {
-      item.type = 'button';
-      item.setAttribute('aria-controls', detail.id);
-      item.setAttribute('aria-haspopup', 'dialog');
-      item.addEventListener('click', () => openWeek(weeks[0]?.w || 1, item));
-    }
-    track.appendChild(item);
-  });
-}
-
-function setHash(hash, push = false){
-  if (location.hash === hash) return;
-  try {
-    if (push) history.pushState({courseWeek:true}, '', hash);
-    else history.replaceState(history.state, '', hash || location.pathname + location.search);
-  } catch (e) { /* 本地 HTML 仍可打开周详情 */ }
-}
-function syncWeekState(){
-  $('#grid').querySelectorAll('.row').forEach(row => {
-    row.setAttribute('aria-expanded', String(+row.dataset.w === curW));
-  });
-}
-function renderWeekNav(){
-  const nav = detail.querySelector('.dnav');
-  const prev = adjacentWeek(curW, -1);
-  const next = adjacentWeek(curW, 1);
-  nav.innerHTML = `
-    ${prev ? `<button class="text-button" type="button" data-week="${prev.w}">上一周 · 第 ${prev.w} 周 ${esc(prev.t)}</button>` : '<span></span>'}
-    ${next ? `<button class="text-button" type="button" data-week="${next.w}">下一周 · 第 ${next.w} 周 ${esc(next.t)}</button>` : ''}`;
-}
-function openWeek(w, trigger, remember = true){
-  const x = weekOf(w);
-  if (!x) return;
-  const opening = !detail.open;
-  if (opening) lastFocus = trigger || null;
-  curW = w;
-  if (remember) rememberWeek(w);
-
-  const u = x.u ? U(x.u) : null;
-  const env = ENV[x.env] || ENV.local;
-  const done = progress.done.has(w);
-  const lab = x.detail?.lab;
-  const lesson = x.detail?.lesson;
-  const anim = x.detail?.anim?.path || u?.anim;
-  const checks = x.detail?.checks || [x.proof];
-  const checked = Array.isArray(progress.checks[w]) ? progress.checks[w] : [];
-  const checkItems = checks.map((item, i) =>
-    `<label><input type="checkbox" data-check="${i}"${checked.includes(item) ? ' checked' : ''}>${esc(item)}</label>`
-  ).join('');
-
-  const articleRow = (slot, label, fallback) => {
-    const post = slotOf(x, slot);
-    const shared = post?.s === 'both' && slot === 'practice';
-    const title = shared ? '与原理篇合刊' : (post?.t || fallback);
-    const state = post?.st || 'planned';
-    return `<div class="article-row">
-      <p>${label}<span class="status ${state}">${ST_TEXT[state]}</span></p>
-      <div>${esc(title)}</div>
-      ${post?.url && !shared ? `<a href="${esc(post.url)}" target="_blank" rel="noopener">阅读文章</a>` : ''}
-    </div>`;
-  };
-
-  const firstRead = w === 1
-    ? INTRO.map(i => i.article
-        ? `<a href="${esc(i.article)}" target="_blank" rel="noopener">先读：${esc(i.name)}</a>`
-        : `<span>先读：${esc(i.name)}<small>草稿箱待发</small></span>`).join('')
-    : '';
-  const animationLink = anim
-    ? `<a href="${esc(anim)}">${esc(x.detail?.anim?.title || '看动画讲解')}</a>`
-    : '';
-  const unitPath = u?.id || x.detail?.unit_label || FIRST_CODE;
-  const title = x.detail?.lesson_title;
-
-  detail.innerHTML = `
-    <header class="detail-head">
-      <div>
-        <p class="detail-meta"><span>第 ${w} 周</span>${title ? `　${esc(x.t)}` : ''}</p>
-        <h2 id="week-title" tabindex="-1">${esc(title || x.t)}</h2>
-      </div>
-      <button class="detail-close" type="button" id="close-week" aria-label="关闭周详情">×</button>
-    </header>
-    <div class="detail-layout">
-      <div>
-        <section>
-          <h3>本周要做什么</h3>
-          <p>${esc(x.ac)}</p>
-          <div class="detail-actions">
-            ${lesson ? `<a class="button primary" href="${esc(lesson)}">开始本周讲解</a>` : ''}
-            ${lesson && x.detail?.online ? `<a href="${esc(lesson)}#online">在线运行代码</a>` : ''}
-            ${lab?.code ? `<a href="${esc(lab.code)}" data-lab target="_blank" rel="noopener">查看 GitHub 代码</a>` : ''}
-            ${lab ? `<a href="${esc(lab.preview)}" data-lab target="_blank" rel="noopener">${esc(lab.label)}</a>` : ''}
-            ${lab?.download ? `<a href="${esc(lab.download)}" data-lab>${esc(lab.download_label)}</a>` : ''}
-            ${animationLink}
-          </div>
-          ${lab ? `<details class="lab"><summary>运行方法</summary><p>${esc(lab.setup)}</p>
-            ${lab.download ? '' : `<p><a href="${esc($('#practice-repo').href)}" target="_blank" rel="noopener">查看仓库的克隆命令</a></p>`}
-            <pre><code>${esc(lab.command)}</code></pre></details>` : ''}
-        </section>
-
-      </div>
-      <div class="detail-secondary">
-        <section>
-          <h3 id="checks-title">做完后检查</h3>
-          <div class="checks" role="group" aria-labelledby="checks-title">${checkItems}</div>
-          <button class="button donebtn" type="button" id="donebtn" aria-pressed="${done}" aria-describedby="save-note">${done ? '已学完 ✓' : '标记这一周学完'}</button>
-          <p id="save-note" class="save-note">${done ? '再点一次取消' : '只保存在本机浏览器'}</p>
-        </section>
-        <section>
-          <h3>动手前准备</h3>
-          <p><strong>${env.label}</strong>：${esc(env.note)}</p>
-        </section>
-        <section>
-          <h3>练习在仓库的位置</h3>
-          <p><code class="mono">units/${esc(unitPath)}</code>${u ? `（${esc(u.wks)}）` : '（前置练习）'}</p>
-        </section>
-      </div>
-      ${(!lesson || x.p?.length || firstRead) ? `<div class="detail-secondary">
-        <h3>相关文章</h3>
-        ${(!lesson || x.p?.length) ? `<div class="article-list">
-          ${articleRow('theory', '周二 · 原理篇', x.th)}
-          ${articleRow('practice', '周五 · 实践篇', x.pr)}
-        </div>` : ''}
-        ${firstRead ? `<section><h3>入门文章</h3><div class="detail-links">${firstRead}</div></section>` : ''}
-      </div>` : ''}
-    </div>
-    <nav class="dnav" aria-label="前后周"></nav>`;
-
-  renderWeekNav();
-  detail.querySelector('#close-week').addEventListener('click', () => closeWeek());
-  detail.querySelector('#donebtn').addEventListener('click', () => toggleDone(w));
-  detail.querySelectorAll('[data-lab]').forEach(link => link.addEventListener('click', () => rememberWeek(w)));
-  const checklist = detail.querySelector('.checks');
-  checklist.addEventListener('change', () => {
-    progress.checks[w] = [...checklist.querySelectorAll(':checked')].map(input => checks[+input.dataset.check]);
-    saveProgress();
-  });
-
-  if (opening) detail.showModal();
-  syncWeekState();
-  setHash('#w' + w, Boolean(opening && trigger && !/^#w\d+$/.test(location.hash)));
-  $('#week-title').focus({preventScroll:true});
-}
-function closeWeek(clear = true){
-  const trigger = lastFocus?.getClientRects().length ? lastFocus : $(`#grid .row[data-w="${curW}"]`);
-  curW = null;
-  lastFocus = null;
-  detail.close();
-  syncWeekState();
-  if (clear) {
-    if (history.state?.courseWeek) history.back();
-    else setHash('');
-  }
-  trigger?.focus({preventScroll:true});
-}
-
-function toggleDone(w){
-  if (progress.done.has(w)) progress.done.delete(w);
-  else progress.done.add(w);
-  rememberWeek(w);
-  renderGrid();
-  renderUnits();
-  applyFilters();
-
-  const on = progress.done.has(w);
-  const button = $('#donebtn');
-  button.setAttribute('aria-pressed', String(on));
-  button.textContent = on ? '已学完 ✓' : '标记这一周学完';
-  $('#save-note').textContent = on ? '再点一次取消' : '只保存在本机浏览器';
-}
-
-detail.addEventListener('click', e => {
-  const button = e.target.closest('.dnav button');
-  if (button) openWeek(+button.dataset.week);
-  if (e.target === detail) {
-    const rect = detail.getBoundingClientRect();
-    if (e.clientX < rect.left || e.clientX > rect.right) closeWeek();
-  }
-});
-detail.addEventListener('cancel', e => {
-  e.preventDefault();
-  closeWeek();
-});
-detail.addEventListener('keydown', e => {
-  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-    const week = adjacentWeek(curW, e.key === 'ArrowRight' ? 1 : -1);
-    if (week) {
-      e.preventDefault();
-      openWeek(week.w);
-    }
-  }
-});
-
-document.querySelectorAll('[data-open]').forEach(button => button.addEventListener('click', () => {
-  filters.env = 'all';
-  selectTrack(button.dataset.track || 'all');
-  openWeek(+button.dataset.open, button);
-}));
-$('#resume-btn').addEventListener('click', e => {
-  const week = resumeWeek();
-  if (week && !e.currentTarget.getAttribute('href').startsWith('#')) {
-    rememberWeek(week.w);
-    return;
-  }
-  e.preventDefault();
-  if (week) openWeek(week.w, e.currentTarget);
-});
-$('#reset-done').addEventListener('click', () => {
-  if (!confirm('清空本机的学习进度？只影响这个浏览器，不影响仓库。')) return;
-  progress.done.clear();
-  progress.last = null;
-  progress.checks = {};
-  if (curW) closeWeek();
-  saveProgress();
-  renderStats();
-  renderGrid();
-  renderUnits();
-  applyFilters();
-  $('#weeks-title').focus();
-});
-
-$('#course-length').textContent = `${WEEKS.length} 周动手课`;
-renderStats();
-
-const posts = WEEKS.flatMap(w => w.p || []);
-const published = posts.filter(p => p.st === 'live').length;
-const pending = posts.filter(p => p.st === 'draft' || p.st === 'written').length;
-$('#publication-summary').textContent = `公众号文章已发 ${published} / ${SLOTS} 篇` +
-  (pending ? ` · 另有 ${pending} 篇写好待发` : '');
-
-renderFilters();
-renderGrid();
-renderUnits();
-applyFilters();
-
-function followHash(){
-  const match = /^#w(\d{1,2})$/.exec(location.hash);
-  if (match) openWeek(Math.min(MAXW, Math.max(1, +match[1])), null, false);
-  else if (curW) closeWeek(false);
-}
-followHash();
-addEventListener('hashchange', followHash);
-
-function refreshLastLesson(){
-  const last = weekOf(readCourseProgress().last)?.w || null;
-  if (last === progress.last) return;
-  progress.last = last;
-  renderStats();
-}
-addEventListener('pageshow', event => { if (event.persisted) refreshLastLesson(); });
-addEventListener('storage', event => { if (event.key === COURSE_PROGRESS_KEY) refreshLastLesson(); });
 </script>
+<script src="learning-progress.js" defer></script>
+<script src="lessons/content.js?v=4" defer></script>
+<script src="recordings.js?v=1" defer></script>
+<script src="lessons/online-lab.js?v=2" defer></script>
+<script src="workbench-scenes.js?v=1" defer></script>
+<script src="workbench-labs.js?v=1" defer></script>
+<script src="workbench.js?v=1" defer></script>
+<noscript><p>请启用 JavaScript 打开学习工作台。<a href="https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/course-code">练习源码</a></p></noscript>
 </body>
 </html>

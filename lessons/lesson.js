@@ -32,14 +32,14 @@ let position = 0;
 let timer = null;
 
 document.title = `第 ${week} 周 · ${lesson.title}`;
-get("back").href = `../#w${week}`;
+get("back").href = `../index.html#w${week}`;
 get("week").textContent = `第 ${week} 周`;
 get("title").textContent = lesson.title;
 get("intro").textContent = lesson.intro;
 const previousWeek = weeks[index - 1];
 if (previousWeek && lesson.handoff) {
   const handoff = get("handoff");
-  handoff.append(link(`回看第 ${previousWeek} 周`, `?week=${previousWeek}`), " ", lesson.handoff);
+  handoff.append(link(`回看第 ${previousWeek} 周`, `?week=${previousWeek}&read=1`), " ", lesson.handoff);
   handoff.hidden = false;
 }
 const savedProgress = readCourseProgress();
@@ -149,7 +149,7 @@ if (lesson.lab) {
 for (const [offset, action] of [[1, "下一周"], [-1, "上一周"]]) {
   const target = weeks[index + offset];
   if (!target && offset < 0) continue;
-  const jump = link("", target ? `?week=${target}` : "../");
+  const jump = link("", target ? `?week=${target}&read=1` : "../");
   jump.dataset.direction = offset > 0 ? "next" : "prev";
   if (target) {
     jump.append(element("span", `${action} · 第 ${target} 周`),

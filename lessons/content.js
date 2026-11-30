@@ -659,6 +659,17 @@ window.COURSE_LESSONS = {
     },
     "sources": [],
     "handoff": "第 3 周手算了斜率和偏置的梯度。这周把求导规则写进每次运算，让程序在一张图里沿依赖传播，再汇总共享变量的贡献。",
+    "online": {
+      "title": "合计同一个数的三项梯度",
+      "task": "第 3 周用梯度决定预测线往哪边调。这周数清梯度从哪里来。s 在平方里用到两次，也直接加到损失上，所以要汇总三处贡献。先运行并看总梯度。把 s 从 3 改成 4，再对照平方两条边的贡献，以及用两次前向计算得到的近似值。",
+      "code": "s = 3\n\ndef loss(value):\n    return value * value + value\n\n# 从加法往回走，平方和直接相加分别收到 1。\nsquare_grad = 1\ncontributions = [square_grad * s, square_grad * s, 1]\nh = 0.001\nestimate = (loss(s + h) - loss(s - h)) / (2 * h)\n\nprint(\"平方两条边和直接相加的贡献：\", contributions)\nprint(\"总梯度：\", sum(contributions))\nprint(f\"两次前向核对：{estimate:.3f}\")"
+    },
+    "extraChecks": [
+      {
+        "question": "为什么 s 从 3 改到 4，总梯度只多了 2？",
+        "answer": "平方是 s×s，反向经过左右两条边，各贡献一个 s。直接相加的那条边贡献 1。代入 3 得到 3+3+1=7，代入 4 得到 4+4+1=9。用左右各拨动一点的前向结果，也能独立核对这个数。"
+      }
+    ],
     "lab": {
       "label": "查看 GitHub 代码",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/9c116b1461ac7690275207facd70d30b99021a0e/labs/03-mini-autograd",
@@ -751,6 +762,17 @@ window.COURSE_LESSONS = {
     },
     "sources": [],
     "handoff": "第 4 周用加法汇总共享参数收到的梯度。四条 XOR 样本一起算时，可以用 H.T @ dZ2 把同样的贡献沿样本轴收集到一处。",
+    "online": {
+      "title": "用两个隐藏单元分开四种输入",
+      "task": "两个输入不同就输出 1，相同就输出 0。这里用两个隐藏单元划出边界。单元里的 ReLU 会把负数变成 0，正数直接保留。先看四项预测是不是 [0, 1, 1, 0]。把 second_weight 从 2 改成 1，看看两个输入都是 1 时发生什么。",
+      "code": "second_weight = 2\nsamples = [(0, 0), (0, 1), (1, 0), (1, 1)]\n\npredictions = []\nfor a, b in samples:\n    # 两个 ReLU 单元在不同的位置开始输出。\n    first = max(0, a + b)\n    second = max(0, a + b - 1)\n    predictions.append(first - second_weight * second)\n\nprint(\"输入：\", samples)\nprint(\"预测：\", predictions)"
+    },
+    "extraChecks": [
+      {
+        "question": "为什么调低 second_weight 后，只有 (1, 1) 那一项改了？",
+        "answer": "第二个 ReLU 要等 a+b 大于 1 才有输出。前三项里的 a+b 都至多是 1，第二个单元给出 0。到 (1, 1) 时两个隐藏单元给出 2 和 1。减去两倍的 1 得到 0，减去一倍的 1 就得到 1。"
+      }
+    ],
     "lab": {
       "label": "查看 GitHub 代码",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/4882b6ffb729fb417777b92696d272881ff39d95/labs/04-mini-mlp",
@@ -847,6 +869,17 @@ window.COURSE_LESSONS = {
     },
     "sources": [],
     "handoff": "第 5 周矩阵的一行是一条独立样本。这周的一行是同一段文字里的一个位置，注意力让这行根据分数读取其他可见位置的值。",
+    "online": {
+      "title": "让第一项看不到后面的字",
+      "task": "接着第 2 周的两项分数来看。注意力把总量为 1 的份额分给不同位置，第一处输入只能从已看到的位置分配。先看第一个查询的两个注意力份额。把 mask_future 从 True 改成 False，再看第二个位置分到了多少。",
+      "code": "from math import exp, sqrt\n\nmask_future = True\nquery = [1, 0]\nkeys = [[1, 0], [0, 2]]\nscores = [sum(q * k for q, k in zip(query, key)) / sqrt(2) for key in keys]\nvisible = [True, not mask_future]\npeak = max(score for score, keep in zip(scores, visible) if keep)\nweights = [exp(score - peak) if keep else 0.0 for score, keep in zip(scores, visible)]\ntotal = sum(weights)\n\nprint(\"能看到的位置：\", visible)\nprint(\"注意力份额：\", [round(weight / total, 2) for weight in weights])"
+    },
+    "extraChecks": [
+      {
+        "question": "挡掉后面的位置，为什么前面的份额就成了 1？",
+        "answer": "遮罩在归一化前把未来那项的指数权重设为 0。因此可见位置独占总权重，得到 [1.0, 0.0]。放开后，两项一起除以权重总和，得到约 [0.67, 0.33]。这对应第一项查询看到了后面的字。"
+      }
+    ],
     "lab": {
       "label": "查看 GitHub 代码",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/9f39d0e673ac7760c922b1065d304a13f10f7da8/labs/05-mini-transformer",
@@ -940,6 +973,17 @@ window.COURSE_LESSONS = {
     },
     "sources": [],
     "handoff": "第 6 周把两个注意力头拼回形状 (2,4)。这个结果和原输入等宽，所以能接上第一次残差，再进入前馈网络。",
+    "online": {
+      "title": "试试第二次残差能不能相加",
+      "task": "上周算出了注意力输出。这周把它加回输入。残差相加要逐项配对，所以两边宽度必须相同。先看看注意力结果加回输入后有几项。把 projection_width 从 4 改成 8，让前馈输出保留中间层的宽度，再检查第二次相加。",
+      "code": "from math import sqrt\n\nprojection_width = 4\nx = [3, 0, 1, 0]\nattention = [1, 0, 1, 0]\nr1 = [a + b for a, b in zip(x, attention)]\nmean = sum(r1) / len(r1)\nvariance = sum((value - mean) ** 2 for value in r1) / len(r1)\nh = [(value - mean) / sqrt(variance + 1e-5) for value in r1]\n\n# 用重复特征和 ReLU 演示先扩宽。这里的投影选取前几项。\nwide = [max(0, value) for value in h + h]\nffn = wide[:projection_width]\n\nprint(\"第一次残差：\", r1)\nprint(\"前馈中间层宽度：\", len(wide))\nif len(ffn) == len(h):\n    print(\"第二次残差宽度：\", len([a + b for a, b in zip(h, ffn)]))\nelse:\n    print(f\"无法相加：原向量 {len(h)} 项，前馈输出 {len(ffn)} 项\")"
+    },
+    "extraChecks": [
+      {
+        "question": "第一次残差为什么得到 4，第二次又为什么用 H？",
+        "answer": "第一项来自 X 的 3 加注意力输出的 1。接着把第一次相加的结果做归一化得到 H，H 是送入前馈层的向量。第二次相加用 H 和前馈输出。H 有 4 项，前馈层内部有 8 项，所以要先把输出投回 4 项。"
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/98240fa79cb794751aab3076423a98edd395c55c/labs/05-mini-transformer/docs/decoder_block.md",
@@ -1032,6 +1076,17 @@ window.COURSE_LESSONS = {
     },
     "sources": [],
     "handoff": "第 7 周从每个位置已经有向量开始。这周往前走一步，看看一句话先切成哪些符号，才能给后面的嵌入层提供 ID。",
+    "online": {
+      "title": "让语料决定先合并哪两个字",
+      "task": "BPE 从相邻的两块里选出现次数最多的一对，合成一个新块。语料里出现的次数决定第一步。先看第一轮选中的一对字。把 extra_examples 从 0 改成 4，加入四个「想吃」，再看「我想吃饭」被切成几块。",
+      "code": "from collections import Counter\n\nextra_examples = 0\ncorpus = [\"我想吃饭\", \"我想吃面\", \"我想学习\", \"我想回家\"]\ncorpus += [\"想吃\"] * extra_examples\n\ncounts = Counter(pair for text in corpus for pair in zip(text, text[1:]))\npair, count = counts.most_common(1)[0]\ntokens = list(corpus[0])\ni = 0\nwhile i \u003c len(tokens):\n    if tuple(tokens[i:i + 2]) == pair:\n        tokens[i:i + 2] = [\"\".join(pair)]\n    i += 1\n\nprint(f\"第一轮合并：{pair[0]} + {pair[1]}，出现 {count} 次\")\nprint(\"第一句话切成：\", tokens)"
+    },
+    "extraChecks": [
+      {
+        "question": "为什么加了四个「想吃」，第一轮选中的就成了「想」和「吃」？",
+        "answer": "原来「我」接「想」出现 4 次，「想」接「吃」出现 2 次。加上 4 个「想吃」，后者变成 6 次，排到第一。合并得到的新块会改变相邻关系，下一轮要对合并后的序列重新计数。"
+      }
+    ],
     "lab": {
       "label": "查看 GitHub 代码",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/216248922d2044aca6cdbd1f9997599278416a5c/labs/06-mini-gpt",
@@ -1130,6 +1185,17 @@ window.COURSE_LESSONS = {
     },
     "sources": [],
     "handoff": "第 8 周用 BPE 规则把文本变成 ID。这周使用每字一个 ID 的字符词表，按原文错开一格就能核对每个下一字符标签。",
+    "online": {
+      "title": "把正确答案错开一格，再续写一个字",
+      "task": "文字切好以后就能配训练题。每一题用一个位置做输入，用它后面的字做答案。生成时从最后一个位置选字接上去。先看每个输入字配到哪个下一字。把 study_examples 从 1 改成 3，看看这个按字频给分的小预测器怎样续写「我想」。",
+      "code": "from collections import Counter\n\nstudy_examples = 1\ncorpus = [\"我想吃苹果。\", \"我想吃面。\"] + [\"我想学代码。\"] * study_examples\nprefix = \"我想\"\n\npairs = [(a, b) for text in corpus for a, b in zip(text, text[1:])]\nscores = Counter(label for char, label in pairs if char == prefix[-1])\nnext_char = scores.most_common(1)[0][0]\n\nprint(\"第一句前两组（输入，标签）：\", pairs[:2])\nprint(\"最后一个输入字的候选计数：\", dict(scores))\nprint(\"续写：\", prefix + next_char)"
+    },
+    "extraChecks": [
+      {
+        "question": "为什么多放几句「我想学代码」，续写就改成了「我想学」？",
+        "answer": "在这个计数算例里，程序只统计「想」后面跟过哪些字。最初「吃」出现 2 次，「学」出现 1 次。把含「学」的例子增加到 3 句，最高分就换成「学」。Mini GPT 用模型给出的分数完成同样的选字步骤。"
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/f170e96b7bad114ee737b0498dadc51a37de9982/labs/06-mini-gpt/docs/mini_gpt.md",
@@ -1250,6 +1316,17 @@ window.COURSE_LESSONS = {
       ]
     ],
     "handoff": "第 9 周有了一条可反复运行的 Mini GPT 训练流程。这周固定数据、种子和更新次数，先替换 Decoder Block 中的归一化，观察变化。",
+    "online": {
+      "title": "把输入翻倍，再看 RMSNorm",
+      "task": "RMSNorm 先找出这组数的整体尺度，再把整组都除以这个尺度。先运行课件里的 [3, 4]。把 scale 从 1 改成 2，对照均方根和除以均方根之后的结果。",
+      "code": "from math import sqrt\n\nscale = 1\nx = [3 * scale, 4 * scale]\nrms = sqrt(sum(value ** 2 for value in x) / len(x) + 1e-8)\nnormalized = [round(value / rms, 3) for value in x]\n\nprint(\"输入：\", x)\nprint(f\"均方根：{rms:.3f}\")\nprint(\"归一化后：\", normalized)"
+    },
+    "extraChecks": [
+      {
+        "question": "把 [3, 4] 改成 [6, 8] 后，为什么归一化还是约 [0.849, 1.131]？",
+        "answer": "输入翻倍，平方的均值变成原来的四倍，开根号后均方根也翻倍。分子乘了 2，分母也约是原来的两倍，所以显示到三位小数时得到相同结果。RMSNorm 调整整体尺度，两个输入之间的比例能从结果里读出来。"
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/06-mini-gpt/docs/week10.md",
@@ -1356,6 +1433,17 @@ window.COURSE_LESSONS = {
     },
     "sources": [],
     "handoff": "第 10 周固定语料比较结构。这周继续用 Mini GPT，记录训练和验证各来自哪些文档，并用参与更新的 token 数记预算。",
+    "online": {
+      "title": "看看重复文档会不会进两个集合",
+      "task": "验证集用来检查模型面对新文档的表现。先看看同一句话能不能同时落到训练和验证两边。先核对训练和验证的交集。把 deduplicate 从 True 改成 False，看看同一句话会不会同时出现在两边。",
+      "code": "deduplicate = True\nraw_docs = [\" 我想吃饭。 \", \"我想学习。\", \"\", \"我想吃饭。\"]\ndocs = [text.strip() for text in raw_docs if text.strip()]\nif deduplicate:\n    docs = list(dict.fromkeys(docs))\n\ntraining, validation = docs[:-1], docs[-1:]\noverlap = sorted(set(training) & set(validation))\n\nprint(\"训练：\", training)\nprint(\"验证：\", validation)\nprint(\"两边都有的文档：\", overlap)"
+    },
+    "extraChecks": [
+      {
+        "question": "为什么相同的一句话恰好会跑到两个集合里？",
+        "answer": "清掉空行并去掉首尾空格后，「我想吃饭。」在第一条和最后一条各有一份。按最后一条切出验证集时，其中一份进训练，另一份进验证。去重让它只保留一次，然后再分集合，验证才在检查别的文档。"
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/06-mini-gpt/docs/week11.md",
@@ -1466,6 +1554,17 @@ window.COURSE_LESSONS = {
       ]
     ],
     "handoff": "第 11 周跑通从语料更新模型的流程。拿到一个已经训练好的基座后，可以用较少参数适配新任务，这周用小矩阵把更新的形状和数量算清楚。",
+    "online": {
+      "title": "数一数 LoRA 要训练多少参数",
+      "task": "想微调时，可以把一张大的更新表拆成两张小表相乘。这个 LoRA 算例用 rank 决定两张小表中间有几项要配对。先看一个 4×6 权重用秩 1 更新时需要多少个参数。把 rank 从 1 改成 2，对照训练参数和更新矩阵第二行。",
+      "code": "rank = 1\nrows, columns = 4, 6\n\n# 分别构造 rank×6 的 A 和 4×rank 的 B。\na = [[int(k == j) for j in range(columns)] for k in range(rank)]\nb = [[i + 1 if k == 0 else int(i == k) for k in range(rank)] for i in range(rows)]\nupdate = [\n    [sum(b[i][k] * a[k][j] for k in range(rank)) for j in range(columns)]\n    for i in range(rows)\n]\n\nprint(\"全量训练参数：\", rows * columns)\nprint(\"LoRA 训练参数：\", rank * (rows + columns))\nprint(\"更新矩阵第二行：\", update[1])"
+    },
+    "extraChecks": [
+      {
+        "question": "秩从 1 改到 2，为什么可训练参数是 20？第二行多出的 1 来自哪？",
+        "answer": "A 从 1×6 变成 2×6，B 从 4×1 变成 4×2，因此参数数目是 12+8=20。第二个中间位置还给更新矩阵的第二行、第二列带来一项 1，所以第二行从 [2, 0, …] 变成 [2, 1, …]。"
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week12.md",
@@ -1567,6 +1666,17 @@ window.COURSE_LESSONS = {
       ]
     ],
     "handoff": "第 12 周用 LoRA 决定哪些参数可以更新。这周把焦点移到训练信号，用同一提示词下的两条回答表示偏好。",
+    "online": {
+      "title": "算一次偏好训练的损失",
+      "task": "给同一个问题准备两条答复，先标出人选中的那条。DPO 用一份固定模型作对照，衡量正在训练的模型对这条好答复的偏好。先让训练策略和参考策略对两条回答同样偏好。把 policy_gap 从 0.3 改成 1.3，看训练策略多偏好好答案时，DPO 损失怎样变。",
+      "code": "from math import exp, log1p\n\n# gap 是好答案与较差答案的对数概率之差。\npolicy_gap = 0.3\nreference_gap = 0.3\nbeta = 1.0\n\nmargin = beta * (policy_gap - reference_gap)\nloss = max(0, -margin) + log1p(exp(-abs(margin)))\n\nprint(f\"相对参考的偏好间隔：{margin:.2f}\")\nprint(f\"DPO 损失：{loss:.6f}\")"
+    },
+    "extraChecks": [
+      {
+        "question": "为什么偏好间隔增加后，DPO 损失由约 0.693 降到 0.313？",
+        "answer": "两套策略的对数概率差起初都是 0.3，所以相对偏好间隔为 0。训练策略的差提高到 1.3 后，相对间隔变成 1，好答案获得更强的相对偏好。这一对训练样本更符合目标，所以它的损失更小。"
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week13.md",
@@ -1683,6 +1793,17 @@ window.COURSE_LESSONS = {
       ]
     ],
     "handoff": "第 13 周通过偏好损失改变回答的排序。进入部署后要看一份已训练权重怎样保存，这周拿第 9 周的 Mini GPT 逐项核对量化误差和输出变化。",
+    "online": {
+      "title": "把两个 NF4 编号装进一个字节",
+      "task": "把 NF4 想成一张有 16 格的刻度表。先把权重按共同尺度缩小，找到最近的刻度。每个编号占四位，两个正好装进一个字节。先核对 2 和 0 的四位编号，再把 weights 里的第一个数从 2 改成 4，看看打包的字节和读回的权重怎样变。",
+      "code": "weights = [2, 0]\nscale = 4\n# NF4 的 16 个归一化刻度，取六位小数。\ncodebook = [\n    -1.0, -0.696193, -0.525073, -0.394917, -0.284441, -0.184773, -0.091050, 0.0,\n    0.079580, 0.160930, 0.246112, 0.337915, 0.440710, 0.562617, 0.722957, 1.0,\n]\n\nindices = [min(range(16), key=lambda i: abs(value / scale - codebook[i])) for value in weights]\npacked = indices[0] | (indices[1] \u003c\u003c 4)\nunpacked = [packed & 15, packed >> 4]\n\nprint(\"四位编号：\", [f\"{i:04b}\" for i in unpacked])\nprint(f\"打包后的字节：{packed:08b}\")\nprint(\"读回权重：\", [round(scale * codebook[i], 3) for i in unpacked])"
+    },
+    "extraChecks": [
+      {
+        "question": "为什么第一个权重 2 读回来只有约 1.763？这个字节又是怎么来的？",
+        "answer": "2 除以 4 得到 0.5，最近的 NF4 刻度编号为 12，约为 0.440710。读回时乘上尺度 4 得到约 1.763。另一个权重 0 对应编号 7，装入字节的高四位，编号 12 放在低四位，合起来就是 01111100。将 2 改成 4 后，归一化值是 1，表里有对应刻度，所以读回 4。"
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week14.md",
@@ -1806,6 +1927,17 @@ window.COURSE_LESSONS = {
       ]
     ],
     "handoff": "第 14 周压缩的是权重文件。生成时还会占用一份随前缀增长的 K/V 缓存，这周分开计算它的容量和省下的重复计算。",
+    "online": {
+      "title": "数一数缓存少做了多少次 K/V 投影",
+      "task": "第 6 周用 K 给位置打分，用 V 取回内容。生成新字时，把前面已经算过的 K 和 V 留着，下一步就能直接拿来用。先看两种做法用了多少次投影。把 continuation 从「吃饭」改成「吃饭了」，对照多生成一个字时的次数。",
+      "code": "prefix = \"我想\"\ncontinuation = \"吃饭\"\ntokens = prefix + continuation\n\n# 用一对可重复计算的数代指一个位置的 K 和 V。\ndef project(char):\n    number = ord(char)\n    return (number, number * 2)\n\ncache = []\nfull_count = 0\nfor size in range(len(prefix), len(tokens) + 1):\n    full = [project(char) for char in tokens[:size]]\n    full_count += len(full)\n    cache.extend(project(char) for char in tokens[len(cache):size])\n    assert cache == full\n\nprint(\"每次重算的投影次数：\", full_count)\nprint(\"使用缓存的投影次数：\", len(cache))"
+    },
+    "extraChecks": [
+      {
+        "question": "多接一个「了」，为什么两种做法分别多了 5 次和 1 次投影？",
+        "answer": "此时前缀长度从 4 变成 5，重算会为整段再做 5 次，缓存只补新位置的 1 次。因此总次数分别从 9 增到 14、从 4 增到 5。新位置做注意力时仍会用到前面的 K/V。"
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week15.md",
@@ -1913,6 +2045,17 @@ window.COURSE_LESSONS = {
     },
     "sources": [],
     "handoff": "第 15 周量了模型多久出第一个字符。这周把生成接到 HTTP 接口，再检查第一段何时到达、连接失败时客户端已经看到了什么。",
+    "online": {
+      "title": "看看哪种流式超时可以重试",
+      "task": "流式返回是一段一段给读者看。第一段文字有没有送出，会影响超时后的处理。默认第一段文字发出前就超时。把 timeout_at 从 before_text 改成 after_text，观察文字发出后，程序以什么事件结束。",
+      "code": "timeout_at = \"before_text\"\n\n# 模拟一次请求最多尝试两遍，观察发送给读者的事件。\nfor attempt in (1, 2):\n    if attempt == 1 and timeout_at == \"before_text\":\n        print(\"首段文字发出前超时，准备重试。\")\n        continue\n\n    print(f\"第 {attempt} 次尝试发出 text：退款已受理。\")\n    if attempt == 1 and timeout_at == \"after_text\":\n        print(\"结束事件：error\")\n    else:\n        print(\"结束事件：done\")\n    break"
+    },
+    "extraChecks": [
+      {
+        "question": "为什么超时从发文字前移到发文字后，结束事件就不同了？",
+        "answer": "第一次在发任何文字之前超时，第二次尝试可以从头发一份完整答复，最后以 done 结束。已经发出首段文字时，读者已经看到了那段，程序保留它，再用 error 交代这次流为什么停下。"
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/08-llm-serving/docs/week16.md",
@@ -2004,6 +2147,17 @@ window.COURSE_LESSONS = {
     },
     "sources": [],
     "handoff": "第 16 周通过流式事件接到模型内容。整条消息交给程序之前，还要检查字段、类型和允许取值，这周用一条工单复现这个边界。",
+    "online": {
+      "title": "分清 JSON 字符串和布尔值",
+      "task": "JSON 能读成功，只说明写法能被解析。还要按程序的约定核对字段类型。先看带引号的 false 能不能通过字段检查。再去掉 false 两边的引号，保留整段 JSON 外面的单引号，运行对照。",
+      "code": "import json\n\nreply = '{\"needs_human\": \"false\"}'\ndata = json.loads(reply)\nvalue = data.get(\"needs_human\")\n\nprint(\"JSON 能解析。\")\nif type(value) is bool:\n    print(\"字段检查通过，是否转人工：\", \"是\" if value else \"否\")\nelse:\n    print(\"字段检查未通过，needs_human 应是布尔值。\")\n    print(\"实际类型：\", type(value).__name__)"
+    },
+    "extraChecks": [
+      {
+        "question": "为什么两段 JSON 都能解析，只有去掉引号的版本通过字段检查？",
+        "answer": "JSON 里的引号把 false 变成了四个字符的文字，Python 读到的是字符串。去掉引号后，JSON 解析器会把 false 读成 Python 的布尔值 False，才能按约定判断是否转人工。"
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/08-llm-serving/docs/week17.md",
@@ -2114,6 +2268,17 @@ window.COURSE_LESSONS = {
     },
     "sources": [],
     "handoff": "第 17 周验证回复能否交给程序处理。这周继续追问回复依据哪份资料，让每个事实都能回到检索到的证据。",
+    "online": {
+      "title": "换一种打分方式，看看先查到哪条资料",
+      "task": "第 6 周用点积给文字位置打分。这里给资料打分，点积同时受方向和长度影响，余弦会把长度的影响除掉。用课件的两个向量先按点积排一次。把 metric 从 dot 改成 cosine，观察去掉向量长度影响后，哪条资料会被用作证据。",
+      "code": "from math import hypot\n\nmetric = \"dot\"\nquery = (1, 0)\ndocuments = {\"D2\": (\"退款申请\", (4, 3)), \"D1\": (\"退款到账\", (2, 0))}\n\nscores = {}\nfor doc_id, (_, vector) in documents.items():\n    dot = sum(a * b for a, b in zip(query, vector))\n    scores[doc_id] = dot if metric == \"dot\" else dot / (hypot(*query) * hypot(*vector))\n\nwinner = max(scores, key=scores.get)\nprint(\"打分：\", scores)\nprint(\"选出的证据：\", winner, documents[winner][0])"
+    },
+    "extraChecks": [
+      {
+        "question": "为什么点积让 D2 排第一，换成余弦就选中了 D1？",
+        "answer": "问题向量是 (1, 0)，D2 和 D1 在水平方向的分量是 4 和 2，点积给 D2 更高的分。除以长度后，D2 是 4/5=0.8，D1 是 2/2=1。D1 和问题方向完全一致，因此成为选出的证据。"
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/09-enterprise-rag/docs/week18.md",
@@ -2207,6 +2372,17 @@ window.COURSE_LESSONS = {
     },
     "sources": [],
     "handoff": "第 18 周能把退款问题连到引用文档。这周冻结查询和相关资料编号，逐题观察同一批候选经重排后是否更靠前。",
+    "online": {
+      "title": "固定正确资料，再比较重排效果",
+      "task": "上周按分数挑出资料。这周先标出哪条资料确实回答了问题，再用同一份题目检查它在两次排序里排第几。先看看只数词时，第一条是不是标好的 D1。把 rerank 从 False 改成 True，用同一道问题再比一次。",
+      "code": "rerank = False\nkeywords = (\"退款\", \"到账\")\ndocuments = [(\"D1\", \"退款到账要多久\"), (\"D2\", \"退款申请、退款进度、确认到账\")]\nexpected = {\"D1\"}\n\nranked = sorted(documents, key=lambda doc: sum(doc[1].count(word) for word in keywords), reverse=True)\nif rerank:\n    ranked.sort(key=lambda doc: \"退款到账\" in doc[1], reverse=True)\n\nfirst = {ranked[0][0]}\nrecall = len(first & expected) / len(expected)\nprint(\"第一条资料：\", ranked[0][0], ranked[0][1])\nprint(f\"本题 Recall@1：{recall:.0f}\")"
+    },
+    "extraChecks": [
+      {
+        "question": "重排为什么把 Recall@1 从 0 提高到了 1？",
+        "answer": "按词数打分时，D2 的「退款」出现多次，排到了首位。重排优先找包含连续词组「退款到账」的标题，把已标为相关的 D1 移到了首位。这道题只有一条相关资料，所以第一位命中时 Recall@1 是 1。"
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/09-enterprise-rag/docs/week19.md",
@@ -2313,6 +2489,17 @@ window.COURSE_LESSONS = {
     },
     "sources": [],
     "handoff": "第 19 周把检索做成了有输入和排名结果的步骤。这周把查资料包进一次工具调用，再看模型收到结果后决定继续还是结束。",
+    "online": {
+      "title": "让程序核对模型提议的工具",
+      "task": "模型提出想做的事，运行时负责查登记表和调用工具。工具的返回再作为模型可用的观察。先让模型提出 lookup，看看程序读回了什么。把 proposed_tool 改成 modify，观察哪一步停下，以及工具调用次数。",
+      "code": "proposed_tool = \"lookup\"\ndoc_id = \"D1\"\ndocuments = {\"D1\": \"退款需要订单号。\"}\ntools = {\"lookup\": documents.get}\n\nprint(\"模型提议：\", proposed_tool)\nif proposed_tool in tools:\n    observation = tools[proposed_tool](doc_id)\n    print(\"工具读回：\", observation)\n    print(\"状态：finished，调用 1 次\")\nelse:\n    print(\"状态：blocked，调用 0 次\")"
+    },
+    "extraChecks": [
+      {
+        "question": "为什么换成 modify 后，工具调用次数是 0？",
+        "answer": "运行时只登记了 lookup，所以收到该提议时会读出 D1，再把返回文字交回流程。改成 modify 后，登记表里找不到这个动作，流程停在调用前，状态就是 blocked。"
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime/docs/week20.md",
@@ -2419,6 +2606,17 @@ window.COURSE_LESSONS = {
     },
     "sources": [],
     "handoff": "第 20 周让运行时先审查模型的提议，再执行工具。这周把审查单独落到注册表，规定谁能用、填什么参数、还剩多少预算。",
+    "online": {
+      "title": "同一个工具，换个角色再试一次",
+      "task": "确定工具已经登记后，还要查使用者的角色、填的参数和剩余预算。这三项通过后才调用。先以 reader 身份运行。把 role 改成 guest，对照工具是否被调用，预算用了多少。",
+      "code": "role = \"reader\"\ndoc_id = \"D1\"\nbudget = 4\ntool = {\"roles\": {\"reader\"}, \"cost\": 4}\nspent = 0\nnotes = {\"D1\": \"退款需要订单号。\"}\n\nif role not in tool[\"roles\"]:\n    print(\"拒绝调用：这个角色不能使用 lookup。\")\nelif not isinstance(doc_id, str):\n    print(\"拒绝调用：doc_id 应是字符串。\")\nelif budget \u003c tool[\"cost\"]:\n    print(\"拒绝调用：预算不足。\")\nelse:\n    spent = tool[\"cost\"]\n    print(\"调用通过：读取内置资料\", notes.get(doc_id, \"找不到这条资料。\"))\n\nprint(f\"已用预算：{spent} / {budget}\")"
+    },
+    "extraChecks": [
+      {
+        "question": "为什么换成 guest 后，预算也回到了 0？",
+        "answer": "预算在通过角色、参数和额度检查后才扣。reader 通过三项检查，读取资料并记账 4。guest 在角色检查就被拒绝，因此调用数和已用预算都为 0。"
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime/docs/week21.md",
@@ -2533,6 +2731,17 @@ window.COURSE_LESSONS = {
       ]
     ],
     "handoff": "第 21 周在同一个程序内登记工具。这周把调用放到两个进程之间，从双方怎样约定名字、参数与结果来理解 MCP。",
+    "online": {
+      "title": "看工具发现和调用怎样配对",
+      "task": "客户端先看工具清单，再带着工具名和参数发请求。一次响应要能对应回发出的那次请求。代码用内置字典演示一次 MCP 工具调用。把 doc_id 的值从字符串 D1 改成数字 42，看看错误码和响应 ID。",
+      "code": "doc_id = \"D1\"\ndocuments = {\"D1\": \"退款需要订单号。\"}\nlisted_tools = [{\"name\": \"lookup\", \"inputSchema\": {\n    \"type\": \"object\", \"properties\": {\"doc_id\": {\"type\": \"string\"}},\n    \"required\": [\"doc_id\"],\n}}]\nrequest = {\"jsonrpc\": \"2.0\", \"id\": 4, \"method\": \"tools/call\",\n           \"params\": {\"name\": \"lookup\", \"arguments\": {\"doc_id\": doc_id}}}\n\nresponse = {\"jsonrpc\": \"2.0\", \"id\": request[\"id\"]}\nrequested_id = request[\"params\"][\"arguments\"][\"doc_id\"]\nif isinstance(requested_id, str):\n    text = documents.get(requested_id, \"找不到这条资料。\")\n    response[\"result\"] = {\"content\": [{\"type\": \"text\", \"text\": text}]}\nelse:\n    response[\"error\"] = {\"code\": -32602, \"message\": \"doc_id 应是字符串。\"}\n\nprint(\"tools/list 发现：\", listed_tools[0][\"name\"])\nprint(\"tools/call 响应：\", response)"
+    },
+    "extraChecks": [
+      {
+        "question": "为什么参数报错时也要返回 id 4？",
+        "answer": "同一个客户端可以发出多条请求。响应里的 id 让它知道成功内容或错误属于哪一次。这次请求的 id 是 4，改成数字 42 只是让 doc_id 的类型检查失败，错误码 −32602 告诉客户端该修正参数。"
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime/docs/week22.md",
@@ -2624,6 +2833,17 @@ window.COURSE_LESSONS = {
     },
     "sources": [],
     "handoff": "第 22 周的客户端发现工具后拿到了资料。这周让助手用只读方式查仓库文件，并在答案里标出证据位置和建议改动。",
+    "online": {
+      "title": "用一个零结果测试定位显示错误",
+      "task": "排查代码问题时，先收集一个能稳定复现的输入，再找到把它变成错误输出的那一行。先找出哪个输入失败。读显示计数的那一行，把 max(1, count) 改成 max(0, count)，再看零和正数用例。",
+      "code": "# 假设这段函数是仓库中负责显示结果条数的代码。\ndef display_count(count):\n    return max(1, count)\n\nfor count, expected in [(0, 0), (4, 4)]:\n    actual = display_count(count)\n    result = \"通过\" if actual == expected else \"失败\"\n    print(f\"输入 {count}，实际显示 {actual}，期望 {expected}。{result}\")"
+    },
+    "extraChecks": [
+      {
+        "question": "哪两组测试能证明这次改动确实解决了问题？",
+        "answer": "输入 0 时，max(1, 0) 强制把结果抬到了 1，复现了错误。改成 max(0, count) 后，0 显示成了 0。再跑输入 4，确认常见的正数仍能正确显示。这两个结果一起支持修法。"
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent/docs/week23.md",
@@ -2717,6 +2937,17 @@ window.COURSE_LESSONS = {
     },
     "sources": [],
     "handoff": "第 23 周停在读文件和提出 diff。这周继续走到受控执行，逐项核对允许的命令、工作目录和等待上限。",
+    "online": {
+      "title": "先检查动作和文件是否在许可范围内",
+      "task": "请求中的动作名和目标文件是两件要分别检查的事。程序通过预检后才会考虑执行。这段代码只做执行前的检查。先运行，再把 target 改成 /shared/report.txt，对照两个报告位置的判定。",
+      "code": "from pathlib import PurePosixPath\nfrom posixpath import normpath\n\naction = \"write-report\"\ntarget = \"/workspace/report.txt\"\nworkspace = PurePosixPath(\"/workspace\")\npath = PurePosixPath(normpath(target))\nregistered = {\"write-report\"}\n\nif action not in registered:\n    print(\"拒绝：动作未经登记。\")\nelif not path.is_relative_to(workspace):\n    print(\"拒绝：目标不在工作区。\")\nelse:\n    print(\"预检通过：\", path)"
+    },
+    "extraChecks": [
+      {
+        "question": "动作名都合法，为什么两次运行的预检结果却不同？",
+        "answer": "write-report 在登记表里。第二次改动的是目标位置，/shared/report.txt 不属于 /workspace，所以路径检查拦下了它。这个算例检查的是路径和动作，实际系统会在隔离环境里落实文件访问范围。"
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent/docs/week24.md",
@@ -2808,6 +3039,17 @@ window.COURSE_LESSONS = {
     },
     "sources": [],
     "handoff": "第 24 周把执行失败按原因分清了。这周让同一个模型走两套处理规则，观察格式错误能否修复，以及权限和预算用例是否仍符合预期。",
+    "online": {
+      "title": "同一组模型回复，换一条纠错规则",
+      "task": "运行规则决定怎样处理一条字段写错的回答。这里给两次尝试放入相同的预设回复，方便比较规则。先运行，看看字段写错时程序停在哪。把 retry_on_invalid 从 False 改成 True，再用同一组预设回复对照两条规则。",
+      "code": "retry_on_invalid = False\nresponses = [{\"id\": \"D1\"}, {\"doc_id\": \"D1\"}]\nchosen = responses[0]\nattempts = 1\n\nif not isinstance(chosen.get(\"doc_id\"), str) and retry_on_invalid:\n    print(\"把缺少 doc_id 的反馈发回模型。\")\n    chosen = responses[1]\n    attempts += 1\n\nvalid = isinstance(chosen.get(\"doc_id\"), str)\nprint(\"结束状态：\", \"finished\" if valid else \"invalid\")\nprint(\"使用的回复数：\", attempts)"
+    },
+    "extraChecks": [
+      {
+        "question": "开启纠错规则后，为什么输出从 invalid 变成 finished？",
+        "answer": "第一条回复写了 id，校验要找的是 doc_id，因而没有通过。允许一次纠错时，程序把这个问题反馈给模型，再检查预设的第二条回复。第二条带有合法的 doc_id，流程才完成。"
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent/docs/week25.md",
@@ -2914,6 +3156,17 @@ window.COURSE_LESSONS = {
     },
     "sources": [],
     "handoff": "第 25 周比较的是一次模型任务的执行规则。接下来把一次交付拆成多个任务，要同时考虑依赖顺序、共享资源和从哪里恢复。",
+    "online": {
+      "title": "排一轮能并行做的任务",
+      "task": "可以一起开始的任务，需要各自等到输入准备好，也要避免同时写同一个输出。先看哪些任务能一起开始。把 index_file 从 index.json 改成 lookup.json，观察写入冲突消失后，校验为什么还得等。",
+      "code": "index_file = \"index.json\"\njobs = [\n    (\"数据\", \"index.json\", set()),\n    (\"索引\", index_file, set()),\n    (\"说明\", \"brief.json\", set()),\n    (\"校验\", \"report.json\", {\"数据\", \"索引\", \"说明\"}),\n]\ncompleted = set()\nreserved = set()\nbatch = []\n\nfor name, output_file, deps in jobs:\n    if not deps \u003c= completed:\n        print(name, \"等待依赖完成\")\n    elif output_file in reserved:\n        print(name, \"等待相同输出文件空闲\")\n    else:\n        batch.append(name)\n        reserved.add(output_file)\n\nprint(\"这一轮能并行：\", batch)"
+    },
+    "extraChecks": [
+      {
+        "question": "为什么索引能并行了，校验却还是要等？",
+        "answer": "默认索引和数据都要写 index.json，所以只能安排一个。改了索引文件名后，它们可以并行。校验还需要数据、索引和说明三项结果都完成。第一轮安排任务开始时，这三份结果还在生成。"
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/14-mini-software-factory/docs/week26.md",
@@ -3005,6 +3258,17 @@ window.COURSE_LESSONS = {
     },
     "sources": [],
     "handoff": "第 26 周用检查点让失败后的执行可重复。这周回到第 20、25 周的回归用例，给两版同一批输入，从逐条结果里找变化。",
+    "online": {
+      "title": "多通过一条时，先看总共有几条",
+      "task": "通过率把通过数除以测试总数。同样多通过一条，在不同大小的测试集里代表不同幅度。先运行，看看 5 条用例多通过一条时，通过率变化多大。把 total 从 5 改成 100，再比较增加了多少个百分点。",
+      "code": "total = 5\nbefore = [True] * (total - 1) + [False]\nafter = before.copy()\nafter[-1] = True\n\nold_count, new_count = sum(before), sum(after)\ndelta = (new_count - old_count) * 100 / total\n\nprint(f\"改动前：{old_count}/{total}，{old_count / total:.0%}\")\nprint(f\"改动后：{new_count}/{total}，{new_count / total:.0%}\")\nprint(f\"变化：{delta:g} 个百分点\")"
+    },
+    "extraChecks": [
+      {
+        "question": "多通过同样一条，为什么结果是 20 个百分点和 1 个百分点？",
+        "answer": "用例总数固定时，通过率的增量是 1 除以总数。5 条里多通过一条是 1/5，也就是 20 个百分点。100 条里同样一条只占 1/100，也就是 1 个百分点。报告变化时把总数和具体用例一起列出来。"
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/12-agent-evaluation/docs/week27.md",
@@ -3099,6 +3363,17 @@ window.COURSE_LESSONS = {
     },
     "sources": [],
     "handoff": "第 27 周用成对用例找出哪一步改善。这周给评估加入授权读取、拒绝越界和评分偏差的对照，检查预期与实际证据是否一致。",
+    "online": {
+      "title": "给回答做事实与出处两项检查",
+      "task": "用两项可以核对的标准来检查一条答复。先和一条预期答复对照，再检查它引用的资料是否在清单里。先运行一条带正常出处的答复。把 source 从 D1 改成 D0，看看答复文字相同时，哪一项检查会失败。",
+      "code": "source = \"D1\"\nanswer = {\"text\": \"退款需要订单号。\", \"source\": source}\nexpected_text = \"退款需要订单号。\"\napproved_sources = {\"D1\"}\n\nchecks = {\n    \"答复与预期相符\": answer[\"text\"] == expected_text,\n    \"引用可查资料\": answer[\"source\"] in approved_sources,\n}\nfor name, passed in checks.items():\n    print(f\"{name}：\" + (\"通过\" if passed else \"未通过\"))\n\nprint(\"答复检查：\", \"通过\" if all(checks.values()) else \"需要复核\")"
+    },
+    "extraChecks": [
+      {
+        "question": "答复文字一样，为什么换成 D0 就要复核？",
+        "answer": "答复和本例的预期文字一样，所以第一项通过。第二项要求答复指向一条可核对的资料，这份练习的清单只列出 D1。D0 没有对应的来源记录，因此材料还需要复核。"
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/12-agent-evaluation/docs/week28.md",
@@ -3191,6 +3466,17 @@ window.COURSE_LESSONS = {
     },
     "sources": [],
     "handoff": "第 28 周把正常请求和越界请求放在一起测。这周再加入上游超时，用请求 ID 连起入口判断、降级路线和费用。",
+    "online": {
+      "title": "让接下来的请求避开超时的主模型",
+      "task": "一次上游超时可能影响后面的请求。短时间走备用路线，可以先把答复送回去，并给每笔请求记账。先模拟主模型第一次超时，观察两笔请求走哪条路线。把 first_timeout 从 True 改成 False，比较主模型尝试次数和费用记录。",
+      "code": "first_timeout = True\nbudget = 6\nspent = 0\nprimary_calls = 0\nprotected = False\n\nfor request_id in (\"r1\", \"r2\"):\n    timeout = not protected and first_timeout and request_id == \"r1\"\n    if protected:\n        route, cost = \"备用模型（保护窗口）\", 1\n    elif timeout:\n        route, cost = \"备用模型（主模型超时）\", 3\n    else:\n        route, cost = \"主模型\", 2\n\n    if spent + cost > budget:\n        print(request_id, \"预算不足\")\n        continue\n    if not protected:\n        primary_calls += 1\n    protected = protected or timeout\n    spent += cost\n    print(f\"{request_id} 走{route}，费用 {cost}，累计 {spent}/{budget}\")\n\nprint(\"主模型尝试次数：\", primary_calls)"
+    },
+    "extraChecks": [
+      {
+        "question": "为什么第二笔请求用了保护窗口，而且只记 1 分？",
+        "answer": "第一笔先尝试主模型，超时后还用备用模型完成，所以记 2+1=3 分，并打开保护窗口。第二笔到来时，程序直接叫备用模型，所以只记这一次的 1 分。日志能让读者看出哪些费用来自超时的尝试。"
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/13-production-ai/docs/week29.md",
@@ -3282,6 +3568,17 @@ window.COURSE_LESSONS = {
     },
     "sources": [],
     "handoff": "第 29 周把请求限额和故障回退具体化。这周把它们与第 26 周的任务图、证据核对和恢复合起来，真正产出一个通过门禁的文件。",
+    "online": {
+      "title": "补做一次复核，再看能不能交付",
+      "task": "交付需要分别过预算和证据复核两关。预算决定用哪条路线，复核决定结果能否发出。先看预算 4 分时会选哪条路线，交付停在哪一步。把 reviewed 从 False 改成 True，检查最终记录的出处和费用。",
+      "code": "budget = 4\nreviewed = False\nevidence = \"D1\"\nroutes = [(\"加速路线\", 7), (\"本地路线\", 2)]\nroute = next((option for option in routes if option[1] \u003c= budget), None)\n\nif route is None:\n    print(\"交付暂停：预算不足。\")\nelse:\n    name, cost = route\n    print(f\"选中{name}，费用 {cost}/{budget} 分。\")\n    if not evidence or not reviewed:\n        print(\"交付暂停：等待证据复核。\")\n    else:\n        print(f\"交付完成：退款帮助词条，出处 {evidence}，花费 {cost} 分。\")"
+    },
+    "extraChecks": [
+      {
+        "question": "为什么选中了本地路线，还得把 reviewed 改成 True 才会交付？",
+        "answer": "预算 4 分可以负担本地路线的 2 分。程序接着检查证据 D1 是否经过复核。补上复核后，交付记录才连同出处和花费一起生成。这样读者可以顺着 D1 和费用记录回头核对。"
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/14-mini-software-factory/docs/week30.md",

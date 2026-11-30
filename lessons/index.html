@@ -6,10 +6,21 @@
   <title>每周讲解 · Learn by Building</title>
   <link rel="stylesheet" href="../site.css?v=3">
   <link rel="stylesheet" href="lesson.css?v=3">
+  <script>
+    {
+      const params = new URLSearchParams(location.search);
+      if (!params.has("read") && (!location.hash || location.hash === "#online")) {
+        const week = params.get("week") || "1";
+        if (/^\d{1,2}$/.test(week)) {
+          location.replace("../index.html#w" + Number(week) + (location.hash === "#online" ? "/online" : ""));
+        }
+      }
+    }
+  </script>
   <script src="../learning-progress.js" defer></script>
   <script src="content.js?v=3" defer></script>
-  <script src="online-lab.js?v=1" defer></script>
-  <script src="lesson.js?v=3" defer></script>
+  <script src="online-lab.js?v=2" defer></script>
+  <script src="lesson.js?v=4" defer></script>
 </head>
 <body>
   <header class="site-nav"><nav class="wrap" aria-label="站点导航">
