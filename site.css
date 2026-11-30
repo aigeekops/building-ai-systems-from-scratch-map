@@ -102,6 +102,18 @@ pre {
 .button:disabled { border-color: var(--line); background: var(--quiet); color: var(--muted); cursor: default; }
 summary { cursor: pointer; }
 
+.site-foot {
+  margin-top: var(--section-gap);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--line);
+}
+.foot-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.foot-copy { display: grid; gap: 4px; font-size: var(--small-size); color: var(--muted); }
+.foot-copy .foot-title { color: var(--ink); font-weight: 600; }
+.foot-qr { display: grid; gap: 6px; justify-items: center; margin: 0; }
+.foot-qr img { width: 112px; height: 112px; border-radius: 8px; background: #fff; padding: 5px; }
+.foot-qr figcaption { font-size: .78rem; color: var(--muted); }
+
 @media (max-width: 680px) {
   :root {
     --title-size: 2rem;

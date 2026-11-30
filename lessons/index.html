@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>每周讲解 · Learn by Building</title>
-  <link rel="stylesheet" href="../site.css?v=3">
-  <link rel="stylesheet" href="lesson.css?v=3">
+  <link rel="stylesheet" href="../site.css?v=4">
+  <link rel="stylesheet" href="lesson.css?v=4">
   <script>
     {
       const params = new URLSearchParams(location.search);
@@ -18,9 +18,9 @@
     }
   </script>
   <script src="../learning-progress.js" defer></script>
-  <script src="content.js?v=3" defer></script>
+  <script src="content.js?v=5" defer></script>
   <script src="online-lab.js?v=2" defer></script>
-  <script src="lesson.js?v=4" defer></script>
+  <script src="lesson.js?v=5" defer></script>
 </head>
 <body>
   <header class="site-nav"><nav class="wrap" aria-label="站点导航">
@@ -35,7 +35,8 @@
           <h1 id="title"></h1>
           <p id="intro"></p>
           <nav class="lesson-jump" aria-label="本周内容">
-            <a class="button primary" href="#demo-title">跟着演示</a>
+            <a class="button primary" id="path-jump" href="#path-title" hidden>接着手算</a>
+            <a class="button primary" id="demo-jump" href="#demo-title">跟着演示</a>
             <a id="online-jump" href="#online" hidden>在线运行代码</a>
             <a href="#self-check-title">做道自查题</a>
             <a id="practice-jump" href="#practice-title" hidden>动手练习</a>
@@ -44,6 +45,11 @@
         </header>
         <div class="opening-example" id="example"></div>
       </div>
+
+      <section class="lesson-reading" id="lesson-path" aria-labelledby="path-title" hidden>
+        <h2 id="path-title">从输入向量算到预测</h2>
+        <div class="reading" id="path"></div>
+      </section>
 
       <section class="demo" aria-labelledby="demo-title">
         <div class="demo-heading">
@@ -110,5 +116,17 @@
     </article>
   </main>
   <noscript><p class="wrap">请启用 JavaScript 打开分步演示。<a href="../">返回课程目录</a></p></noscript>
+  <footer class="site-foot">
+    <div class="wrap foot-inner">
+      <div class="foot-copy">
+        <p class="foot-title">Learn by Building · 从零构建 AI 系统</p>
+        <p>练习代码与站点源文件在 <a href="https://github.com/aigeekops/building-ai-systems-from-scratch-map" target="_blank" rel="noopener">GitHub</a>。</p>
+      </div>
+      <figure class="foot-qr">
+        <img src="../assets/wechat-qrcode.jpg" alt="微信公众号「极客行动」二维码" width="112" height="112" loading="lazy">
+        <figcaption>微信搜「极客行动」</figcaption>
+      </figure>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1,7 +1,7 @@
 "use strict";
 
 const comparisons = {
-  2: ["K₂ = [0, 2]", "K₂ = [0, 0]", "[0, 2]", "[0, 0]", 1],
+  2: ["K₂ = [0, 2]", "K₂ = [0, 0]", "[-1, 2]", "[-1, 0]", 1],
   3: ["步长 0.1", "步长 1.5", "rate = 0.1", "rate = 1.5", 2],
   4: ["s = 3", "s = 4", "s = 3", "s = 4", 2],
   5: ["权重 2", "权重 1", "second_weight = 2", "second_weight = 1", 2],
@@ -139,7 +139,7 @@ function renderGutter() {
   const editor = $("python-code");
   const gutter = $("line-gutter");
   const visible = editor.value === pythonSeed();
-  const anchor = week === 1 ? [1, 3, 5][step] : week === 2 && step === 1 ? 6 : week === 3 && step > 0 ? 9 : 0;
+  const anchor = week === 1 ? [1, 3, 5][step] : week === 2 ? [7, 16][step] : week === 3 && step > 0 ? 9 : 0;
   const rows = Math.min(600, editor.value.split("\n").length);
   const lines = [];
   for (let line = 1; line <= rows; line++) {

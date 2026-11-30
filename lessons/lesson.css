@@ -31,7 +31,7 @@ figure figcaption { margin-top: var(--space-1); font-size: var(--small-size); co
 
 .demo { padding: var(--space-3) var(--space-4); border-radius: 16px; background: var(--brand-tint); }
 .demo-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
-#demo-title, #self-check-title, #practice-title, .reading section, #example section { scroll-margin-top: var(--space-3); }
+#path-title, #demo-title, #self-check-title, #practice-title, .reading section, #example section { scroll-margin-top: var(--space-3); }
 .counter { font-size: var(--small-size); color: var(--muted); }
 .stage-picker { display: flex; flex-wrap: wrap; gap: 0 4px; border-bottom: 1px solid var(--line); margin-top: var(--space-1); }
 .stage-picker button {
@@ -74,6 +74,7 @@ dd { margin-top: 4px; font: 400 1rem/1.5 var(--mono); overflow-wrap: anywhere; }
 .lesson-reading { width: min(100%, 48rem); margin-inline: auto; }
 .lesson-reading > :is(section, nav) { border-top: 1px solid var(--line); margin-top: var(--section-gap); padding-top: var(--space-3); }
 .lesson-reading h2 { margin-bottom: var(--space-2); }
+#lesson-path { margin-bottom: var(--section-gap); }
 .reading section + section { margin-top: var(--space-4); }
 .reading p, .practice p { margin-top: var(--space-1); }
 .self-check + .self-check { border-top: 1px solid var(--line); }

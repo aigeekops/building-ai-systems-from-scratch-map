@@ -89,7 +89,17 @@ lesson.sections.forEach((topic, index) => {
   const section = document.createElement("section");
   if (topic.id) section.id = topic.id;
   section.append(element(first ? "h2" : "h3", topic.title));
+  if (topic.startAt) {
+    const start = element("p", "第一次读这课，可以先 ");
+    start.append(link("从「我」变成数字开始", `#${topic.startAt}`), "。");
+    section.append(start);
+  }
   section.append(...topic.body.map((text) => element("p", text)));
+  if (topic.example) {
+    const pre = element("pre");
+    pre.append(element("code", topic.example));
+    section.append(pre);
+  }
 
   if (topic.figure?.hotspots) {
     const details = document.createElement("details");
@@ -116,8 +126,13 @@ lesson.sections.forEach((topic, index) => {
     }
     section.append(details);
   }
-  get(first ? "example" : "reading").append(section);
+  get(first ? "example" : topic.inPath ? "path" : "reading").append(section);
 });
+if (get("path").childElementCount) {
+  get("lesson-path").hidden = false;
+  get("path-jump").hidden = false;
+  get("demo-jump").classList.remove("button", "primary");
+}
 
 get("question").textContent = lesson.check.question;
 get("answer").textContent = lesson.check.answer;
