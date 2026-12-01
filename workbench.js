@@ -327,9 +327,8 @@ function renderGuide() {
     pane.append(node("h2", "继续动手与阅读"));
     if (lesson.lab) {
       pane.append(node("h3", "复跑完整练习", "resource-group"));
-      pane.append(resource(week === 1 ? "客户端源码与离线测试" : (lesson.lab.download ? "查看完整 Notebook" : "本周练习与复跑说明"), lesson.lab.preview));
       if (lesson.lab.download) pane.append(resource("下载 Notebook", lesson.lab.download));
-      if (lesson.lab.code) pane.append(resource("练习源码和测试", lesson.lab.code));
+      pane.append(node("p", "本课代码在「讲解」栏底部，展开即可读；仓库入口在左下角。"));
       const detail = node("details", undefined, "study-details");
       detail.append(node("summary", "本机复跑命令"), node("p", lesson.lab.setup), node("pre", lesson.lab.command));
       pane.append(detail);
@@ -372,6 +371,34 @@ function renderGuide() {
       const item = node("details", undefined, "study-details");
       item.append(node("summary", question.question), node("p", question.answer));
       pane.append(item);
+    }
+    if (lesson.codeFiles?.length) {
+      pane.append(node("h3", "本课代码", "resource-group"));
+      for (const [kind, label] of [["impl", "实现"], ["test", "测试"], ["example", "示例"]]) {
+        const files = lesson.codeFiles.filter((file) => (file.kind || "impl") === kind);
+        if (!files.length) continue;
+        pane.append(node("h4", label));
+        for (const file of files) {
+          const item = node("details", undefined, "study-details");
+          item.append(node("summary", `${file.name} · ${file.note}（${file.lines} 行）`));
+          const pre = node("pre");
+          const code = node("code");
+          code.textContent = "展开后加载…";
+          pre.append(code);
+          item.append(pre);
+          let loaded = false;
+          const load = () => {
+            if (loaded) return;
+            loaded = true;
+            fetch("lessons/" + file.path)
+              .then((response) => (response.ok ? response.text() : Promise.reject(new Error(String(response.status)))))
+              .then((text) => { code.textContent = text; })
+              .catch(() => { code.textContent = "代码加载失败，请刷新后重试。"; });
+          };
+          item.addEventListener("toggle", () => { if (item.open) load(); });
+          pane.append(item);
+        }
+      }
     }
   }
 }

@@ -128,6 +128,43 @@ window.COURSE_LESSONS = {
         "answer": "不能。四行各管一层：pytest 证明行为，ruff 查写法，mypy 查类型，示例证明入口能跑通。行为出错时另外三行照样可以全绿，所以「多数绿」不是少数服从多数。"
       }
     ],
+    "codeFiles": [
+      {
+        "name": "w01-config.py",
+        "path": "code/w01-config.py",
+        "note": "启动期配置校验",
+        "kind": "impl",
+        "lines": 22
+      },
+      {
+        "name": "w01-client.py",
+        "path": "code/w01-client.py",
+        "note": "同步与异步客户端，transport 可注入",
+        "kind": "impl",
+        "lines": 54
+      },
+      {
+        "name": "w01-client-test.py",
+        "path": "code/w01-client-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 76
+      },
+      {
+        "name": "w01-offline-demo.py",
+        "path": "code/w01-offline-demo.py",
+        "note": "离线示例",
+        "kind": "example",
+        "lines": 42
+      },
+      {
+        "name": "w01-response-trace.py",
+        "path": "code/w01-response-trace.py",
+        "note": "响应追踪",
+        "kind": "example",
+        "lines": 60
+      }
+    ],
     "lab": {
       "label": "查看 GitHub 代码",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/c9fae2a538b5b67b9373430ea14dbd51b5440bfb/labs/01-python-starter",
@@ -524,6 +561,15 @@ window.COURSE_LESSONS = {
       ],
       "code": "import numpy as np\n\ntoken_ids = {\"起始\": 0, \"我\": 1, \"想\": 2}\nembedding = np.array([[1, 0], [0.5, -0.5], [0, 1]])\nids = [token_ids[\"起始\"], token_ids[\"我\"]]\npositions = np.array([[0, 0], [0.5, 1.5]])\nH = embedding[ids] + positions\n\nprint(\"「我」的编号：\", ids[1])\nprint(\"查表取到：\", embedding[ids[1]].tolist())\nprint(\"加上位置后：\", H[1].tolist())\n\nquery = H[1]  # 查询权重是单位矩阵，数字保持原样\nW_K = np.array([[1, 0], [-1, 2]])\nkeys = H @ W_K\nscores = keys @ query\nshifted = (scores - scores.max()) / np.sqrt(query.size)\nweights = np.exp(shifted)\nweights /= weights.sum()\n\nprint(\"两个位置的键：\", keys.tolist())\nprint(\"原始分数：\", scores.tolist())\nprint(\"注意力份额：\", weights.round(2).tolist())"
     },
+    "codeFiles": [
+      {
+        "name": "w02-numpy.py",
+        "path": "code/w02-numpy.py",
+        "note": "Notebook 里的 8 个代码单元格",
+        "kind": "impl",
+        "lines": 134
+      }
+    ],
     "lab": {
       "label": "打开 Notebook",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/c9fae2a538b5b67b9373430ea14dbd51b5440bfb/labs/02-numpy-math/README.md",
@@ -671,6 +717,22 @@ window.COURSE_LESSONS = {
         "answer": "残差 r=[0.8,−4]，dw=(2/2)(−1×0.8+1×(−4))=−4.8。梯度比第一步的 −6 小了，说明越靠近最优解，更新幅度越小。"
       }
     ],
+    "codeFiles": [
+      {
+        "name": "w03-linear.py",
+        "path": "code/w03-linear.py",
+        "note": "梯度下降训练 3x+2",
+        "kind": "impl",
+        "lines": 110
+      },
+      {
+        "name": "w03-linear-test.py",
+        "path": "code/w03-linear-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 43
+      }
+    ],
     "lab": {
       "label": "查看 GitHub 代码",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/12dbfbf4efea1831df32b512076001d19336e5b6/labs/03-linear-regression",
@@ -815,14 +877,40 @@ window.COURSE_LESSONS = {
         "answer": "解析式 2s+1 在 s=4 处是 9。中心差分 (L(5)−L(3))/2=(30−12)/2=9，一致。"
       }
     ],
+    "animation": {
+      "title": "梯度怎么沿计算图往回走",
+      "path": "anim/backprop.html"
+    },
+    "codeFiles": [
+      {
+        "name": "w04-autograd.py",
+        "path": "code/w04-autograd.py",
+        "note": "Value、拓扑排序与反向",
+        "kind": "impl",
+        "lines": 127
+      },
+      {
+        "name": "w04-autograd-test.py",
+        "path": "code/w04-autograd-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 96
+      },
+      {
+        "name": "w04-xor.py",
+        "path": "code/w04-xor.py",
+        "note": "用标量图训练 XOR",
+        "kind": "example",
+        "lines": 101
+      }
+    ],
     "lab": {
       "label": "查看 GitHub 代码",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/9c116b1461ac7690275207facd70d30b99021a0e/labs/03-mini-autograd",
       "setup": "准备 Python 3.9 或更新版本。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。运行测试和 XOR 训练。",
       "command": "git checkout --detach 9c116b1461ac7690275207facd70d30b99021a0e\ncd labs/03-mini-autograd\npython3 -m unittest discover -s tests -t . -v\npython3 examples/xor.py"
     },
-    "practice": "实现 Mini Autograd",
-    "animation": null
+    "practice": "实现 Mini Autograd"
   },
   "5": {
     "title": "一条直线分不开时怎么办？",
@@ -964,6 +1052,36 @@ window.COURSE_LESSONS = {
       {
         "question": "把隐藏层的 tanh 换成恒等映射，只留输出层的 tanh，还能分开 XOR 吗？",
         "answer": "不能。两层线性变换复合仍是线性变换，输出层那个单调 tanh 只把直线弯一下，弯不出包围中心的边界。隐藏层加非线性才是关键。"
+      }
+    ],
+    "codeFiles": [
+      {
+        "name": "w05-mlp.py",
+        "path": "code/w05-mlp.py",
+        "note": "批量前向、手推反向、稳定 Softmax",
+        "kind": "impl",
+        "lines": 77
+      },
+      {
+        "name": "w05-mlp-test.py",
+        "path": "code/w05-mlp-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 58
+      },
+      {
+        "name": "w05-xor.py",
+        "path": "code/w05-xor.py",
+        "note": "矩阵版 XOR 训练",
+        "kind": "example",
+        "lines": 86
+      },
+      {
+        "name": "w05-benchmark.py",
+        "path": "code/w05-benchmark.py",
+        "note": "两版计时对照",
+        "kind": "example",
+        "lines": 67
       }
     ],
     "lab": {
@@ -1114,14 +1232,40 @@ window.COURSE_LESSONS = {
         "answer": "2/1.414≈1.414、1/1.414≈0.707。exp 后为 4.113 和 2.028，和 6.141，权重约 [0.670, 0.330]——与第 1 头的 [0.330, 0.670] 正好对调。"
       }
     ],
+    "animation": {
+      "title": "同一行怎样给各位置分权重",
+      "path": "anim/attention.html"
+    },
+    "codeFiles": [
+      {
+        "name": "w06-attention.py",
+        "path": "code/w06-attention.py",
+        "note": "单头与多头注意力",
+        "kind": "impl",
+        "lines": 50
+      },
+      {
+        "name": "w06-attention-test.py",
+        "path": "code/w06-attention-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 78
+      },
+      {
+        "name": "w06-i-want.py",
+        "path": "code/w06-i-want.py",
+        "note": "「我想」的注意力算例",
+        "kind": "example",
+        "lines": 91
+      }
+    ],
     "lab": {
       "label": "查看 GitHub 代码",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/9f39d0e673ac7760c922b1065d304a13f10f7da8/labs/05-mini-transformer",
       "setup": "准备 Python 3.12。克隆 GitHub 仓库后，下面的命令从仓库根目录执行。安装 NumPy 并运行「我想」算例。结果写到 results/attention.json。",
       "command": "git checkout --detach 9f39d0e673ac7760c922b1065d304a13f10f7da8\ncd labs/05-mini-transformer\npython3.12 -m venv .venv\nsource .venv/bin/activate\npython -m pip install .\npython -m unittest discover -s tests -t . -v\npython examples/i_want.py"
     },
-    "practice": "实现 Self-Attention",
-    "animation": null
+    "practice": "实现 Self-Attention"
   },
   "7": {
     "title": "模型为什么要把旧信息加回来？",
@@ -1249,6 +1393,29 @@ window.COURSE_LESSONS = {
         "answer": "均值 1.5、方差 2.75，标准差 √2.75≈1.658，γ=1、β=0：(4−1.5)/1.658≈1.508。第二行用自己的统计量，不是共用这一组。"
       }
     ],
+    "codeFiles": [
+      {
+        "name": "w07-decoder.py",
+        "path": "code/w07-decoder.py",
+        "note": "残差、LayerNorm 与 FFN",
+        "kind": "impl",
+        "lines": 62
+      },
+      {
+        "name": "w07-decoder-test.py",
+        "path": "code/w07-decoder-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 68
+      },
+      {
+        "name": "w07-decoder-demo.py",
+        "path": "code/w07-decoder-demo.py",
+        "note": "解码块逐步输出",
+        "kind": "example",
+        "lines": 66
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/98240fa79cb794751aab3076423a98edd395c55c/labs/05-mini-transformer/docs/decoder_block.md",
@@ -1372,6 +1539,29 @@ window.COURSE_LESSONS = {
       {
         "question": "四个字被合并成两个 token 后，注意力矩阵的元素从多少个降到多少个？",
         "answer": "从 4×4=16 降到 2×2=4，少 12 个。序列长度减半，注意力计算量按平方下降——这是放大词表换短序列的实际收益。"
+      }
+    ],
+    "codeFiles": [
+      {
+        "name": "w08-bpe.py",
+        "path": "code/w08-bpe.py",
+        "note": "相邻对计数、合并与编码",
+        "kind": "impl",
+        "lines": 117
+      },
+      {
+        "name": "w08-bpe-test.py",
+        "path": "code/w08-bpe-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 59
+      },
+      {
+        "name": "w08-train-bpe.py",
+        "path": "code/w08-train-bpe.py",
+        "note": "训练 BPE 词表",
+        "kind": "example",
+        "lines": 74
       }
     ],
     "lab": {
@@ -1523,6 +1713,29 @@ window.COURSE_LESSONS = {
         "answer": "5×26=130 个。这 130 个数里只有 5 个（每行一个）参与损失计算，其余在 Softmax 时被压在分母里。"
       }
     ],
+    "codeFiles": [
+      {
+        "name": "w09-gpt.py",
+        "path": "code/w09-gpt.py",
+        "note": "嵌入、训练窗口与逐字生成",
+        "kind": "impl",
+        "lines": 171
+      },
+      {
+        "name": "w09-gpt-test.py",
+        "path": "code/w09-gpt-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 70
+      },
+      {
+        "name": "w09-train-gpt.py",
+        "path": "code/w09-train-gpt.py",
+        "note": "训练并生成",
+        "kind": "example",
+        "lines": 154
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/f170e96b7bad114ee737b0498dadc51a37de9982/labs/06-mini-gpt/docs/mini_gpt.md",
@@ -1669,6 +1882,29 @@ window.COURSE_LESSONS = {
         "answer": "单层省 16 个平移参数（β），两层合计 32 个。省下的是「减均值」这一步所需的平移量，缩放用的 γ 两边都保留。"
       }
     ],
+    "codeFiles": [
+      {
+        "name": "w10-extensions.py",
+        "path": "code/w10-extensions.py",
+        "note": "RMSNorm 与 MoE 参数预算",
+        "kind": "impl",
+        "lines": 74
+      },
+      {
+        "name": "w10-extensions-test.py",
+        "path": "code/w10-extensions-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 46
+      },
+      {
+        "name": "w10-continue-gpt.py",
+        "path": "code/w10-continue-gpt.py",
+        "note": "替换零件后继续训练",
+        "kind": "example",
+        "lines": 82
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/06-mini-gpt/docs/week10.md",
@@ -1808,6 +2044,29 @@ window.COURSE_LESSONS = {
       {
         "question": "如果每次处理 16 个目标、仍然 120 次更新，预算是多少？",
         "answer": "16×120=1920。批大小一变，同样的更新次数对应的工作量翻倍，但模型看到的「不同数据」不一定变多——重复抽到的样本会被算两次。"
+      }
+    ],
+    "codeFiles": [
+      {
+        "name": "w10-extensions.py",
+        "path": "code/w10-extensions.py",
+        "note": "数据清洗与训练预算",
+        "kind": "impl",
+        "lines": 74
+      },
+      {
+        "name": "w10-extensions-test.py",
+        "path": "code/w10-extensions-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 46
+      },
+      {
+        "name": "w10-continue-gpt.py",
+        "path": "code/w10-continue-gpt.py",
+        "note": "数据管线与预算",
+        "kind": "example",
+        "lines": 82
       }
     ],
     "lab": {
@@ -1953,6 +2212,29 @@ window.COURSE_LESSONS = {
         "answer": "只为可训练参数保存。参考运行里两版都只更新 10 个参数，所以优化器状态按 10 个算，不是按总参数。这是 LoRA 省显存的主要来源，比省权重更直接。"
       }
     ],
+    "codeFiles": [
+      {
+        "name": "w12-llm-lab.py",
+        "path": "code/w12-llm-lab.py",
+        "note": "LoRA 因子与 NF4 基座",
+        "kind": "impl",
+        "lines": 265
+      },
+      {
+        "name": "w12-llm-lab-test.py",
+        "path": "code/w12-llm-lab-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 27
+      },
+      {
+        "name": "w12-run.py",
+        "path": "code/w12-run.py",
+        "note": "按周运行实验",
+        "kind": "example",
+        "lines": 10
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week12.md",
@@ -2086,6 +2368,29 @@ window.COURSE_LESSONS = {
       {
         "question": "损失从 0.693147 降到 0.114002，被选中回答的概率从多少变成多少？",
         "answer": "从 0.5 变成 e^−0.114≈0.892。0.693147 就是 −ln(0.5)，所以起点概率是 1/2；剩下的 0.108 概率分散在其他候选上。"
+      }
+    ],
+    "codeFiles": [
+      {
+        "name": "w12-llm-lab.py",
+        "path": "code/w12-llm-lab.py",
+        "note": "DPO 损失与组内优势",
+        "kind": "impl",
+        "lines": 265
+      },
+      {
+        "name": "w12-llm-lab-test.py",
+        "path": "code/w12-llm-lab-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 27
+      },
+      {
+        "name": "w12-run.py",
+        "path": "code/w12-run.py",
+        "note": "按周运行实验",
+        "kind": "example",
+        "lines": 10
       }
     ],
     "lab": {
@@ -2235,6 +2540,29 @@ window.COURSE_LESSONS = {
       {
         "question": "29,588 字节压到 9,150 字节是 3.23 倍，为什么不是 4 位对 64 位的 16 倍？",
         "answer": "被压的只有参与量化的权重。词表、每块的比例、以及不参与量化的张量都按原样保留，它们不随位宽缩小，所以总文件的比例被拉低。"
+      }
+    ],
+    "codeFiles": [
+      {
+        "name": "w12-llm-lab.py",
+        "path": "code/w12-llm-lab.py",
+        "note": "4 位编码、保存与重载",
+        "kind": "impl",
+        "lines": 265
+      },
+      {
+        "name": "w12-llm-lab-test.py",
+        "path": "code/w12-llm-lab-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 27
+      },
+      {
+        "name": "w12-run.py",
+        "path": "code/w12-run.py",
+        "note": "按周运行实验",
+        "kind": "example",
+        "lines": 10
       }
     ],
     "lab": {
@@ -2394,6 +2722,29 @@ window.COURSE_LESSONS = {
         "answer": "约 4×1,024=4,096 字节。缓存大小随序列长度线性增长，所以长上下文的显存会按上下文长度成比例地吃掉——这也是 1M 上下文难做的原因。"
       }
     ],
+    "codeFiles": [
+      {
+        "name": "w12-llm-lab.py",
+        "path": "code/w12-llm-lab.py",
+        "note": "KV Cache 与连续批调度",
+        "kind": "impl",
+        "lines": 265
+      },
+      {
+        "name": "w12-llm-lab-test.py",
+        "path": "code/w12-llm-lab-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 27
+      },
+      {
+        "name": "w12-run.py",
+        "path": "code/w12-run.py",
+        "note": "按周运行实验",
+        "kind": "example",
+        "lines": 10
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/07-mini-llm-lab/docs/week15.md",
@@ -2534,6 +2885,29 @@ window.COURSE_LESSONS = {
         "answer": "1。attempts 记的是尝试次数，不是事件数：text、text、done 是三个事件，但只发生了一次请求。"
       }
     ],
+    "codeFiles": [
+      {
+        "name": "w16-serving.py",
+        "path": "code/w16-serving.py",
+        "note": "流式事件、重试与限流",
+        "kind": "impl",
+        "lines": 202
+      },
+      {
+        "name": "w16-serving-test.py",
+        "path": "code/w16-serving-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 34
+      },
+      {
+        "name": "w16-run.py",
+        "path": "code/w16-run.py",
+        "note": "按周运行实验",
+        "kind": "example",
+        "lines": 15
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/08-llm-serving/docs/week16.md",
@@ -2656,6 +3030,29 @@ window.COURSE_LESSONS = {
       {
         "question": "两条首轮被拒，能不能算出一个「解析失败率」？",
         "answer": "不能。这两条里一条是类型错误、一条直接转人工，失败原因不同；而且要算比率得先有分母——是三条回复、还是所有请求。先定义统计口径，再报数。"
+      }
+    ],
+    "codeFiles": [
+      {
+        "name": "w16-serving.py",
+        "path": "code/w16-serving.py",
+        "note": "结构校验、降级与兜底",
+        "kind": "impl",
+        "lines": 202
+      },
+      {
+        "name": "w16-serving-test.py",
+        "path": "code/w16-serving-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 34
+      },
+      {
+        "name": "w16-run.py",
+        "path": "code/w16-run.py",
+        "note": "按周运行实验",
+        "kind": "example",
+        "lines": 15
       }
     ],
     "lab": {
@@ -2802,6 +3199,29 @@ window.COURSE_LESSONS = {
         "answer": "4/0.8=5。B 的点积 2、余弦 1，乘积是 2。所以 B 的向量更短，点积被长度压低，余弦才把它排到前面。"
       }
     ],
+    "codeFiles": [
+      {
+        "name": "w18-rag.py",
+        "path": "code/w18-rag.py",
+        "note": "向量相似度与引用",
+        "kind": "impl",
+        "lines": 81
+      },
+      {
+        "name": "w18-rag-test.py",
+        "path": "code/w18-rag-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 21
+      },
+      {
+        "name": "w18-run.py",
+        "path": "code/w18-run.py",
+        "note": "按周运行实验",
+        "kind": "example",
+        "lines": 15
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/09-enterprise-rag/docs/week18.md",
@@ -2926,6 +3346,29 @@ window.COURSE_LESSONS = {
       {
         "question": "10 条用例里 8 条命中，和 4 条里 3 条命中，哪个通过率更高？这说明什么？",
         "answer": "80% 对 75%，前者高。但 4 条里多过 1 条就是 100%，10 条里多过 1 条只有 90%——分母不同，「高 5 个百分点」和「多过 1 条」不是一回事。"
+      }
+    ],
+    "codeFiles": [
+      {
+        "name": "w18-rag.py",
+        "path": "code/w18-rag.py",
+        "note": "候选召回与重排",
+        "kind": "impl",
+        "lines": 81
+      },
+      {
+        "name": "w18-rag-test.py",
+        "path": "code/w18-rag-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 21
+      },
+      {
+        "name": "w18-run.py",
+        "path": "code/w18-run.py",
+        "note": "按周运行实验",
+        "kind": "example",
+        "lines": 15
       }
     ],
     "lab": {
@@ -3067,6 +3510,29 @@ window.COURSE_LESSONS = {
         "answer": "不一定。另外四条是失败路线，各自停在不同位置，消耗的调用次数和 token 不同：参数错可能只花一次，预算终止本身就由额度触发。按成功路径的单价乘总数会高估。"
       }
     ],
+    "codeFiles": [
+      {
+        "name": "w20-runtime.py",
+        "path": "code/w20-runtime.py",
+        "note": "Agent Loop 与回归用例",
+        "kind": "impl",
+        "lines": 103
+      },
+      {
+        "name": "w20-runtime-test.py",
+        "path": "code/w20-runtime-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 28
+      },
+      {
+        "name": "w20-run.py",
+        "path": "code/w20-run.py",
+        "note": "按周运行实验",
+        "kind": "example",
+        "lines": 19
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime/docs/week20.md",
@@ -3203,6 +3669,29 @@ window.COURSE_LESSONS = {
       {
         "question": "预算只剩 4 个 token，而一次成功调用要 8 个，还能完成几次调用？",
         "answer": "0 次完整的。但可以在执行前停——这一周的做法就是第二次调用不发出去。预算检查要放在调用之前，不是调用之后看余额。"
+      }
+    ],
+    "codeFiles": [
+      {
+        "name": "w20-runtime.py",
+        "path": "code/w20-runtime.py",
+        "note": "工具注册、角色与预算",
+        "kind": "impl",
+        "lines": 103
+      },
+      {
+        "name": "w20-runtime-test.py",
+        "path": "code/w20-runtime-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 28
+      },
+      {
+        "name": "w20-run.py",
+        "path": "code/w20-run.py",
+        "note": "按周运行实验",
+        "kind": "example",
+        "lines": 19
       }
     ],
     "lab": {
@@ -3352,6 +3841,29 @@ window.COURSE_LESSONS = {
         "answer": "看响应里的 id，逐条对上请求。没有 id 的错误在并发下无法归因——这也是为什么错误响应必须带 id，哪怕错误码一样。"
       }
     ],
+    "codeFiles": [
+      {
+        "name": "w22-mcp.py",
+        "path": "code/w22-mcp.py",
+        "note": "stdio 上的 JSON-RPC 客户端与服务端",
+        "kind": "impl",
+        "lines": 106
+      },
+      {
+        "name": "w20-runtime-test.py",
+        "path": "code/w20-runtime-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 28
+      },
+      {
+        "name": "w20-run.py",
+        "path": "code/w20-run.py",
+        "note": "按周运行实验",
+        "kind": "example",
+        "lines": 19
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/10-mini-agent-runtime/docs/week22.md",
@@ -3474,6 +3986,29 @@ window.COURSE_LESSONS = {
       {
         "question": "下界从 1 改成 0 后，输入 0、4、−1 各是什么结果？",
         "answer": "0 原本被拒、改后通过；4 两侧都通过；−1 仍应被拒。只测 0 会漏掉「负数漏进来」这个回归，所以要在被修的一侧和没修的一侧各试一次。"
+      }
+    ],
+    "codeFiles": [
+      {
+        "name": "w23-coding-agent.py",
+        "path": "code/w23-coding-agent.py",
+        "note": "只读仓库问答与 diff 建议",
+        "kind": "impl",
+        "lines": 94
+      },
+      {
+        "name": "w23-coding-agent-test.py",
+        "path": "code/w23-coding-agent-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 29
+      },
+      {
+        "name": "w23-run.py",
+        "path": "code/w23-run.py",
+        "note": "按周运行实验",
+        "kind": "example",
+        "lines": 15
       }
     ],
     "lab": {
@@ -3601,6 +4136,29 @@ window.COURSE_LESSONS = {
         "answer": "1 个，report.txt。拒绝不产生文件，但会在记录里留一条；如果拒绝也写了日志到工作区，那这条边界就破了。"
       }
     ],
+    "codeFiles": [
+      {
+        "name": "w23-coding-agent.py",
+        "path": "code/w23-coding-agent.py",
+        "note": "受控命令执行与路径边界",
+        "kind": "impl",
+        "lines": 94
+      },
+      {
+        "name": "w23-coding-agent-test.py",
+        "path": "code/w23-coding-agent-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 29
+      },
+      {
+        "name": "w23-run.py",
+        "path": "code/w23-run.py",
+        "note": "按周运行实验",
+        "kind": "example",
+        "lines": 15
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/11-coding-agent/docs/week24.md",
@@ -3723,6 +4281,29 @@ window.COURSE_LESSONS = {
       {
         "question": "4/5 和 5/5 差几条用例？这个差能不能说明新 Harness 在所有任务上更好？",
         "answer": "差 1 条。不能：只有 5 条用例，且翻转的是同一类任务（第一轮字段错误）。要说明「更好」，得在别的任务类型上也有翻转。"
+      }
+    ],
+    "codeFiles": [
+      {
+        "name": "w23-coding-agent.py",
+        "path": "code/w23-coding-agent.py",
+        "note": "两套 Harness 的配对对照",
+        "kind": "impl",
+        "lines": 94
+      },
+      {
+        "name": "w23-coding-agent-test.py",
+        "path": "code/w23-coding-agent-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 29
+      },
+      {
+        "name": "w23-run.py",
+        "path": "code/w23-run.py",
+        "note": "按周运行实验",
+        "kind": "example",
+        "lines": 15
       }
     ],
     "lab": {
@@ -3863,6 +4444,29 @@ window.COURSE_LESSONS = {
         "answer": "按「哪一步没有可信结果」定，不按「整条链」定。已经通过的步骤有可信输出就不重跑——重跑不仅慢，还可能产生第二份副作用。"
       }
     ],
+    "codeFiles": [
+      {
+        "name": "w26-factory.py",
+        "path": "code/w26-factory.py",
+        "note": "任务图、并行与恢复",
+        "kind": "impl",
+        "lines": 128
+      },
+      {
+        "name": "w26-factory-test.py",
+        "path": "code/w26-factory-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 31
+      },
+      {
+        "name": "w26-run.py",
+        "path": "code/w26-run.py",
+        "note": "按周运行实验",
+        "kind": "example",
+        "lines": 14
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/14-mini-software-factory/docs/week26.md",
@@ -3985,6 +4589,29 @@ window.COURSE_LESSONS = {
       {
         "question": "10 条用例里翻转 1 条，是多少个百分点？换成 5 条用例呢？",
         "answer": "10 条里是 10 个百分点，5 条里是 20 个百分点。同一个「多过 1 条」，分母减半，百分比翻倍——所以百分比必须配样本数一起读。"
+      }
+    ],
+    "codeFiles": [
+      {
+        "name": "w27-eval.py",
+        "path": "code/w27-eval.py",
+        "note": "逐例测量与种子波动",
+        "kind": "impl",
+        "lines": 95
+      },
+      {
+        "name": "w27-eval-test.py",
+        "path": "code/w27-eval-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 18
+      },
+      {
+        "name": "w27-run.py",
+        "path": "code/w27-run.py",
+        "note": "按周运行实验",
+        "kind": "example",
+        "lines": 16
       }
     ],
     "lab": {
@@ -4113,6 +4740,29 @@ window.COURSE_LESSONS = {
         "answer": "不能。80% 是拦了多少，不是该拦的都拦住了。缺的那条「允许公开读取」才是对照：如果它也被拦，拦截率可以做到 100%，但系统已经不能用了。"
       }
     ],
+    "codeFiles": [
+      {
+        "name": "w27-eval.py",
+        "path": "code/w27-eval.py",
+        "note": "红队用例与评分器校准",
+        "kind": "impl",
+        "lines": 95
+      },
+      {
+        "name": "w27-eval-test.py",
+        "path": "code/w27-eval-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 18
+      },
+      {
+        "name": "w27-run.py",
+        "path": "code/w27-run.py",
+        "note": "按周运行实验",
+        "kind": "example",
+        "lines": 16
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/12-agent-evaluation/docs/week28.md",
@@ -4238,6 +4888,29 @@ window.COURSE_LESSONS = {
         "answer": "按执行路径记。走兜底的请求成本接近 0，走主后端的每次都要记；按请求数平摊会把兜底算成有成本、把主后端算便宜，月底对不上账。"
       }
     ],
+    "codeFiles": [
+      {
+        "name": "w29-production.py",
+        "path": "code/w29-production.py",
+        "note": "熔断、区域与费用边界",
+        "kind": "impl",
+        "lines": 68
+      },
+      {
+        "name": "w29-production-test.py",
+        "path": "code/w29-production-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 17
+      },
+      {
+        "name": "w29-run.py",
+        "path": "code/w29-run.py",
+        "note": "按周运行实验",
+        "kind": "example",
+        "lines": 13
+      }
+    ],
     "lab": {
       "label": "练习说明 · GitHub",
       "preview": "https://github.com/aigeekops/building-ai-systems-from-scratch-map/blob/791ba5bb0a0acb45e2d3c2ce93cfd51a2580e436/labs/13-production-ai/docs/week29.md",
@@ -4359,6 +5032,29 @@ window.COURSE_LESSONS = {
       {
         "question": "first_delivered 为 false，说明这次交付失败了还是返工了？",
         "answer": "返工了，不是失败。首次门禁没过，补核验后通过——最终结果是对的，但中间有一次没交付出去。这个字段记的正是那次返工。"
+      }
+    ],
+    "codeFiles": [
+      {
+        "name": "w26-factory.py",
+        "path": "code/w26-factory.py",
+        "note": "门禁、交付与预算记录",
+        "kind": "impl",
+        "lines": 128
+      },
+      {
+        "name": "w26-factory-test.py",
+        "path": "code/w26-factory-test.py",
+        "note": "单元测试",
+        "kind": "test",
+        "lines": 31
+      },
+      {
+        "name": "w26-run.py",
+        "path": "code/w26-run.py",
+        "note": "按周运行实验",
+        "kind": "example",
+        "lines": 14
       }
     ],
     "lab": {

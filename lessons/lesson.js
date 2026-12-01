@@ -154,8 +154,7 @@ if (lesson.lab) {
   get("practice").hidden = false;
   get("practice-jump").hidden = false;
   get("practice-purpose").textContent = lesson.practice;
-  if (lesson.lab.code) get("practice-links").append(newTab("查看 GitHub 代码", lesson.lab.code));
-  get("practice-links").append(newTab(lesson.lab.label, lesson.lab.preview));
+  if (lesson.codeFiles?.length) get("practice-links").append(link("读本课代码", "#lesson-code"));
   if (lesson.lab.download) get("practice-links").append(link(lesson.lab.download_label, lesson.lab.download));
   get("practice-links").querySelectorAll("a").forEach((action, index) => {
     action.className = index === 0 ? "button primary" : "button";
@@ -297,7 +296,18 @@ get("play").addEventListener("click", () => {
 });
 draw(0, false);
 
-if (lesson.animation) get("extra").append(link("打开量化的详细动画", "../" + lesson.animation.path));
+if (lesson.animation) {
+  const block = document.createElement("section");
+  block.className = "lesson-anim";
+  const title = element("h2", lesson.animation.title);
+  const frame = document.createElement("iframe");
+  frame.src = "../" + lesson.animation.path;
+  frame.title = lesson.animation.title;
+  frame.loading = "lazy";
+  frame.style.cssText = "width:100%;height:560px;border:0;border-radius:12px;background:#0b0e14;display:block;margin:10px 0 8px";
+  block.append(title, frame, newTab("在新标签页打开", "../" + lesson.animation.path));
+  get("extra").append(block);
+}
 
 if (week === 27) {
   const label = element("label", "拖动试试样本数");
@@ -317,6 +327,40 @@ if (week === 27) {
   get("extra").className = "extra-control";
   get("extra").append(label, slider, result);
   update();
+}
+
+if (lesson.codeFiles?.length) {
+  const section = document.createElement("section");
+  section.id = "lesson-code";
+  section.append(element("h2", "本课代码"));
+  for (const [kind, label] of [["impl", "实现"], ["test", "测试"], ["example", "示例"]]) {
+    const files = lesson.codeFiles.filter((file) => (file.kind || "impl") === kind);
+    if (!files.length) continue;
+    section.append(element("h3", label));
+    files.forEach((file, order) => {
+      const details = document.createElement("details");
+      details.className = "lesson-details";
+      const summary = element("summary", `${file.name} · ${file.note}（${file.lines} 行）`);
+      const pre = document.createElement("pre");
+      const code = document.createElement("code");
+      code.textContent = "展开后加载…";
+      pre.append(code);
+      details.append(summary, pre);
+      let loaded = false;
+      const load = () => {
+        if (loaded) return;
+        loaded = true;
+        fetch(file.path)
+          .then((response) => (response.ok ? response.text() : Promise.reject(new Error(String(response.status)))))
+          .then((text) => { code.textContent = text; })
+          .catch(() => { code.textContent = "代码加载失败（本地用 file:// 打开时无法 fetch），可对照 GitHub 上的同名文件。"; });
+      };
+      details.addEventListener("toggle", () => { if (details.open) load(); });
+      if (kind === "impl" && order === 0) { details.open = true; load(); }
+      section.append(details);
+    });
+  }
+  get("reading").append(section);
 }
 
 if (lesson.online) mountOnlineLab(lesson.online);
