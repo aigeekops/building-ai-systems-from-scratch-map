@@ -534,7 +534,38 @@ window.COURSE_LESSONS = {
           ],
           "highlight": 4
         }
-      ]
+      ],
+      "embedding": {
+        "tokens": [
+          "起始",
+          "我",
+          "想"
+        ],
+        "vectors": [
+          [
+            1,
+            0
+          ],
+          [
+            0.5,
+            -0.5
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "positions": [
+          [
+            0,
+            0
+          ],
+          [
+            0.5,
+            1.5
+          ]
+        ]
+      }
     },
     "check": {
       "question": "把「我」放到位置 0，查哪一行？加上位置向量后是多少？",
@@ -555,11 +586,11 @@ window.COURSE_LESSONS = {
     "handoff": "第 1 周用断言核对客户端的输入和输出。这周把核对点放到模型内部，看数组的每一轴代表什么，以及每格数值怎么来。",
     "online": {
       "title": "从「我」的编号算到注意力份额",
-      "task": "先运行，对照「我」的编号 1、查表所得 [0.5, −0.5]、加上位置后 [1, 1]。再把 W_K 第二行的 2 改成 0，看看第二个位置分到的份额怎样变化。",
+      "task": "先运行，核对 word 和 position 对应的编号、表中的向量和相加结果。比较注意力时，用固定输入「起始、我」。把 W_K 第二行的 2 改成 0，看看第二个位置分到的份额怎样变化。",
       "packages": [
         "numpy"
       ],
-      "code": "import numpy as np\n\ntoken_ids = {\"起始\": 0, \"我\": 1, \"想\": 2}\nembedding = np.array([[1, 0], [0.5, -0.5], [0, 1]])\nids = [token_ids[\"起始\"], token_ids[\"我\"]]\npositions = np.array([[0, 0], [0.5, 1.5]])\nH = embedding[ids] + positions\n\nprint(\"「我」的编号：\", ids[1])\nprint(\"查表取到：\", embedding[ids[1]].tolist())\nprint(\"加上位置后：\", H[1].tolist())\n\nquery = H[1]  # 查询权重是单位矩阵，数字保持原样\nW_K = np.array([[1, 0], [-1, 2]])\nkeys = H @ W_K\nscores = keys @ query\nshifted = (scores - scores.max()) / np.sqrt(query.size)\nweights = np.exp(shifted)\nweights /= weights.sum()\n\nprint(\"两个位置的键：\", keys.tolist())\nprint(\"原始分数：\", scores.tolist())\nprint(\"注意力份额：\", weights.round(2).tolist())"
+      "code": "import numpy as np\n\nword = \"我\"\nposition = 1\ntoken_ids = {\"起始\": 0, \"我\": 1, \"想\": 2}\nembedding = np.array([[1, 0], [0.5, -0.5], [0, 1]])\npositions = np.array([[0, 0], [0.5, 1.5]])\n\ntoken_id = token_ids[word]\nword_vector = embedding[token_id]\nposition_vector = positions[position]\ninput_vector = word_vector + position_vector\nprint(f\"「{word}」的编号：\", token_id)\nprint(\"查表取到：\", word_vector.tolist())\nprint(f\"位置 {position} 的向量：\", position_vector.tolist())\nprint(\"加上位置后：\", input_vector.tolist())\n\n# 比较注意力时，固定使用「起始、我」这两个位置。\nids = [token_ids[\"起始\"], token_ids[\"我\"]]\nH = embedding[ids] + positions\nquery = H[1]  # 查询权重是单位矩阵，数字保持原样\nW_K = np.array([[1, 0], [-1, 2]])\nkeys = H @ W_K\nscores = keys @ query\nshifted = (scores - scores.max()) / np.sqrt(query.size)\nweights = np.exp(shifted)\nweights /= weights.sum()\n\nprint(\"两个位置的键：\", keys.tolist())\nprint(\"原始分数：\", scores.tolist())\nprint(\"注意力份额：\", weights.round(2).tolist())\n"
     },
     "codeFiles": [
       {

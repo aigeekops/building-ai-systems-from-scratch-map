@@ -86,46 +86,12 @@ function showFigure(data) {
 
 lesson.sections.forEach((topic, index) => {
   const first = index === 0;
-  const section = document.createElement("section");
-  if (topic.id) section.id = topic.id;
-  section.append(element(first ? "h2" : "h3", topic.title));
-  if (topic.startAt) {
-    const start = element("p", "第一次读这课，可以先 ");
-    start.append(link("从「我」变成数字开始", `#${topic.startAt}`), "。");
-    section.append(start);
-  }
-  section.append(...topic.body.map((text) => element("p", text)));
-  if (topic.example) {
-    const pre = element("pre");
-    pre.append(element("code", topic.example));
-    section.append(pre);
-  }
-
-  if (topic.figure?.hotspots) {
-    const details = document.createElement("details");
-    details.className = "lesson-details";
-    details.append(element("summary", "查看完整 Transformer 架构图"), showFigure(topic.figure));
-    section.append(details);
-  } else if (topic.figure) {
-    section.append(showFigure(topic.figure));
-  }
-
-  if (topic.formula || topic.notebook) {
-    const details = document.createElement("details");
-    details.className = "lesson-details";
-    details.append(element("summary", topic.notebook ? "查看计算过程和 Notebook 代码" : "查看计算或代码"));
-    if (topic.formula) {
-      const pre = document.createElement("pre");
-      pre.append(element("code", topic.formula));
-      details.append(pre);
-    }
-    if (topic.notebook) {
-      const code = document.createElement("pre");
-      code.append(element("code", topic.notebook.code));
-      details.append(code, newTab(topic.notebook.label, lesson.lab.preview + topic.notebook.fragment));
-    }
-    section.append(details);
-  }
+  const section = createLessonSection(topic, {
+    heading: first ? "h2" : "h3",
+    showFigure,
+    startLink: id => link("从「我」变成数字开始", `#${id}`),
+    notebookLink: notebook => newTab(notebook.label, lesson.lab.preview + notebook.fragment),
+  });
   get(first ? "example" : topic.inPath ? "path" : "reading").append(section);
 });
 if (get("path").childElementCount) {

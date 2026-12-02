@@ -32,7 +32,7 @@ function renderScene(animate) {
   if (week === 1) area.append(httpInspector(animate));
   else if (week === 30) area.append(deliveryInspector());
   else if (mode === "record") area.append(recordScene());
-  else if (week === 2) area.append(transformerInspector());
+  else if (week === 2) area.append(step === 0 ? embeddingInspector() : transformerInspector());
   else if (week === 3) area.append(regressionInspector());
   else if (week === 18) area.append(vectorInspector());
   else area.append(dataPanel(sceneValues()));
@@ -241,6 +241,70 @@ function deliveryInspector() {
   const fields = node("pre", task + "  " + details, "trace-fields");
   stage.append(scroll, fields);
   return stage;
+}
+
+function embeddingInspector() {
+  const {tokens, vectors, positions} = lesson.demo.embedding;
+  const view = node("div", undefined, "embedding-experiment");
+  const inputs = node("div", undefined, "embedding-inputs");
+  const table = node("table", undefined, "embedding-table");
+  const result = node("output");
+  const format = values => "[" + values.join(", ") + "]";
+
+  function control(label, key, labels) {
+    const field = node("label", label);
+    const select = node("select");
+    for (const [index, text] of labels.entries()) {
+      const option = node("option", text);
+      option.value = index;
+      select.append(option);
+    }
+    select.value = embeddingInputs[key];
+    select.addEventListener("change", () => {
+      pause();
+      cancelLab();
+      embeddingInputs[key] = Number(select.value);
+      updateValues();
+      prepareLab();
+    });
+    field.append(select);
+    inputs.append(field);
+  }
+
+  control("选字", "token", tokens);
+  control("位置（从 0 开始）", "position", positions.map((vector, index) => index + " · " + format(vector)));
+  const titles = table.createTHead().insertRow();
+  for (const title of ["编号", "文字", "取出的向量"]) {
+    const cell = node("th", title);
+    cell.scope = "col";
+    titles.append(cell);
+  }
+  const rows = table.createTBody();
+  for (const [index, token] of tokens.entries()) {
+    const row = rows.insertRow();
+    row.append(node("td", index), node("td", token), node("td", format(vectors[index])));
+  }
+  table.createCaption().textContent = "按编号查嵌入表";
+
+  function updateValues() {
+    const {token, position} = embeddingInputs;
+    for (const [index, row] of Array.from(rows.rows).entries()) {
+      row.setAttribute("aria-current", String(index === token));
+    }
+    const wordVector = vectors[token];
+    const positionVector = positions[position];
+    const sum = wordVector.map((value, index) => value + positionVector[index]);
+    result.textContent = format(wordVector) + " + " + format(positionVector) + " = " + format(sum);
+  }
+
+  const openCode = node("button", "在代码里核对", "button");
+  openCode.type = "button";
+  openCode.addEventListener("click", focusPython);
+  const tryIt = node("p", "把「我」移到位置 0，看看哪一组数字会变。", "embedding-mobile-tip");
+  view.append(node("h2", "选一个字，查出它的一行数字"), inputs, table, result, tryIt, openCode);
+  result.setAttribute("aria-label", "嵌入向量加上该位置的向量");
+  updateValues();
+  return view;
 }
 
 function transformerInspector() {

@@ -38,7 +38,7 @@ const splitter = $("lab-splitter");
 const codeSplitter = $("code-splitter");
 const tourSteps = [
   ["选一周", "按模块浏览课程。电脑上用左上角按钮收起或展开目录。", "directory", ".directory"],
-  ["动手看变化", "切换实验条件、展开数据或点图上的算子，观察当前计算。", "stage", ".stage"],
+  ["读课件和做实验", "在主画布切换「课件」和「实验」。读完一步可直接用同一组数据验证。", "stage", ".stage"],
   ["对照代码与输出", "底部左边是代码，右边是终端。拖分隔线调整大小，点「全屏」可以专心看代码。", "lab", ".lab"],
   ["做完后核对", "用右侧「讲解」想清原因，再到「验收」核对证据。「资料」里可以找 Notebook 和源码。", "guide", ".inspector"],
 ];
@@ -48,6 +48,7 @@ let editorRatio = Number.isFinite(saved?.editorRatio) ? saved.editorRatio : 2 / 
 let tourSeen = Boolean(saved?.tourSeen);
 let tourIndex = 0;
 let week, lesson, mode, step, scene, recordIndex, traceTask, guide, timer;
+let stageView = "experiment";
 
 function save() {
   const progress = readCourseProgress();
@@ -81,7 +82,8 @@ function refreshProgress() {
 }
 
 function setPanel(panel) {
-  $("layout").dataset.panel = panel;
+  if (panel !== "stage" && layout.dataset.fullscreen === "reading") fullscreenReading(false);
+  layout.dataset.panel = panel;
   for (const button of document.querySelectorAll(".mobile-nav button")) {
     button.setAttribute("aria-pressed", String(button.dataset.panel === panel));
   }
@@ -122,7 +124,7 @@ function resizeDock(height, remember = true) {
 }
 
 function restoreDock() {
-  if (mobile.matches || layout.dataset.fullscreen === "true") return;
+  if (mobile.matches || layout.dataset.fullscreen === "code") return;
   const {room} = dockBounds();
   resizeDock((dockRatio ?? .42) * room, false);
 }
@@ -193,9 +195,15 @@ function closeTour() {
   save();
 }
 
-function fullScreen(open) {
-  layout.dataset.fullscreen = String(open);
-  for (const region of document.querySelectorAll(".top, .tour, .mobile-nav, #layout > :not(#lab)")) region.inert = open;
+function setFullscreen(view, panel) {
+  layout.dataset.fullscreen = view;
+  for (const region of document.querySelectorAll(".top, .tour, .mobile-nav, #layout > *")) {
+    region.inert = Boolean(panel && region !== panel);
+  }
+}
+
+function fullscreenCode(open) {
+  setFullscreen(open ? "code" : "none", open ? $("lab") : null);
   const button = $("fullscreen-code");
   button.textContent = open ? "退出全屏" : "全屏";
   button.setAttribute("aria-pressed", String(open));
@@ -279,6 +287,108 @@ function resource(label, href) {
   return paragraph;
 }
 
+function fullscreenReading(open) {
+  const pane = $("lesson-reading");
+  const top = pane.getBoundingClientRect().top;
+  const anchor = pane.scrollTop && [...pane.querySelectorAll(".reading-intro, .reading-actions, .reading-body section > *")]
+    .find(item => item.getBoundingClientRect().bottom > top);
+  const offset = anchor ? anchor.getBoundingClientRect().top - top : 0;
+
+  setFullscreen(open ? "reading" : "none", open ? pane.closest(".workspace") : null);
+  const button = $("fullscreen-reading");
+  button.textContent = open ? "退出全屏" : "全屏阅读";
+  button.setAttribute("aria-pressed", String(open));
+  button.focus({preventScroll: true});
+
+  if (anchor) {
+    const box = anchor.getBoundingClientRect();
+    pane.scrollTop += box.top - pane.getBoundingClientRect().top - Math.max(offset, 1 - box.height);
+  }
+}
+
+function focusPython() {
+  if (layout.dataset.fullscreen === "reading") fullscreenReading(false);
+  selectMode("python");
+  if (mobile.matches) setPanel("lab");
+  $("python-code").focus({preventScroll: true});
+}
+
+function showStage() {
+  const reading = stageView === "reading";
+  if (!reading && layout.dataset.fullscreen === "reading") fullscreenReading(false);
+  $("fullscreen-reading").hidden = !reading;
+  for (const button of document.querySelectorAll("[data-stage]")) {
+    button.setAttribute("aria-pressed", String(button.dataset.stage === stageView));
+  }
+  $("animation-title").textContent = reading ? "本周课件" : lesson.demo.title;
+  $("scene").hidden = reading;
+  $("demo-controls").hidden = reading;
+  $("condition-bar").hidden = reading || $("cases").childElementCount < 2 || (week === 2 && step !== 1);
+  const pane = $("lesson-reading");
+  pane.hidden = !reading;
+  if (reading && pane.dataset.week !== String(week)) renderReading(pane);
+}
+
+function selectStage(view) {
+  pause();
+  stageView = view;
+  if (mobile.matches) setPanel("stage");
+  showStage();
+}
+
+function renderReading(pane) {
+  const body = node("div", undefined, "reading-body");
+  const actions = node("div", undefined, "reading-actions");
+  const experiment = node("button", "做本周实验", "button primary");
+  experiment.type = "button";
+  experiment.addEventListener("click", () => {
+    selectStage("experiment");
+    document.querySelector('[data-stage="experiment"]').focus();
+  });
+  actions.append(experiment);
+  if (lesson.online) {
+    const code = node("button", "改代码", "button");
+    code.type = "button";
+    code.addEventListener("click", focusPython);
+    actions.append(code);
+  }
+  body.append(node("p", lesson.intro, "reading-intro"), actions);
+  for (const topic of lesson.sections) {
+    const section = createLessonSection(topic, {
+      heading: "h2",
+      showFigure(data) {
+        const figure = node("figure");
+        const picture = node("img");
+        picture.src = "lessons/" + data.path;
+        picture.alt = data.alt;
+        picture.width = data.width;
+        picture.height = data.height;
+        picture.loading = "lazy";
+        figure.append(picture, node("figcaption", data.hotspots ? "在「实验」里可点图切换计算步骤。" : data.caption));
+        return figure;
+      },
+    });
+    const index = topic.id ? lesson.steps.findIndex(frame => frame.topic === topic.id) : -1;
+    if (index >= 0) {
+      const inspect = node("button", "在实验中看这一步", "button");
+      inspect.type = "button";
+      inspect.addEventListener("click", () => {
+        selectMode("python");
+        selectStage("experiment");
+        changeStep(index);
+        $("step-picker").children[index].focus({preventScroll: true});
+      });
+      const action = node("div", undefined, "reading-actions");
+      action.append(inspect);
+      section.append(action);
+    }
+    body.append(section);
+  }
+  pane.replaceChildren(body);
+  pane.dataset.week = String(week);
+  pane.scrollTop = 0;
+}
+
 function renderGuide() {
   const pane = $("guide-content");
   pane.replaceChildren();
@@ -333,8 +443,14 @@ function renderGuide() {
       detail.append(node("summary", "本机复跑命令"), node("p", lesson.lab.setup), node("pre", lesson.lab.command));
       pane.append(detail);
     }
-    const reading = [["阅读完整讲解", "lessons/index.html?week=" + week + "&read=1"],
-      ...lesson.posts.filter(post => post.url).map(post => [post.t, post.url]), ...(lesson.sources || [])];
+    const courseReading = node("button", "阅读完整课件", "button");
+    courseReading.type = "button";
+    courseReading.addEventListener("click", () => {
+      selectStage("reading");
+      $("lesson-reading").focus({preventScroll: true});
+    });
+    pane.append(courseReading);
+    const reading = [...lesson.posts.filter(post => post.url).map(post => [post.t, post.url]), ...(lesson.sources || [])];
     if (lesson.animation) reading.push([lesson.animation.title, lesson.animation.path]);
     else if (lesson.unitAnimation) reading.push(["打开单元动画", lesson.unitAnimation]);
     if (week === 1) for (const post of INTRO.filter(post => post.article)) reading.push([post.name, post.article]);
@@ -353,7 +469,10 @@ function renderGuide() {
       pane.append(node("p", timedOut ? "客户端在发请求时抛出 TimeoutException，流程停在响应校验之前。" : (part?.[1] || frame.detail)));
     }
     const task = node("div", undefined, "prompt");
-    task.append(node("h3", "动手验证"), node("p", lesson.online?.task || lesson.practice));
+    const instruction = week === 2 && mode === "python" && step === 0
+      ? "先保持「我」不变，把它移到位置 0。查表取出的数和位置向量，哪一组会变？选好后可在代码里核对。"
+      : lesson.online?.task || lesson.practice;
+    task.append(node("h3", "动手验证"), node("p", instruction));
     pane.append(task);
     const topic = mode === "python" && frame.topic ? lesson.sections.find(item => item.id === frame.topic) : null;
     if (topic) {
@@ -418,11 +537,16 @@ $("toggle-directory").addEventListener("click", () => {
   showDirectory();
   save();
 });
-$("fullscreen-code").addEventListener("click", () => fullScreen(layout.dataset.fullscreen !== "true"));
+$("fullscreen-code").addEventListener("click", () => fullscreenCode(layout.dataset.fullscreen !== "code"));
+$("fullscreen-reading").addEventListener("click", () => fullscreenReading(layout.dataset.fullscreen !== "reading"));
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && layout.dataset.fullscreen === "true") {
+  if (event.key !== "Escape") return;
+  if (layout.dataset.fullscreen === "reading") {
     event.preventDefault();
-    fullScreen(false);
+    fullscreenReading(false);
+  } else if (layout.dataset.fullscreen === "code") {
+    event.preventDefault();
+    fullscreenCode(false);
   }
 });
 bindDrag(splitter, "clientY", () => $("lab").clientHeight, (height, delta) => resizeDock(height - delta));
@@ -464,6 +588,9 @@ for (const button of document.querySelectorAll("[data-guide]")) {
     renderGuide();
   });
 }
+for (const button of document.querySelectorAll("[data-stage]")) {
+  button.addEventListener("click", () => selectStage(button.dataset.stage));
+}
 for (const button of document.querySelectorAll(".mobile-nav button")) {
   button.addEventListener("click", () => setPanel(button.dataset.panel));
 }
@@ -490,12 +617,14 @@ function go(number, navigate = false, requestedMode) {
     location.hash = "w" + week;
     if (mobile.matches) setPanel("stage");
   }
-  if (requestedMode && mobile.matches) setPanel("lab");
+  if (requestedMode) {
+    stageView = "experiment";
+    if (mobile.matches) setPanel("lab");
+  }
   $("modules").querySelector('[data-week="' + week + '"]').closest("details").open = true;
   $("week-number").textContent = "第 " + week + " 周";
   $("lesson-title").textContent = $("lesson-title").title = lesson.title;
   document.title = "第 " + week + " 周 · " + lesson.title + " · Learn by Building";
-  $("animation-title").textContent = lesson.demo.title;
   renderPresets();
   rebuildSteps();
   refreshProgress();
@@ -558,7 +687,6 @@ function selectMode(next) {
 
 function renderPresets() {
   const options = (mode === "python" || week === 1) ? presets[week]?.cases || [] : [];
-  $("cases").hidden = options.length < 2;
   $("cases").replaceChildren(...options.map((option, index) => {
     const button = node("button", option.name);
     button.type = "button";
@@ -589,6 +717,7 @@ function show(animate) {
   $("back-step").disabled = step === 0;
   $("next-step").disabled = step === steps.length - 1;
   renderScene(animate);
+  showStage();
   if (guide === "explain") renderGuide();
   if (mode === "record") renderRecording();
   else renderGutter();

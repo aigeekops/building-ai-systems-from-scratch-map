@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>学习工作台 · Learn by Building</title>
 <meta name="description" content="30 周动手学 AI。看演示、运行 Python、回放工程记录，逐周验收。">
-<link rel="stylesheet" href="map.css?v=6">
+<link rel="stylesheet" href="map.css?v=10">
 </head>
 <body>
 <header class="top">
@@ -34,12 +34,12 @@
   </div>
 </section>
 <nav class="mobile-nav" aria-label="工作区">
-  <button type="button" data-panel="directory">课程</button>
-  <button type="button" data-panel="stage" aria-pressed="true">动画</button>
+  <button type="button" data-panel="directory">目录</button>
+  <button type="button" data-panel="stage" aria-pressed="true">学习</button>
   <button type="button" data-panel="guide">讲解</button>
   <button type="button" data-panel="lab">代码</button>
 </nav>
-<main class="layout" id="layout" data-panel="stage" data-fullscreen="false">
+<main class="layout" id="layout" data-panel="stage" data-fullscreen="none">
   <nav class="directory" id="course-directory" aria-labelledby="directory-title">
     <h2 id="directory-title">课程目录</h2>
     <label class="visually-hidden" for="track-filter">学习路线</label>
@@ -66,10 +66,18 @@
       <h2 class="visually-hidden" id="animation-title">过程演示</h2>
       <div class="stage-top">
         <div class="lesson-identity"><strong id="week-number"></strong><h1 id="lesson-title" tabindex="-1"></h1></div>
+        <div class="switch-case stage-tabs" role="group" aria-label="本周学习方式">
+          <button type="button" data-stage="reading" aria-pressed="false" aria-controls="lesson-reading">课件</button>
+          <button type="button" data-stage="experiment" aria-pressed="true" aria-controls="scene">实验</button>
+        </div>
+        <button class="button" id="fullscreen-reading" type="button" aria-pressed="false" aria-controls="lesson-reading" hidden>全屏阅读</button>
+      </div>
+      <div class="condition-bar" id="condition-bar" hidden>
         <div class="switch-case" id="cases" role="group" aria-label="实验条件"></div>
       </div>
       <div class="board" id="scene" aria-live="polite"></div>
-      <div class="stage-foot">
+      <section class="workbench-reading" id="lesson-reading" aria-label="本周课件" tabindex="0" hidden></section>
+      <div class="stage-foot" id="demo-controls">
         <div class="step-picker" id="step-picker" role="group" aria-label="查看步骤"></div>
         <div class="controls">
           <button class="icon-button" type="button" id="back-step" aria-label="上一步" title="上一步">‹</button>
@@ -218,12 +226,13 @@ const INDUSTRY = [
 /* plan:end */
 </script>
 <script src="learning-progress.js" defer></script>
-<script src="lessons/content.js?v=10" defer></script>
+<script src="lessons/content.js?v=11" defer></script>
 <script src="recordings.js?v=1" defer></script>
 <script src="lessons/online-lab.js?v=2" defer></script>
-<script src="workbench-scenes.js?v=1" defer></script>
-<script src="workbench-labs.js?v=2" defer></script>
-<script src="workbench.js?v=4" defer></script>
+<script src="lessons/section.js" defer></script>
+<script src="workbench-scenes.js?v=2" defer></script>
+<script src="workbench-labs.js?v=3" defer></script>
+<script src="workbench.js?v=6" defer></script>
 <noscript><p>请启用 JavaScript 打开学习工作台。<a href="https://github.com/aigeekops/building-ai-systems-from-scratch-map/tree/course-code">练习源码</a></p></noscript>
 </body>
 </html>

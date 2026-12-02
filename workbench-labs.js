@@ -57,17 +57,26 @@ for (const [number, [normal, alternate, from, to, at]] of Object.entries(compari
 }
 
 const labDrafts = new Map();
+const embeddingInputs = {token: 1, position: 1};
 const idleOutput = "点「运行」执行编辑器里的 Python。";
 let runner;
 
 function pythonSeed() {
-  const code = lesson.online.code;
+  let code = lesson.online.code;
   const replacement = presets[week]?.cases[scene]?.change;
-  return replacement ? code.replace(...replacement) : code;
+  if (replacement) code = code.replace(...replacement);
+  if (week === 2) {
+    const {token, position} = embeddingInputs;
+    code = code.replace('word = "我"', "word = " + JSON.stringify(lesson.demo.embedding.tokens[token]));
+    code = code.replace("position = 1", "position = " + position);
+  }
+  return code;
 }
 
 function pythonDraft() {
-  const key = week + "/" + scene;
+  const key = week === 2
+    ? [week, scene, embeddingInputs.token, embeddingInputs.position].join("/")
+    : week + "/" + scene;
   if (!labDrafts.has(key)) labDrafts.set(key, {code: pythonSeed(), state: "ready", status: "浏览器 Python", output: idleOutput});
   return labDrafts.get(key);
 }
@@ -139,7 +148,7 @@ function renderGutter() {
   const editor = $("python-code");
   const gutter = $("line-gutter");
   const visible = editor.value === pythonSeed();
-  const anchor = week === 1 ? [1, 3, 5][step] : week === 2 ? [7, 16][step] : week === 3 && step > 0 ? 9 : 0;
+  const anchor = week === 1 ? [1, 3, 5][step] : week === 2 ? [12, 22][step] : week === 3 && step > 0 ? 9 : 0;
   const rows = Math.min(600, editor.value.split("\n").length);
   const lines = [];
   for (let line = 1; line <= rows; line++) {
